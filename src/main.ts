@@ -16,6 +16,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/page.css';
+import './styles/intro.css';
 import './styles/nav.css';
 import './styles/modals.css';
 import './styles/ai-prompt.css';
@@ -33,6 +34,7 @@ import { ScrollScenes } from './components/ScrollScenes';
 import { NewsCarousel } from './components/NewsCarousel';
 import { SlideSnap } from './components/SlideSnap';
 import { VideoMorph } from './components/VideoMorph';
+import { IntroScroll } from './components/IntroScroll';
 import type { PersonaChangeDetail } from './state/persona';
 import { fontUrl, iconUrl, mediaUrl } from './utils/assets';
 
@@ -135,6 +137,7 @@ async function init(): Promise<void> {
   navBar.mount(); // z 40
   personaPicker.mount();
   scrollScenes.mount();
+  new IntroScroll().mount();
   new NewsCarousel().mount();
   new SlideSnap().mount();
   new VideoMorph().mount();
