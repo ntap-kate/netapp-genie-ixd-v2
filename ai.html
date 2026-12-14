@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NetApp Genie — AI Intro Prototype</title>
   </head>
-  <body class="page-ai">
+  <body class="page-ai" data-acc="title" data-circ="tint" data-card="zoom" data-marrow="black">
     <!--
       Global interactive chrome (Nav Bar, Nav Modal, Account Modal, AI Prompt,
       AI Chat Modal) is created in TypeScript at runtime: the Nav Bar is inserted
@@ -32,7 +32,7 @@
           <!-- Light layer: rises behind the Welcome slide (dark art drifts up and dims — parallax). -->
           <div class="intro__light" aria-hidden="true">
             <div class="intro__light-inner">
-              <img class="flow__swoosh flow__swoosh--top" src="" data-media="flow/swoosh-top.jpg" alt="" />
+              <img class="flow__swoosh flow__swoosh--top" src="" data-media="flow/swoosh-top.webp" alt="" />
               <div class="flow__grain"></div>
             </div>
           </div>
@@ -78,15 +78,15 @@
                   <li data-intro-item><img class="chk" src="" alt="" aria-hidden="true" data-icon="figma/check-intro.svg" />Seamless integration and automation</li>
                 </ul>
               </div>
-              <aside class="intro-card" data-intro-side>
-                <img class="intro-card__img" src="" data-media="intro/assessment-card.jpg" alt="" />
+              <a href="#" class="intro-card" data-intro-side>
+                <span class="intro-card__media"><img class="intro-card__img" src="" data-media="intro/assessment-card.jpg" alt="" /></span>
                 <p class="intro-card__eyebrow">Assessment</p>
                 <p class="intro-card__body">Unify, protect, and manage enterprise data across environments so AI teams can move from pilots to production with confidence.</p>
-                <a href="#" class="intro-card__btn">
+                <span class="intro-card__btn">
                   <span>Take the assessment</span>
                   <span class="intro-card__btn-icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span>
-                </a>
-              </aside>
+                </span>
+              </a>
             </div>
 
             <!-- Scene 2 -->
@@ -145,12 +145,12 @@
                       <p class="welcome-card__text">Get your AI data flowing from edge to core to cloud.<br />Talk to an AI specialist →</p>
                     </div>
                   </a>
-                  <div class="welcome-side" data-intro-side>
-                    <img src="" data-media="flow/card-people.jpg" alt="" class="welcome-side__img" />
+                  <a href="#" class="welcome-side" data-intro-side>
+                    <span class="welcome-side__media"><img src="" data-media="flow/card-people.jpg" alt="" class="welcome-side__img" /></span>
                     <p class="tag">Connect</p>
                     <p class="f-body">Connect with the NetApp team to discuss your storage needs.</p>
-                    <a href="#" class="btn-pill btn-pill--white">Talk to a specialist <span class="btn-pill__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a>
-                  </div>
+                    <span class="btn-pill btn-pill--white">Talk to a specialist <span class="btn-pill__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></span>
+                  </a>
                 </div>
                 <div class="welcome-links">
                 <a href="#" class="welcome-link" data-intro-item><span class="tag">Guide</span><span class="welcome-link__text">Get the CIO’s guide to scaling AI to value →</span></a>
@@ -173,27 +173,27 @@
 
         <!-- Ambient layers (behind content) -->
         <div class="flow__bg" aria-hidden="true">
-          <img class="flow__swoosh flow__swoosh--bottom" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
+          <img class="flow__swoosh flow__swoosh--bottom" src="" data-media="flow/swoosh-bottom.webp" alt="" />
           <div class="fx-ribbons">
-            <img class="rb r1" src="" data-media="flow/swoosh-top.jpg" alt="" />
-            <img class="rb r2" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
-            <img class="rb r3" src="" data-media="flow/swoosh-top.jpg" alt="" />
-            <img class="rb r4" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
+            <img class="rb r1" src="" data-media="flow/swoosh-top.webp" alt="" />
+            <img class="rb r2" src="" data-media="flow/swoosh-bottom.webp" alt="" />
+            <img class="rb r3" src="" data-media="flow/swoosh-top.webp" alt="" />
+            <img class="rb r4" src="" data-media="flow/swoosh-bottom.webp" alt="" />
           </div>
-          <img class="flow__swoosh flow__swoosh--top" src="" data-media="flow/swoosh-top.jpg" alt="" />
+          <img class="flow__swoosh flow__swoosh--top" src="" data-media="flow/swoosh-top.webp" alt="" />
           <div class="flow__grain"></div>
         </div>
         <div class="flow__ambient" aria-hidden="true">
           <!-- veil: one big swoosh stays pinned behind the page and fades as you read -->
-          <div class="fx fx--veil"><img src="" data-media="flow/swoosh-top.jpg" alt="" /></div>
+          <div class="fx fx--veil"><img src="" data-media="flow/swoosh-top.webp" alt="" /></div>
           <!-- depth: three layers drifting at different speeds (+ a little pointer parallax) -->
           <div class="fx fx--depth">
-            <img class="d1" src="" data-media="flow/swoosh-top.jpg" alt="" />
-            <img class="d2" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
-            <img class="d3" src="" data-media="flow/swoosh-top.jpg" alt="" />
+            <img class="d1" src="" data-media="flow/swoosh-top.webp" alt="" />
+            <img class="d2" src="" data-media="flow/swoosh-bottom.webp" alt="" />
+            <img class="d3" src="" data-media="flow/swoosh-top.webp" alt="" />
           </div>
           <!-- breathe: one swoosh slowly zooms and turns with scroll -->
-          <div class="fx fx--breathe"><img src="" data-media="flow/swoosh-bottom.jpg" alt="" /></div>
+          <div class="fx fx--breathe"><img src="" data-media="flow/swoosh-bottom.webp" alt="" /></div>
         </div>
 
         <!-- 3 · One platform -->
@@ -281,30 +281,30 @@
               </div>
             </div>
             <div class="industry-track rv" data-ind-track>
-            <article class="ind-card">
+            <a href="#" class="ind-card">
               <img src="" data-media="flow/ind-healthcare.jpg" alt="" />
               <p class="ind-card__tag">Healthcare</p>
-            </article>
-            <article class="ind-card">
+            </a>
+            <a href="#" class="ind-card">
               <img src="" data-media="flow/ind-public.jpg" alt="" />
               <p class="ind-card__tag">US public sector</p>
-            </article>
-            <article class="ind-card">
+            </a>
+            <a href="#" class="ind-card">
               <img src="" data-media="flow/ind-finance.jpg" alt="" />
               <p class="ind-card__tag">Financial services</p>
-            </article>
-            <article class="ind-card">
+            </a>
+            <a href="#" class="ind-card">
               <img src="" data-media="flow/ind-public.jpg" alt="" />
               <p class="ind-card__tag">Manufacturing</p>
-            </article>
-            <article class="ind-card">
+            </a>
+            <a href="#" class="ind-card">
               <img src="" data-media="flow/ind-finance.jpg" alt="" />
               <p class="ind-card__tag">Energy</p>
-            </article>
-            <article class="ind-card">
+            </a>
+            <a href="#" class="ind-card">
               <img src="" data-media="flow/ind-healthcare.jpg" alt="" />
               <p class="ind-card__tag">Retail</p>
-            </article>
+            </a>
             </div>
             <div class="industry-progress rv" aria-hidden="true"><span data-ind-bar></span></div>
           </div>

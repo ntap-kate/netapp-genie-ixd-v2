@@ -564,15 +564,15 @@
 
 /* ---- Statement slides follow Figma exactly (offsets from the progress line, scaled by --fit) ----
    rail 156 · eyebrow +64 · counter +94 · statement 1 +179 · checklist +509 · card +96 · statement 2 +51 · slide 3 title +64 */
-.intro { --intro-rail-top: calc(156px * var(--fit, 0.9)); }
+.intro { --intro-rail-top: calc(136px * var(--fit, 0.9)); }
 .intro__meta { top: calc(var(--intro-rail-top) + 64px * var(--fit, 0.9)); }
-.intro-scene--1 .intro-scene__main { top: calc(var(--intro-rail-top) + 179px * var(--fit, 0.9)); }
-.intro-checks { position: absolute; left: -2px; top: calc(330px * var(--fit, 0.9)); margin: 0; gap: calc(10px * var(--fit, 0.9)); }
+.intro-scene--1 .intro-scene__main { top: calc(var(--intro-rail-top) + 169px * var(--fit, 0.9)); }
+.intro-checks { position: absolute; left: -2px; top: calc(244px * var(--fit, 0.9)); margin: 0; gap: calc(10px * var(--fit, 0.9)); }
 .intro-statement--wide { top: calc(var(--intro-rail-top) + 51px * var(--fit, 0.9)); }
 .intro-scene--3 .intro-scene__main { top: calc(var(--intro-rail-top) + 64px * var(--fit, 0.9)); }
-.intro-acc { margin-top: calc(53px * var(--fit, 0.9)); }
+.intro-acc { margin-top: calc(33px * var(--fit, 0.9)); }
 .intro-card {
-  top: calc(var(--intro-rail-top) + 96px * var(--fit, 0.9));
+  top: calc(var(--intro-rail-top) + 86px * var(--fit, 0.9));
   width: calc(420px * var(--fit, 0.9));
   padding: calc(33px * var(--fit, 0.9)) calc(37px * var(--fit, 0.9)) calc(33px * var(--fit, 0.9)) calc(38px * var(--fit, 0.9));
   overflow: hidden;
@@ -580,3 +580,25 @@
 .intro-card__img { aspect-ratio: 345 / 202; border-radius: 0; }
 .intro-card__eyebrow { margin: calc(16px * var(--fit, 0.9)) 0 calc(9px * var(--fit, 0.9)); }
 .intro-card__btn { margin-top: calc(17px * var(--fit, 0.9)); }
+
+/* Slide 1 sits 10px higher in Figma (eyebrow +54 instead of +64) */
+.intro__meta { transition: transform 0.6s var(--ease-out), opacity 0s; }
+.intro__meta.is-s1 { transform: translateY(calc(-10px * var(--fit, 0.9))); }
+
+/* Whole cards are links: keep their own colours on hover (global link hover is purple) */
+a.intro-card, a.intro-card:hover, a.welcome-side, a.welcome-side:hover, a.ind-card, a.ind-card:hover { text-decoration: none; }
+a.intro-card, a.intro-card:hover { color: #fff; }
+a.welcome-side, a.welcome-side:hover { color: #1e252f; display: block; }
+.intro-card__media { display: block; overflow: hidden; }
+.intro-card__media .intro-card__img { transition: transform 1.2s var(--ease-out); }
+.intro-scene--welcome .welcome-side__media { display: block; width: 356px; height: 241px; margin: 0 0 23px; overflow: hidden; }
+.intro-scene--welcome .welcome-side__img { margin: 0; }
+.welcome-side__media { display: block; overflow: hidden; margin-bottom: clamp(16px, 2.2vw, 28px); }
+.welcome-side__media .welcome-side__img { margin: 0; transition: transform 1.2s var(--ease-out); }
+
+/* The alpha swoosh in the light layer fades to the exact colour the page below starts with,
+   so there is no edge between the pinned frame and the scrolling page. */
+.intro__light::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 50%; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(246, 248, 251, 0), #f6f8fb 92%);
+}

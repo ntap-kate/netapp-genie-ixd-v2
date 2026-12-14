@@ -34,47 +34,6 @@ const GROUPS: Group[] = [
       { value: 'ribbons', label: 'Ribbons' },
     ],
   },
-  {
-    key: 'acc',
-    label: 'Accordion hover',
-    fallback: 'move',
-    options: [
-      { value: 'move', label: 'Lines move' },
-      { value: 'title', label: 'Title nudge' },
-    ],
-  },
-  {
-    key: 'circ',
-    label: 'Accordion circle hover',
-    fallback: 'tint',
-    options: [
-      { value: 'tint', label: 'Soft tint' },
-      { value: 'purple', label: 'Purple' },
-      { value: 'cyan', label: 'Cyan' },
-      { value: 'ring', label: 'Ring' },
-      { value: 'none', label: 'None' },
-    ],
-  },
-  {
-    key: 'card',
-    label: 'Card hover',
-    fallback: 'zoom',
-    options: [
-      { value: 'zoom', label: 'Zoom' },
-      { value: 'lift', label: 'Lift' },
-      { value: 'sheen', label: 'Sheen' },
-      { value: 'glow', label: 'Glow' },
-    ],
-  },
-  {
-    key: 'marrow',
-    label: 'Manage-link arrow hover',
-    fallback: 'black',
-    options: [
-      { value: 'black', label: 'Black' },
-      { value: 'purple', label: 'Purple' },
-    ],
-  },
 ];
 
 export class DesignOptions {

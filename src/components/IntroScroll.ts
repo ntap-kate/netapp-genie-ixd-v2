@@ -263,6 +263,7 @@ export class IntroScroll {
       this.scenes.forEach((s, i) => s.classList.toggle('is-active', i === state));
       this.welcome?.classList.toggle('is-active', state === n);
       // The nav turns dark-on-light once the light layer is up.
+      this.railEls.forEach((el) => el.classList.toggle('is-s1', state === 0));
       this.root.dataset.navTheme = t >= n + 0.55 ? 'light' : 'dark';
     }
   }
