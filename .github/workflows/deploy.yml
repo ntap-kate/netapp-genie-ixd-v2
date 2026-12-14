@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - phase-1-prototype
+      - phase-1-prototype-v2
   workflow_dispatch:
 
 permissions:
