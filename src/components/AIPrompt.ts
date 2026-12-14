@@ -4,7 +4,7 @@
  * The sticky AI prompt box floating at the bottom of the viewport (z-index 30).
  *
  * Three size states, each set via GSAP inline height on the textarea:
- *   huge  (initial, Figma "prompt-bubble-lg" 216px box)
+ *   huge  (initial, 5 rows = 125px) — the first view
  *   large (3 rows = 75px)           — collapsed by ScrollTrigger on first scroll
  *                                     past the hero; never returns to huge
  *   small (1 row = 25px)            — toggled by the collapse/expand control;
@@ -33,12 +33,13 @@ export class AIPrompt {
   private sizeState: SizeState = 'huge';
   private readonly glow: HTMLDivElement;
 
-  /** Pixel heights for each state (line-height 25px × n lines). */
-  private readonly HEIGHTS: Record<SizeState, number> = {
-    huge: 126,
-    large: 90,
-    small: 30,
-  };
+  /** True on the AI intro page (ai.html): Figma "prompt-bubble-lg" look. */
+  private readonly ai = document.body.classList.contains('page-ai');
+
+  /** Pixel heights for each state (line-height × n lines). */
+  private readonly HEIGHTS: Record<SizeState, number> = this.ai
+    ? { huge: 126, large: 60, small: 30 } // 30px lines (Figma 20/30)
+    : { huge: 125, large: 75, small: 25 };
 
   /** Wired by main.ts; receives the submitted prompt text. */
   onSubmit: (text: string) => void = () => {};
@@ -46,13 +47,13 @@ export class AIPrompt {
   constructor() {
     this.el = document.createElement('div');
     this.el.className = 'ai-prompt is-huge';
-    this.el.innerHTML = `
+    this.el.innerHTML = this.ai ? this.aiMarkup() : `
       <div class="ai-prompt__top">
-        <span class="prompt-icon" aria-hidden="true" style="--icon: url('${iconUrl('ic_AI.svg')}')"></span>
+        <img src="${iconUrl('ic_AI.svg')}" alt="" aria-hidden="true" class="prompt-icon" />
         <textarea
           class="ai-prompt__textarea"
-          rows="1"
-          placeholder="What AI workloads are you building today?"
+          rows="5"
+          placeholder="What data and infrastructure challenge are you looking to solve today?"
           aria-label="AI prompt input"
         ></textarea>
         <button class="send-btn" type="button" aria-label="Send prompt">
@@ -60,14 +61,7 @@ export class AIPrompt {
         </button>
       </div>
       <div class="ai-prompt__bottom">
-        <span class="quick-action-chip">Solve problems
-          <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
-        </span>
-        <span class="prompt-tools" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M12 8v8M8 12h8" /></svg>
-          <svg viewBox="0 0 24 24"><path d="M16.5 8.5v7a4.5 4.5 0 0 1-9 0V6.5a3 3 0 0 1 6 0v8.2a1.5 1.5 0 0 1-3 0V8.5" /></svg>
-          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></svg>
-        </span>
+        <span class="quick-action-chip">Solve problems</span>
         <button class="size-toggle" type="button" aria-label="Toggle prompt size" title="Toggle size">
           <img src="${iconUrl('ic_collapse.svg')}" alt="" aria-hidden="true" class="size-toggle-icon" />
         </button>
@@ -105,6 +99,38 @@ export class AIPrompt {
     this.sizeToggle.addEventListener('click', () => this.toggleSize());
   }
 
+  /** Markup for the AI intro page — Figma node 389:9877, icons exported from Figma. */
+  private aiMarkup(): string {
+    const ic = (n: string): string => iconUrl(`figma/${n}.svg`);
+    return `
+      <div class="ai-prompt__top">
+        <img src="${ic('prompt-sparkle')}" alt="" aria-hidden="true" class="prompt-icon" />
+        <textarea
+          class="ai-prompt__textarea"
+          rows="1"
+          placeholder="What AI workloads are you building today?"
+          aria-label="AI prompt input"
+        ></textarea>
+        <button class="send-btn" type="button" aria-label="Send prompt">
+          <img src="${ic('prompt-send')}" alt="" aria-hidden="true" class="send-icon" />
+        </button>
+      </div>
+      <div class="ai-prompt__bottom">
+        <span class="quick-action-chip">Solve problems
+          <span class="prompt-glyph prompt-glyph--drop"><img src="${ic('prompt-dropdown')}" alt="" /></span>
+        </span>
+        <span class="prompt-tools" aria-hidden="true">
+          <span class="prompt-glyph"><img src="${ic('prompt-add')}" alt="" /></span>
+          <span class="prompt-glyph"><img src="${ic('prompt-attach')}" alt="" /></span>
+          <span class="prompt-glyph"><img src="${ic('prompt-mic')}" alt="" /></span>
+        </span>
+        <button class="size-toggle" type="button" aria-label="Toggle prompt size" title="Toggle size">
+          <img src="${iconUrl('ic_collapse.svg')}" alt="" aria-hidden="true" class="size-toggle-icon" />
+        </button>
+      </div>
+    `;
+  }
+
   mount(parent: HTMLElement = document.body): void {
     parent.appendChild(this.glow);
     parent.appendChild(this.el);
@@ -112,12 +138,12 @@ export class AIPrompt {
     // Lock initial huge height via GSAP inline style (overrides rows attr).
     gsap.set(this.textarea, { height: this.HEIGHTS.huge });
     // Collapse huge → large the first time the hero section scrolls past 70% of viewport.
-    // With the intro above the hero, collapse as soon as the user starts
-    // reading it, so the box never covers the statements.
+    // On the AI intro page (an opening screen above the hero) collapse as soon as
+    // the opening screen has left; otherwise when the hero scrolls past 70%.
     const intro = document.querySelector('#intro');
     ScrollTrigger.create({
       trigger: intro ?? '#moment-1',
-      start: intro ? () => `top -${Math.round(window.innerHeight * 0.35)}px` : 'bottom 70%',
+      start: intro ? () => `top -${Math.round(window.innerHeight * 0.4)}px` : 'bottom 70%',
       once: true,
       onEnter: () => {
         if (this.sizeState === 'huge') this.transitionTo('large');

@@ -19,7 +19,7 @@ import gsap from 'gsap';
 /** Opacity of a word before it is "read". */
 const DIM = 0.22;
 /** Scroll units for the opening screen before statement 1 (each statement = 1). */
-const HERO = 0.45;
+const HERO = 0.5;
 
 export class IntroScroll {
   private scenes: HTMLElement[] = [];
@@ -52,7 +52,7 @@ export class IntroScroll {
         trigger: intro,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: reduced ? true : 0.6,
+        scrub: reduced ? true : 1.4, // longer catch-up = softer, less jolty
         onUpdate: (self) => this.sync(self.progress),
       },
     });
@@ -62,7 +62,7 @@ export class IntroScroll {
 
     // (The opening screen exits on its own, in lockstep with the nav — see syncExit.)
     // The progress line + counter arrive with statement 1.
-    tl.fromTo(this.railEls, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.12 }, HERO - 0.08);
+    tl.fromTo(this.railEls, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, HERO - 0.05);
 
     this.scenes.forEach((scene, i) => {
       const words = wordsByScene[i];
@@ -72,13 +72,13 @@ export class IntroScroll {
       // Enter.
       tl.fromTo(
         scene,
-        { autoAlpha: 0, y: reduced ? 0 : 28 },
-        { autoAlpha: 1, y: 0, duration: 0.1 },
-        i === 0 ? HERO - 0.05 : at
+        { autoAlpha: 0, y: reduced ? 0 : 20 },
+        { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power1.out' },
+        i === 0 ? HERO : at
       );
       // Exit (the last scene holds until the intro scrolls away).
       if (!last) {
-        tl.to(scene, { autoAlpha: 0, y: reduced ? 0 : -28, duration: 0.1 }, at + 0.9);
+        tl.to(scene, { autoAlpha: 0, y: reduced ? 0 : -20, duration: 0.2, ease: 'power1.in' }, at + 0.8);
       }
 
       // Word-by-word reveal.
@@ -91,10 +91,10 @@ export class IntroScroll {
             { opacity: DIM },
             {
               opacity: 1,
-              duration: 0.12,
+              duration: 0.2,
               stagger: { each: 0.5 / words.length, ease: 'none' },
             },
-            at + 0.1
+            at + 0.2
           );
         }
       }
@@ -104,9 +104,9 @@ export class IntroScroll {
       if (side.length) {
         tl.fromTo(
           side,
-          { autoAlpha: 0, y: reduced ? 0 : 24 },
-          { autoAlpha: 1, y: 0, duration: 0.14, stagger: 0.08 },
-          at + 0.1
+          { autoAlpha: 0, y: reduced ? 0 : 20 },
+          { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.1, ease: 'power1.out' },
+          at + 0.3
         );
       }
       // Staggered items (checklist, workload rows) land after the copy.
@@ -114,15 +114,32 @@ export class IntroScroll {
       if (items.length) {
         tl.fromTo(
           items,
-          { autoAlpha: 0, y: reduced ? 0 : 18 },
-          { autoAlpha: 1, y: 0, duration: 0.1, stagger: 0.1 },
-          at + (last ? 0.22 : 0.52)
+          { autoAlpha: 0, y: reduced ? 0 : 16 },
+          { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.14, ease: 'power1.out' },
+          at + (last ? 0.3 : 0.62)
         );
       }
     });
 
     // Pad the tail so progress maps cleanly onto the timeline.
     tl.set({}, {}, this.total);
+
+    // Workload accordion: one panel open at a time.
+    const items = Array.from(intro.querySelectorAll<HTMLElement>('.intro-acc__item'));
+    items.forEach((item) => {
+      const head = item.querySelector<HTMLButtonElement>('.intro-acc__head');
+      head?.addEventListener('click', () => {
+        const open = !item.classList.contains('is-open');
+        items.forEach((o) => {
+          o.classList.remove('is-open');
+          o.querySelector('.intro-acc__head')?.setAttribute('aria-expanded', 'false');
+        });
+        if (open) {
+          item.classList.add('is-open');
+          head.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
 
     // The background video is decoration; honour reduced motion.
     if (reduced) intro.querySelector<HTMLVideoElement>('.intro__video')?.pause();
@@ -183,7 +200,7 @@ export class IntroScroll {
   private syncExit(): void {
     const y = window.scrollY;
     const vh = window.innerHeight;
-    const dist = vh * 0.3; // scroll distance for the exit
+    const dist = vh * 0.4; // scroll distance for the exit (longer = calmer)
     const p = Math.min(1, y / dist);
 
     this.heroEl.style.transform = `translateY(${-p * vh * 0.85}px)`;

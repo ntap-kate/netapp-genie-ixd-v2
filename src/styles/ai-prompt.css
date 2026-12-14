@@ -173,22 +173,21 @@
 }
 
 /* =====================================================================
-   Figma "prompt-bubble-lg" (node 389:9877): 96% white card, 12px radius,
-   1.5px gradient stroke (#E761FF → #4271F9), blue-gradient sparkle + send,
-   tools row = Solve problems ▾ · add · attach · mic. Letter-spacing 0.04em.
-   Width stays 800px max (hard requirement).
+   AI intro page only (body.page-ai) — Figma "prompt-bubble-lg" (389:9877):
+   96% white card, 12px radius, 1.5px gradient stroke (#E761FF → #4271F9),
+   Figma-exported sparkle / send / tool icons. Width stays 800px max.
    ===================================================================== */
-.ai-prompt {
+.page-ai .ai-prompt {
   background: rgba(255, 255, 255, 0.96);
   border: none;
   border-radius: 12px;
   gap: 10px;
-  letter-spacing: var(--ls-ui);
+  letter-spacing: var(--ls-ui); /* 0.8px at 20px */
   box-shadow: 0 12px 40px rgba(10, 8, 30, 0.28);
 }
 
 /* Gradient stroke drawn inside the edge (masked ring). */
-.ai-prompt::before {
+.page-ai .ai-prompt::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -201,85 +200,81 @@
   pointer-events: none;
 }
 
-.ai-prompt.is-focused {
+.page-ai .ai-prompt.is-focused {
   border-color: transparent;
   box-shadow: 0 12px 40px rgba(10, 8, 30, 0.28), 0 0 0 3px rgba(66, 113, 249, 0.2);
 }
 
-/* Blue sparkle (the SVG is a mask so the Figma gradient shows through). */
-.prompt-icon {
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  opacity: 1;
-  background: linear-gradient(160deg, #00ddf4 0%, #0054d7 100%);
-  -webkit-mask: var(--icon) center / contain no-repeat;
-  mask: var(--icon) center / contain no-repeat;
-}
-
-.ai-prompt__top {
+.page-ai .ai-prompt__top {
   gap: 14px;
 }
 
-.ai-prompt__textarea {
-  line-height: 1.5;
+.page-ai .prompt-icon {
+  width: 24px;
+  height: 25px;
+  opacity: 1;
+}
+
+.page-ai .ai-prompt__textarea {
+  line-height: 1.5; /* 30px */
   letter-spacing: var(--ls-ui);
   color: #000;
 }
 
-.ai-prompt__textarea::placeholder {
+.page-ai .ai-prompt__textarea::placeholder {
   color: #000;
   opacity: 1;
 }
 
-/* Send: 30px blue gradient circle with a white arrow. */
-.send-btn {
-  background: linear-gradient(160deg, #00ddf4 0%, #0054d7 100%);
+/* The exported send icon is the whole 30px gradient circle + arrow. */
+.page-ai .send-btn {
+  width: 30px;
+  height: 30px;
+  background: none;
+  padding: 0;
 }
 
-/* Bottom row: Solve problems ▾ · tools · size toggle (right-aligned). */
-.ai-prompt__bottom {
+.page-ai .send-icon {
+  width: 30px;
+  height: 30px;
+  filter: none;
+}
+
+.page-ai .ai-prompt__bottom {
   gap: 20px;
 }
 
-.quick-action-chip {
+.page-ai .quick-action-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 1px;
   padding: 0;
   border: none;
   border-radius: 0;
   font-size: 16px;
   line-height: 24px;
+  letter-spacing: var(--ls-ui);
 }
 
-.quick-action-chip svg {
-  width: 9px;
-  height: 6px;
-  fill: none;
-  stroke: #1c1b1f;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.prompt-tools {
+.page-ai .prompt-tools {
   display: inline-flex;
   align-items: center;
   gap: 20px;
 }
 
-.prompt-tools svg {
+/* 20px icon boxes like the Figma bounding boxes; the exported vector is centred. */
+.page-ai .prompt-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 20px;
   height: 20px;
-  fill: none;
-  stroke: #1c1b1f;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-.ai-prompt.is-small .prompt-tools {
+.page-ai .prompt-glyph img {
+  display: block;
+}
+
+.page-ai .ai-prompt.is-small .prompt-tools {
   display: none;
 }

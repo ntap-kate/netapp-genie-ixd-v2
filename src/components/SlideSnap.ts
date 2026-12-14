@@ -321,8 +321,26 @@ export class SlideSnap {
   /** Settle a scroll that comes to rest inside a glide gap (scrollbar, etc.). */
   private onScroll(): void {
     const y = window.scrollY;
+    const prev = this.lastY;
     if (y !== this.lastY) this.lastDir = Math.sign(y - this.lastY);
     this.lastY = y;
+
+    // Content above the first slide (the AI intro page): scrolling down out of
+    // it lands exactly on the first slide instead of overshooting into it, and
+    // the momentum tail is swallowed so the hero isn't skipped.
+    const first = this.sections[0];
+    if (first && !this.animating && !this.isLocked() && this.lastDir > 0) {
+      const top0 = Math.round(first.getBoundingClientRect().top + y);
+      if (top0 > CONFIG.tol && prev <= top0 + CONFIG.tol && y > top0 + CONFIG.tol && y < top0 + window.innerHeight * 0.5) {
+        window.scrollTo(0, top0);
+        const now = performance.now();
+        this.holdUntil = now + CONFIG.momentumGapMs;
+        this.holdMin = now + CONFIG.minHoldMs;
+        this.holdMax = now + CONFIG.maxMomentumMs;
+        this.lastY = top0;
+        return;
+      }
+    }
     if (this.animating) return;
     window.clearTimeout(this.settleTimer);
     this.settleTimer = window.setTimeout(() => {

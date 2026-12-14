@@ -137,7 +137,7 @@ async function init(): Promise<void> {
   navBar.mount(); // z 40
   personaPicker.mount();
   scrollScenes.mount();
-  new IntroScroll().mount();
+  new IntroScroll().mount(); // no-op on pages without #intro
   new NewsCarousel().mount();
   new SlideSnap().mount();
   new VideoMorph().mount();

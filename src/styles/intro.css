@@ -1,13 +1,30 @@
 /*
- * intro.css — the scroll-driven intro above the hero (Figma "AI FRAME" 385:6860).
- * A static background, a counter + cyan progress line, and three statements that
- * play on scroll (IntroScroll.ts). Figma reference frame: 1600 × 930.
+ * intro.css — the scroll-driven intro on the AI page (ai.html).
+ * Source of truth: Figma "AI FRAME" 385:6860 (reference frame 1600 × 930).
+ *
+ * Text styles are copied from Figma (F37 Judge Extended):
+ *   Thin 95/104.5 +1px (hero) · Thin 39/50.7 · Thin 49/63.7 · Thin 31/40.3
+ *   Thin 76/83.6 +1px (numbers) · Regular 39/46.8 +1px · Regular 25/37.5 +0.8
+ *   Regular 20/30 +0.8 · Medium 16/20.8 +2px caps (eyebrows) · Regular 16/20.8 +1px caps (counter)
+ * Letter-spacing is written in em so it scales with the fluid sizes.
  */
+.page-ai {
+  /* Figma eyebrow/counter/body tracking, as em */
+  --ls-eyebrow-fig: 0.125em;  /* 2px @ 16px */
+  --ls-counter-fig: 0.0625em; /* 1px @ 16px */
+  --ls-body-fig: 0.04em;      /* 0.8px @ 20px */
+}
+
+/* Only the account control is dropped on this page; the pill stays centred. */
+.page-ai .nav-account {
+  display: none;
+}
+
 .intro {
   --intro-pad-x: clamp(24px, 11.94vw, 191px);   /* Figma 191 / 1600 */
   --intro-rail-top: 22vh;                       /* Figma 206 / 930 */
   --intro-dim: 0.22;
-  --intro-scroll: 380vh;                        /* opening screen + 3 statements */
+  --intro-scroll: 470vh;                        /* opening screen + 3 statements (slow, calm) */
 
   position: relative;
   height: calc(100vh + var(--intro-scroll));
@@ -22,34 +39,48 @@
   color: #fff;
 }
 
-/* Static: the background never moves (Integrated Bio feel). */
+/* ---- Background: exactly the Figma layers ------------------------------
+   A 1600×930 artboard scaled to cover the viewport (--u = px per Figma px):
+   dark base → gradient image (Figma "linear dodge" = plus-lighter) →
+   the video (Figma "color dodge", 49%), rotated 180° like the mock. */
 .intro__bg {
+  --u: max(calc(100vw / 1600), calc(100vh / 930));
   position: absolute;
   inset: 0;
   overflow: hidden;
-  isolation: isolate;               /* blend modes stay inside this box */
-  background: #110f1a;              /* the Figma "black box" */
+  background: #110f1a;
 }
 
-/* Gradient image, Figma "linear dodge" (= plus-lighter), exposure −10%,
-   saturation −42%. Zoomed into the violet band (≈40% of the image width,
-   found by matching the approved hero screenshot). */
-.intro__bg-image {
+.intro__art {
   position: absolute;
-  inset: 0;
-  background: center / max(250vw, 215vh) auto no-repeat;
-  background-position: 17% 42%;
-  mix-blend-mode: plus-lighter;
-  filter: saturate(0.58) brightness(0.9);
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 1600);
+  height: calc(var(--u) * 930);
+  transform: translate(-50%, -50%);
+  background: #110f1a;   /* the blend layers below mix against this */
+  isolation: isolate;
 }
 
-/* The swoosh video: Figma "color dodge" at 49% over the image. */
+/* Figma rect 2145×1208 at (−349, −280); the export adds a 19px blur margin. */
+.intro__art-grad {
+  position: absolute;
+  left: calc(var(--u) * -368);
+  top: calc(var(--u) * -299);
+  width: calc(var(--u) * 2183);
+  height: calc(var(--u) * 1246);
+  mix-blend-mode: plus-lighter;
+}
+
+/* Figma rect 1612×929 at (−12, 0), 49%, rotated 180°. */
 .intro__video {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: calc(var(--u) * -12);
+  top: 0;
+  width: calc(var(--u) * 1612);
+  height: calc(var(--u) * 929);
   object-fit: cover;
+  transform: rotate(180deg);
   mix-blend-mode: color-dodge;
   opacity: 0.49;
 }
@@ -87,26 +118,29 @@
 
 .intro__meta {
   position: absolute;
-  top: calc(var(--intro-rail-top) + 54px);
+  top: calc(var(--intro-rail-top) + 64px);
   left: var(--intro-pad-x);
 }
 
+/* Eyebrow: Medium 16 / 20.8, +2px, caps */
 .intro__eyebrow {
   margin: 0;
   font-weight: 500;
-  font-size: var(--text-eyebrow);
-  letter-spacing: var(--ls-eyebrow);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: var(--ls-eyebrow-fig);
   text-transform: uppercase;
-  line-height: var(--lh-eyebrow);
 }
 
+/* Counter: Regular 16 / 20.8, +1px, caps, #A8BCC7 */
 .intro__count {
-  margin: 4px 0 0;
+  margin: 9px 0 0;
   font-weight: 400;
-  font-size: var(--text-eyebrow);
-  letter-spacing: var(--ls-eyebrow);
-  line-height: var(--lh-eyebrow);
-  color: var(--color-eyebrow-muted);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: var(--ls-counter-fig);
+  text-transform: uppercase;
+  color: #a8bcc7;
   font-variant-numeric: tabular-nums;
 }
 
@@ -115,9 +149,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-
-.intro-scene {
   opacity: 0;
   visibility: hidden;
 }
@@ -136,16 +167,10 @@
   display: inline;
 }
 
-.intro-statement {
-  margin: 0;
-  font-weight: 100;
-  color: #fff;
-}
-
-/* Opening screen (Figma hero): centered headline, logos strip below. */
+/* Opening screen: Thin 95 / 104.5, +1px, centred. Title top 267, logos 534. */
 .intro-hero__title {
   position: absolute;
-  top: 22vh;
+  top: 28.7vh;
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -154,20 +179,29 @@
   font-weight: 100;
   font-size: clamp(40px, 5.94vw, 95px);
   line-height: 1.1;
+  letter-spacing: 0.0105em;
   color: #fff;
 }
 
 .intro-hero__logos {
   position: absolute;
-  top: 58vh;
+  top: 57.4vh;
   left: 50%;
   transform: translateX(-50%);
   width: min(var(--partners-width), 92vw);
+  opacity: 0.78;
 }
 
 .intro-hero__logos .hero__partners {
   margin-top: 0;
   width: 100%;
+}
+
+.intro-statement {
+  margin: 0;
+  font-weight: 100;
+  color: #fff;
+  letter-spacing: 0;
 }
 
 /* Scene 1: statement + checklist (left), assessment card (right). */
@@ -178,8 +212,9 @@
   width: min(740px, 46vw);
 }
 
+/* Thin 39 / 50.7 */
 .intro-scene--1 .intro-statement {
-  font-size: clamp(26px, 2.45vw, 39px);
+  font-size: clamp(26px, 2.44vw, 39px);
   line-height: 1.3;
 }
 
@@ -191,13 +226,15 @@
   gap: 10px;
 }
 
+/* Regular 25 / 37.5, +0.8px */
 .intro-checks li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-weight: 400;
   font-size: clamp(16px, 1.56vw, 25px);
   line-height: 1.5;
+  letter-spacing: 0.032em;
 }
 
 .intro-checks svg {
@@ -235,50 +272,70 @@
   border-radius: 2px;
 }
 
+/* "Assessment": Medium 16 / 20.8, +2px, caps, #A8BCC7 */
 .intro-card__eyebrow {
-  margin: clamp(14px, 3vh, 16px) 0 8px;
+  margin: clamp(14px, 3vh, 16px) 0 10px;
   font-weight: 500;
-  font-size: var(--text-eyebrow);
-  letter-spacing: var(--ls-eyebrow);
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: var(--ls-eyebrow-fig);
   text-transform: uppercase;
-  color: var(--color-eyebrow-muted);
+  color: #a8bcc7;
 }
 
+/* Body: Regular 20 / 30, +0.8px */
 .intro-card__body {
   margin: 0;
   font-weight: 400;
-  font-size: clamp(14px, 1.15vw, 18px);
-  line-height: 1.45;
+  font-size: clamp(14px, 1.25vw, 20px);
+  line-height: 1.5;
+  letter-spacing: var(--ls-body-fig);
 }
 
+/* Button (Figma 392:12069): cyan pill, padding 16/26, gap 8, Regular 20/30 +0.8px,
+   arrow_forward in a 22px box. */
 .intro-card__btn {
   margin-top: clamp(14px, 2.4vh, 24px);
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 22px;
-  border-radius: var(--radius-infinite);
+  gap: 8px;
+  padding: clamp(10px, 1.7vh, 16px) clamp(18px, 1.6vw, 26px);
+  border-radius: 100px;
   background: var(--color-eyebrow-cyan);
   color: #1e252f;
   font-weight: 400;
-  font-size: clamp(13px, 1.05vw, 17px);
-  line-height: 1.4;
+  font-size: clamp(14px, 1.25vw, 20px);
+  line-height: 1.5;
+  letter-spacing: var(--ls-body-fig);
   text-decoration: none;
-  transition: filter var(--dur-fast) var(--ease-out);
+  transition: filter var(--dur-base) var(--ease-out);
 }
 
 .intro-card__btn:hover {
   filter: brightness(1.08);
 }
 
-.intro-card__btn img {
-  width: 16px;
-  height: 16px;
+.intro-card__btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
-/* Scene 2: one long statement, indented like Figma (456 / 1600). */
+.intro-card__btn:hover .intro-card__btn-icon {
+  transform: translateX(3px);
+}
+
+.intro-card__btn-icon img {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+/* Scene 2: Thin 49 / 63.7, indented like Figma (456 / 1600). */
 .intro-statement--wide {
   position: absolute;
   top: calc(var(--intro-rail-top) + 51px);
@@ -288,7 +345,7 @@
   line-height: 1.3;
 }
 
-/* Scene 3: title + workload rows. */
+/* Scene 3: title + accordion. */
 .intro-scene--3 .intro-scene__main {
   position: absolute;
   top: calc(var(--intro-rail-top) + 51px);
@@ -296,72 +353,136 @@
   width: min(902px, 56.4vw);
 }
 
+/* Regular 39 / 46.8, +1px */
 .intro-title {
   margin: 0;
   font-weight: 400;
   font-size: clamp(24px, 2.44vw, 39px);
   line-height: 1.2;
+  letter-spacing: 0.0256em;
 }
 
-.intro-workloads {
+/* ---- Accordion (behaves like "A Better Way to Fly" on jeskojets.com) ----
+   Ruled rows, big titles, + that turns into −, hovering a row nudges it and
+   dims the others, one panel open at a time with a smooth height reveal. */
+.intro-acc {
   list-style: none;
-  margin: clamp(24px, 5vh, 54px) 0 0;
+  margin: clamp(22px, 4.5vh, 48px) 0 0;
   padding: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.intro-workloads li {
+.intro-acc__item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.intro-acc__head {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 24px;
-  padding: clamp(14px, 2.6vh, 24px) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  gap: clamp(20px, 2.4vw, 38px);
+  padding: clamp(14px, 2.4vh, 28px) 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.intro-workloads__num {
+/* Number: Thin 76 / 83.6, +1px, cyan */
+.intro-acc__num {
   flex: 0 0 auto;
-  width: 38px;
+  min-width: clamp(26px, 2.2vw, 36px);
   font-weight: 100;
-  font-size: clamp(36px, 3.8vw, 61px);
-  line-height: 1;
+  font-size: clamp(40px, 4.75vw, 76px);
+  line-height: 1.1;
+  letter-spacing: 0.013em;
   color: var(--color-eyebrow-cyan);
+  transition: transform 0.6s var(--ease-out);
 }
 
-.intro-workloads__name {
+/* Title: Thin 31 / 40.3 */
+.intro-acc__title {
   flex: 1 1 auto;
-  font-weight: 400;
-  font-size: clamp(16px, 1.56vw, 25px);
-  line-height: 1.4;
+  font-weight: 100;
+  font-size: clamp(20px, 1.94vw, 31px);
+  line-height: 1.3;
+  letter-spacing: 0;
+  transition: transform 0.6s var(--ease-out), opacity 0.45s var(--ease-out);
 }
 
-/* Plus control from Figma. Inert for now (no accordion copy supplied). */
-.intro-workloads__plus {
+.intro-acc__icon {
   flex: 0 0 auto;
   position: relative;
   width: 24px;
   height: 24px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.22);
+  transition: transform 0.6s var(--ease-out);
 }
 
-.intro-workloads__plus::before,
-.intro-workloads__plus::after {
-  content: '';
+.intro-acc__icon i {
   position: absolute;
   left: 50%;
   top: 50%;
-  background: rgba(255, 255, 255, 0.8);
+  background: #fff;
   transform: translate(-50%, -50%);
+  transition: transform 0.6s var(--ease-out), opacity 0.4s var(--ease-out);
 }
 
-.intro-workloads__plus::before {
-  width: 10px;
-  height: 1.5px;
+.intro-acc__icon i:first-child { width: 14px; height: 2px; }
+.intro-acc__icon i:last-child { width: 2px; height: 14px; }
+
+/* Hover: the row leans in, the rest step back. */
+@media (hover: hover) {
+  .intro-acc:hover .intro-acc__item:not(:hover) .intro-acc__title,
+  .intro-acc:hover .intro-acc__item:not(:hover) .intro-acc__num {
+    opacity: 0.4;
+  }
+  .intro-acc__head:hover .intro-acc__title { transform: translateX(10px); }
+  .intro-acc__head:hover .intro-acc__icon { transform: rotate(90deg); }
 }
 
-.intro-workloads__plus::after {
-  width: 1.5px;
-  height: 10px;
+.intro-acc__num { transition: transform 0.6s var(--ease-out), opacity 0.45s var(--ease-out); }
+
+/* Open: + becomes −. */
+.intro-acc__item.is-open .intro-acc__icon i:last-child {
+  transform: translate(-50%, -50%) scaleY(0);
+}
+
+/* Smooth height via grid rows (0fr → 1fr). */
+.intro-acc__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s var(--ease-out);
+}
+
+.intro-acc__item.is-open .intro-acc__panel {
+  grid-template-rows: 1fr;
+}
+
+.intro-acc__inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Panel copy: Regular 20 / 30, +0.8px */
+.intro-acc__inner p {
+  margin: 0;
+  padding: 0 0 clamp(16px, 3vh, 32px) calc(clamp(26px, 2.2vw, 36px) + clamp(20px, 2.4vw, 38px));
+  max-width: 640px;
+  font-weight: 400;
+  font-size: clamp(14px, 1.25vw, 20px);
+  line-height: 1.5;
+  letter-spacing: var(--ls-body-fig);
+  color: rgba(255, 255, 255, 0.82);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s var(--ease-out) 0.1s, transform 0.7s var(--ease-out) 0.1s;
+}
+
+.intro-acc__item.is-open .intro-acc__inner p {
+  opacity: 1;
+  transform: none;
 }
 
 /* Short viewports: tighten so nothing runs under the sticky prompt. */
@@ -389,4 +510,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .intro-word { opacity: 1; }
+  .intro-acc__panel,
+  .intro-acc__inner p { transition: none; }
 }
