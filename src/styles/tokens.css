@@ -22,7 +22,7 @@
   --partners-gap: 72px;
   --partners-fade: 18%;              /* static edge fade on each side */
   --partners-crawl-duration: 40s;    /* one full set (~1077px) ≈ 27px/s */
-  --modal-inset: 16px;
+  --modal-inset: 0px;                /* nav/account modals are full-bleed (team feedback, Nov 23) */
   --persona-line-gap: 46px;          /* Figma account modal / Home 2 line rhythm */
   /* --prompt-stack is published at runtime by AIPrompt.ts (viewport bottom ->
      prompt top edge); consumers provide a fallback. */
@@ -60,11 +60,20 @@
   --color-prompt-bg: #ffffff;
   --color-prompt-border: #c5cce0;
   --color-prompt-focus: #0066ff;
+  /* Focus glow: radial from the prompt's centre out to the farthest corner. */
+  --prompt-glow-from: rgba(123, 39, 255, 0.1);   /* #7B27FF @ 10% */
+  --prompt-glow-to: rgba(123, 39, 255, 0);
+  --dur-prompt-glow: 0.35s;
   --color-prompt-shadow: rgba(83, 101, 133, 0.06);
   --color-modal-bg: rgba(244, 241, 237, 0.98);
   --color-nav-modal-scrim: rgba(37, 25, 58, 0.55);   /* over menu.jpg */
   --color-account-scrim: rgba(0, 0, 0, 0.2);          /* Figma: 2 × 20% black */
   --account-video-opacity: 0.1;                       /* account.mp4 strength */
+  --account-card-max: 386px;                          /* Figma card width */
+  --account-grid-max: calc(3 * var(--account-card-max) + 2 * 31px);
+  --account-utility-offset: -24px;                    /* 32px below the cards */
+  --account-language-gap: 6px;                        /* text ↔ arrow */
+  --account-language-underline-gap: 4px;              /* text ↔ underline */
   --color-nav-selected: rgba(207, 221, 230, 0.53);    /* Figma selected nav control */
   --color-nav-resting-on-modal: rgba(0, 0, 0, 0.15);
   --color-chat-card: rgba(255, 255, 255, 0.95);
@@ -154,6 +163,7 @@
   --z-chat-modal: 10;
   --z-nav-modal: 20;
   --z-account-modal: 20;
+  --z-prompt-glow: 29;               /* focus glow, just under the prompt */
   --z-ai-prompt: 30;
   --z-nav-bar: 40;
 }
