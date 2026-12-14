@@ -50,10 +50,10 @@ const GROUPS: Group[] = [
   {
     key: 'marrow',
     label: 'Manage link hover',
-    fallback: 'purple',
+    fallback: 'black',
     options: [
-      { value: 'purple', label: 'Purple' },
       { value: 'black', label: 'Black' },
+      { value: 'purple', label: 'Purple' },
     ],
   },
 ];

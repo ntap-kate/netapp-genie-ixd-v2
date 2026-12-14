@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NetApp Genie — AI Intro Prototype</title>
   </head>
-  <body class="page-ai" data-acc="title" data-circ="tint" data-card="zoom" data-marrow="purple" data-link="nudge">
+  <body class="page-ai" data-acc="title" data-circ="tint" data-card="zoom" data-marrow="black" data-link="nudge">
     <!--
       Global interactive chrome (Nav Bar, Nav Modal, Account Modal, AI Prompt,
       AI Chat Modal) is created in TypeScript at runtime: the Nav Bar is inserted
@@ -347,13 +347,28 @@
         <div class="flow__fade-out" aria-hidden="true"></div>
       </div>
 
-      <!-- Closing section (placeholder) -->
-      <section class="dark-end" id="dark-end" data-nav-theme="dark">
-        <div class="dark-end__glow" aria-hidden="true"></div>
-        <div class="fwrap dark-end__inner">
-          <p class="tag tag--cyan">Placeholder section</p>
-          <h2 class="f-display f-display--light">Dark section goes here.</h2>
-          <p class="f-body f-body--light">This closing section is a placeholder so you can see the light-to-dark fade. Swap in the real content when you have it.</p>
+      <!-- Limitless AI (Figma 391:10169): the dark closing section -->
+      <section class="limit" id="dark-end" data-nav-theme="dark">
+        <img class="limit__bg limit__bg1" src="" data-media="flow/limit-bg1.jpg" alt="" />
+        <img class="limit__bg limit__bg2" src="" data-media="flow/limit-bg2.webp" alt="" />
+        <img class="limit__orb" src="" data-media="flow/limit-orb.jpg" alt="" />
+        <div class="limit__grain" aria-hidden="true"></div>
+        <div class="limit__fade" aria-hidden="true"></div>
+        <h2 class="limit__title">Limitless AI</h2>
+        <p class="limit__sub">No barriers.<br />No fragmentation.<br />No compromises.</p>
+        <div class="limit__blocks">
+          <a href="#" class="limit-block">
+            <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Modernize your data lake: Simplify data preparation for AI with NetApp’s intelligent platform</span></span>
+            <span class="limit-btn"><span>Experience StorageGRID</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-outward.svg" /></span></span>
+          </a>
+          <a href="#" class="limit-block">
+            <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Speed time to insight: Streamline fine-tuning, inferencing, and RAG with converged AI infrastructure</span></span>
+            <span class="limit-btn"><span>Discover AIPod</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-outward.svg" /></span></span>
+          </a>
+          <a href="#" class="limit-block">
+            <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Power demanding workloads: Deliver HPC performance with NVIDIA SuperPOD AI solutions</span></span>
+            <span class="limit-btn"><span>More on HPC</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-outward.svg" /></span></span>
+          </a>
         </div>
       </section>
     </main>

@@ -37,6 +37,7 @@ export class Flow {
     // The Figma arrow, used by the button "swap" hover and the link arrows.
     document.body.style.setProperty('--arrow', `url('${iconUrl('figma/btn-arrow-forward.svg')}')`);
 
+    document.body.style.setProperty('--arrow-out', `url('${iconUrl('figma/btn-arrow-outward.svg')}')`);
     this.reveals();
     this.accordion();
     this.carousel();
