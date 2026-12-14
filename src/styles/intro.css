@@ -22,9 +22,9 @@
 
 .intro {
   --intro-pad-x: clamp(24px, 11.94vw, 191px);   /* Figma 191 / 1600 */
-  --intro-rail-top: 22vh;                       /* Figma 206 / 930 */
+  --intro-rail-top: 16.77vh;                    /* Figma 156 / 930 (frame moved up 50px) */
   --intro-dim: 0.22;
-  --intro-scroll: 540vh;                        /* opening screen + 3 statements (slow, calm) */
+  --intro-scroll: 660vh;                        /* opening screen + 3 statements (slow, calm) */
 
   position: relative;
   height: calc(100vh + var(--intro-scroll));
@@ -434,12 +434,11 @@
 
 /* Hover: the row leans in, the rest step back. */
 @media (hover: hover) {
-  .intro-acc:hover .intro-acc__item:not(:hover) .intro-acc__title,
-  .intro-acc:hover .intro-acc__item:not(:hover) .intro-acc__num {
+  .intro-acc:has(.intro-acc__item:not(.is-open):hover) .intro-acc__item:not(:hover) .intro-acc__title,
+  .intro-acc:has(.intro-acc__item:not(.is-open):hover) .intro-acc__item:not(:hover) .intro-acc__num {
     opacity: 0.4;
   }
-  .intro-acc__head:hover .intro-acc__title { transform: translateX(10px); }
-  .intro-acc__head:hover .intro-acc__icon { transform: rotate(90deg); }
+  .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__title { transform: translateX(10px); }
 }
 
 .intro-acc__num { transition: transform 0.6s var(--ease-out), opacity 0.45s var(--ease-out); }
@@ -487,7 +486,7 @@
 
 /* Short viewports: tighten so nothing runs under the sticky prompt. */
 @media (max-height: 820px) {
-  .intro { --intro-rail-top: 18vh; }
+  .intro { --intro-rail-top: 14vh; }
   .intro-card__img { aspect-ratio: 345 / 110; }
   .intro-scene--1 .intro-scene__main { top: calc(var(--intro-rail-top) + 106px); }
   .intro-checks { margin-top: 18px; gap: 2px; }
@@ -529,13 +528,38 @@
   transition: background 0.4s var(--ease-out), transform 0.6s var(--ease-out);
 }
 @media (hover: hover) {
-  .intro-acc__head:hover .intro-acc__icon { transform: none; background: rgba(255, 255, 255, 0.2); }
-  .intro-acc__head:hover .intro-acc__icon i:first-child { transform: translate(-50%, -50%) scaleX(1.35); }
-  .intro-acc__head:hover .intro-acc__icon i:last-child { transform: translate(-50%, -50%) scaleY(0.4); }
+  /* Not-yet-open rows only: the circle fills and the plus inverts. Nothing happens once expanded. */
+  .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__icon { background: #fff; transform: scale(1.08); }
+  .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__icon i { background: #110f1a; }
 }
 
-/* ---- Slides 2–4 (statements) sit 50px higher so the Genie box clears them. */
-.intro-scene--1 .intro-scene__main,
-.intro-card,
-.intro-statement--wide,
-.intro-scene--3 .intro-scene__main { translate: 0 -20px; } /* less, so the title clears the progress line */
+
+/* ---- Light layer + Welcome slide (Figma 392:12082) ---- */
+.intro__light {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  /* ends exactly on the colour the light page below starts with (#F6F8FB) */
+  background: linear-gradient(to bottom, rgb(184, 200, 219) 0%, #dfe6ef 42%, #f6f8fb 100%);
+}
+.intro__light-inner { position: absolute; inset: 0; }
+
+.intro-scene--welcome { color: #1e252f; }
+.welcome-wrap {
+  position: absolute;
+  left: 0; right: 0;
+  top: 11vh;
+  width: 100%;
+  max-width: calc(1219px + 48px);
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+.intro-scene--welcome .f-display { font-size: clamp(34px, min(5.94vw, 9.5vh), 95px); margin-bottom: 3.5vh; }
+.intro-scene--welcome .welcome-card { aspect-ratio: auto; height: 38vh; min-height: 220px; }
+.intro-scene--welcome .welcome-side__img { aspect-ratio: auto; height: clamp(100px, 19vh, 241px); margin-bottom: clamp(10px, 1.6vh, 20px); }
+.intro-scene--welcome .welcome-side .f-body { font-size: clamp(14px, 1.1vw, 18px); margin: 4px 0 clamp(10px, 1.6vh, 18px); }
+.intro-scene--welcome .welcome-links { margin-top: 3.5vh; }
+.intro-scene--welcome .welcome-link__text { font-size: clamp(14px, 1.1vw, 18px); }

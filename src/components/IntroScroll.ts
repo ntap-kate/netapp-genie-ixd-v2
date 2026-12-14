@@ -1,18 +1,21 @@
 /**
  * IntroScroll
  * ---------------------------------------------------------------------------
- * The scroll-driven intro above the hero (Figma frame "AI FRAME", node 385:6860).
- * Pattern borrowed from integratedbio.com: the background never moves, and
- * three statements play one after another while the page scrolls.
+ * The scroll-driven intro on the AI page (Figma frame "AI FRAME", node 385:6860).
+ * One pinned frame plays, in order:
+ *   hero  →  statement 1  →  2  →  3  →  Welcome to NetApp
+ * The background never scrolls with the page. During the first three statements
+ * it is the dark video art; as statement 3 leaves, the dark art drifts up and
+ * dims while a light layer (grain swoosh) rises behind it — so "dark → light"
+ * is a parallax crossfade inside the frame, with no seam — and the Welcome
+ * content replaces the text exactly like the earlier slides. After that the
+ * frame releases and the page scrolls normally.
  *
- *   - `.intro` is a tall section; `.intro__sticky` pins to the viewport.
- *   - One scrubbed GSAP timeline (3 units = 3 scenes) drives the scene
- *     crossfades and the word-by-word gray → white reveal of each statement.
- *   - Counter ("01/03") and the cyan progress line follow scroll progress;
- *     the line fills 0 → 100% across each scene and restarts for the next.
+ *   - one scrubbed GSAP timeline drives scene fades, word reveals, the light layer
+ *   - counter ("01/03") + one long progress line cover the three statements
+ *   - hero and nav leave together as one rigid unit (see syncExit)
  *
- * Reduced motion: statements are fully white (no word reveal) and scenes cut
- * instead of sliding.
+ * Reduced motion: no word reveals or slides; scenes cut.
  */
 import gsap from 'gsap';
 
@@ -20,26 +23,32 @@ import gsap from 'gsap';
 const DIM = 0.22;
 /** Scroll units for the opening screen before statement 1 (each statement = 1). */
 const HERO = 0.5;
-/** Extra scroll after the last statement: it leaves while the light page fades up. */
-const TAIL = 0.5;
+/** Scroll units for the Welcome slide (enter + hold) after the last statement. */
+const WELCOME = 1.5;
 
 export class IntroScroll {
+  private root!: HTMLElement;
   private scenes: HTMLElement[] = [];
+  private welcome!: HTMLElement;
   private countEl!: HTMLElement;
   private fillEl!: HTMLElement;
   private heroEl!: HTMLElement;
   private railEls: HTMLElement[] = [];
-  private activeIdx = -2;
+  private activeState = -9; // -1 hero, 0..n-1 statements, n welcome
   private total = 0;
   private navEl: HTMLElement | null = null;
 
   mount(): void {
     const intro = document.querySelector<HTMLElement>('#intro');
     if (!intro) return;
+    this.root = intro;
     this.heroEl = intro.querySelector<HTMLElement>('.intro-scene--hero')!;
+    this.welcome = intro.querySelector<HTMLElement>('.intro-scene--welcome')!;
     this.railEls = Array.from(intro.querySelectorAll<HTMLElement>('.intro__rail, .intro__meta'));
     this.scenes = Array.from(
-      intro.querySelectorAll<HTMLElement>('.intro-scene:not(.intro-scene--hero)')
+      intro.querySelectorAll<HTMLElement>(
+        '.intro-scene:not(.intro-scene--hero):not(.intro-scene--welcome)'
+      )
     );
     this.countEl = intro.querySelector<HTMLElement>('[data-intro-count]')!;
     this.fillEl = intro.querySelector<HTMLElement>('.intro__rail-fill')!;
@@ -47,6 +56,7 @@ export class IntroScroll {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wordsByScene = this.scenes.map((s) => this.splitWords(s));
+    const welcomeWords = this.welcome ? this.splitWords(this.welcome) : [];
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -60,7 +70,7 @@ export class IntroScroll {
     });
 
     const n = this.scenes.length;
-    this.total = HERO + n + TAIL;
+    this.total = HERO + n + WELCOME;
 
     // (The opening screen exits on its own, in lockstep with the nav — see syncExit.)
     // The progress line + counter arrive with statement 1.
@@ -78,7 +88,7 @@ export class IntroScroll {
         { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power1.out' },
         i === 0 ? HERO : at
       );
-      // Exit (the last scene holds until the intro scrolls away).
+      // Exit.
       tl.to(
         scene,
         { autoAlpha: 0, y: reduced ? 0 : -20, duration: last ? 0.3 : 0.2, ease: 'power1.in' },
@@ -93,11 +103,7 @@ export class IntroScroll {
           tl.fromTo(
             words,
             { opacity: DIM },
-            {
-              opacity: 1,
-              duration: 0.2,
-              stagger: { each: 0.5 / words.length, ease: 'none' },
-            },
+            { opacity: 1, duration: 0.2, stagger: { each: 0.5 / words.length, ease: 'none' } },
             at + 0.2
           );
         }
@@ -125,16 +131,72 @@ export class IntroScroll {
       }
     });
 
+    // ---- Welcome slide: background goes dark → light, content replaces the text ----
+    const W0 = HERO + n - 0.1;
+    const light = intro.querySelector<HTMLElement>('.intro__light');
+    const lightInner = intro.querySelector<HTMLElement>('.intro__light-inner');
+    const darkBg = intro.querySelector<HTMLElement>('.intro__bg');
+    if (light && lightInner && darkBg) {
+      gsap.set(darkBg, { scale: 1.1, transformOrigin: '50% 0%' });
+      // The dark art drifts up and away (slow parallax); the light layer rises into place.
+      tl.to(darkBg, { yPercent: reduced ? 0 : -7, duration: 1.2, ease: 'power1.inOut' }, W0);
+      tl.fromTo(light, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'power1.inOut' }, W0 + 0.05);
+      tl.fromTo(
+        lightInner,
+        { yPercent: reduced ? 0 : 9 },
+        { yPercent: 0, duration: 1.2, ease: 'power1.out' },
+        W0
+      );
+    }
+    tl.to(this.railEls, { autoAlpha: 0, duration: 0.25 }, W0 + 0.05);
+
+    if (this.welcome) {
+      tl.fromTo(
+        this.welcome,
+        { autoAlpha: 0, y: reduced ? 0 : 20 },
+        { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power1.out' },
+        W0 + 0.4
+      );
+      if (welcomeWords.length) {
+        if (reduced) gsap.set(welcomeWords, { opacity: 1 });
+        else
+          tl.fromTo(
+            welcomeWords,
+            { opacity: DIM },
+            { opacity: 1, duration: 0.2, stagger: { each: 0.35 / welcomeWords.length, ease: 'none' } },
+            W0 + 0.45
+          );
+      }
+      const side = this.welcome.querySelectorAll<HTMLElement>('[data-intro-side]');
+      if (side.length) {
+        tl.fromTo(
+          side,
+          { autoAlpha: 0, y: reduced ? 0 : 24 },
+          { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.12, ease: 'power1.out' },
+          W0 + 0.65
+        );
+      }
+      const items = this.welcome.querySelectorAll<HTMLElement>('[data-intro-item]');
+      if (items.length) {
+        tl.fromTo(
+          items,
+          { autoAlpha: 0, y: reduced ? 0 : 16 },
+          { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.1, ease: 'power1.out' },
+          W0 + 0.95
+        );
+      }
+    }
+
     // Pad the tail so progress maps cleanly onto the timeline.
     tl.set({}, {}, this.total);
 
     // Workload accordion: one panel open at a time.
-    const items = Array.from(intro.querySelectorAll<HTMLElement>('.intro-acc__item'));
-    items.forEach((item) => {
+    const accItems = Array.from(intro.querySelectorAll<HTMLElement>('.intro-acc__item'));
+    accItems.forEach((item) => {
       const head = item.querySelector<HTMLButtonElement>('.intro-acc__head');
       head?.addEventListener('click', () => {
         const open = !item.classList.contains('is-open');
-        items.forEach((o) => {
+        accItems.forEach((o) => {
           o.classList.remove('is-open');
           o.querySelector('.intro-acc__head')?.setAttribute('aria-expanded', 'false');
         });
@@ -177,38 +239,44 @@ export class IntroScroll {
     return out;
   }
 
-  /** Counter, one long progress line, and which scene is interactive. */
+  /** Counter, one long progress line, interactive scene, and the nav theme. */
   private sync(progress: number): void {
     const n = this.scenes.length;
     const t = progress * this.total - HERO; // < 0 while the opening screen is up
-    const idx = t < 0 ? -1 : Math.min(n - 1, Math.floor(t));
+    const inWelcome = t >= n + 0.3;
+    const state = t < 0 ? -1 : inWelcome ? n : Math.min(n - 1, Math.floor(t));
 
     // One line across all statements: each fills a third of the width.
     this.fillEl.style.transform = `scaleX(${Math.min(1, Math.max(0, t / n))})`;
 
-    if (idx !== this.activeIdx) {
-      this.activeIdx = idx;
-      if (idx >= 0) this.countEl.textContent = String(idx + 1).padStart(2, '0');
-      this.heroEl.classList.toggle('is-active', idx < 0);
-      this.scenes.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    if (state !== this.activeState) {
+      this.activeState = state;
+      if (state >= 0 && state < n) this.countEl.textContent = String(state + 1).padStart(2, '0');
+      this.heroEl.classList.toggle('is-active', state < 0);
+      this.scenes.forEach((s, i) => s.classList.toggle('is-active', i === state));
+      this.welcome?.classList.toggle('is-active', state === n);
+      // The nav turns dark-on-light once the light layer is up.
+      this.root.dataset.navTheme = t >= n + 0.15 ? 'light' : 'dark';
     }
   }
 
   /**
-   * First scroll: the opening headline + logos and the nav bar leave the frame
-   * on the same scroll distance, so neither goes first. The hero rides up
-   * faster than the page; the nav (normally in flow, 1:1 with scroll) is eased
-   * to finish at exactly the same moment. Only while the nav is in flow — the
-   * scroll-up reveal (fixed) is untouched.
+   * First scroll: the opening headline + logos and the nav bar leave as ONE
+   * rigid unit — both are carried up at the same speed (faster than the page),
+   * so the nav never slides over the headline and neither "catches up" to the
+   * other. The nav is normally in flow (moves 1:1 with scroll); this adds the
+   * extra offset. Only while the nav is in flow — the scroll-up reveal (fixed)
+   * is untouched.
    */
   private syncExit(): void {
     const y = window.scrollY;
     const vh = window.innerHeight;
-    const dist = vh * 0.4; // scroll distance for the exit (longer = calmer)
-    const p = Math.min(1, y / dist);
+    const dist = vh * 0.4; // scroll distance over which the unit exits
+    const k = (vh * 0.72) / dist; // how much faster than the page it travels
+    const m = Math.min(y, dist);
 
-    this.heroEl.style.transform = `translateY(${-p * vh * 0.85}px)`;
-    this.heroEl.style.visibility = p >= 1 ? 'hidden' : '';
+    this.heroEl.style.transform = `translateY(${-k * m}px)`;
+    this.heroEl.style.visibility = y >= dist ? 'hidden' : '';
 
     const nav = this.navEl;
     if (!nav) return;
@@ -216,8 +284,7 @@ export class IntroScroll {
       nav.style.transform = '';
       return;
     }
-    const navH = nav.offsetHeight;
-    // In flow the nav already moves −y. Offset it so its position is −p·navH.
-    nav.style.transform = `translateY(${Math.min(y, dist) - p * navH}px)`;
+    // In flow the nav already moves −y; add the offset that makes it −k·m.
+    nav.style.transform = `translateY(${m * (1 - k)}px)`;
   }
 }
