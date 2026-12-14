@@ -16,8 +16,6 @@
 
   position: relative;
   z-index: 1;
-  margin-top: calc(-1 * var(--fade)); /* overlap the tail of the intro */
-  padding-top: var(--fade);
   color: var(--f-ink);
 }
 
@@ -65,7 +63,7 @@
 /* ---- Background (below the fade-in) ------------------------------------ */
 .flow__bg {
   position: absolute;
-  inset: var(--fade) 0 0 0;
+  inset: 0;
   z-index: 0;
   overflow: hidden;
   /* continues exactly from the fade-in's end colour down to white */
@@ -116,7 +114,7 @@
 /* Ambient options: aurora + dot field live in a clipped, viewport-fixed layer. */
 .flow__ambient {
   position: absolute;
-  inset: var(--fade) 0 0 0;
+  inset: 0;
   z-index: 0;
   clip-path: inset(0);
   pointer-events: none;
@@ -446,3 +444,30 @@
 .design-options__chip.is-on { background: #1e252f; color: #fff; border-color: #1e252f; }
 .design-options.is-min .design-options__group { display: none; }
 @media (max-width: 1100px) { .design-options { bottom: auto; top: 14px; } }
+
+/* Jesko-style hover: the plus lines animate (bar shrinks, rule stretches). */
+@media (hover: hover) {
+  .lacc__head:hover .lacc__icon { transform: none; background: #dde4ee; }
+  .lacc__head:hover .lacc__icon i:first-child { transform: translate(-50%, -50%) scaleX(1.35); }
+  .lacc__head:hover .lacc__icon i:last-child { transform: translate(-50%, -50%) scaleY(0.4); }
+}
+
+/* Dark → light fade: bottom of the intro, ends exactly on the light section's top colour. */
+.intro__fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 30vh;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    to bottom,
+    rgba(184, 200, 219, 0) 0%,
+    rgba(184, 200, 219, 0.03) 10%,
+    rgba(184, 200, 219, 0.12) 24%,
+    rgba(184, 200, 219, 0.3) 42%,
+    rgba(184, 200, 219, 0.58) 60%,
+    rgba(184, 200, 219, 0.84) 78%,
+    rgba(184, 200, 219, 0.96) 91%,
+    rgb(184, 200, 219) 100%
+  );
+}

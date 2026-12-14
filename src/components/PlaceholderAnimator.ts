@@ -105,17 +105,10 @@ export class PlaceholderAnimator {
       }),
       id
     );
-    await this.wait(2400, id);
-    await this.play(
-      gsap.to(state, {
-        n: 0,
-        duration: q.length * 0.016,
-        ease: 'none',
-        onUpdate: () => (text.textContent = q.slice(0, Math.round(state.n))),
-      }),
-      id
-    );
-    await this.wait(350, id);
+    await this.wait(2600, id);
+    // Forward only: clear in one beat, then type the next question.
+    text.textContent = '';
+    await this.wait(450, id);
   }
 
   private async doRoll(q: string, id: number): Promise<void> {

@@ -54,7 +54,7 @@ export class Flow {
             trigger: this.flow,
             start: 'top bottom',
             end: () => `+=${Math.round(vh() * 2.4)}`,
-            scrub: 1,
+            scrub: 2.5, // softer catch-up: less jumpy
             invalidateOnRefresh: true,
           },
         }
@@ -71,7 +71,7 @@ export class Flow {
             trigger: '#manage',
             start: 'top bottom',
             end: 'bottom bottom',
-            scrub: 1,
+            scrub: 2.5, // softer catch-up: less jumpy
             invalidateOnRefresh: true,
           },
         }

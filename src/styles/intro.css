@@ -513,3 +513,29 @@
   .intro-acc__panel,
   .intro-acc__inner p { transition: none; }
 }
+
+/* ---- Accordion refinements ----
+   Body copy lines up with the workload title (number column + gap).
+   Plus sits inside a circle (as in the Innovation accordion); on hover the
+   lines animate. */
+.intro-acc { --acc-num-w: clamp(30px, 2.6vw, 44px); --acc-gap: clamp(20px, 2.4vw, 38px); }
+.intro-acc__head { gap: var(--acc-gap); }
+.intro-acc__num { width: var(--acc-num-w); min-width: 0; }
+.intro-acc__inner p { padding-left: calc(var(--acc-num-w) + var(--acc-gap)); }
+.intro-acc__icon {
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.4s var(--ease-out), transform 0.6s var(--ease-out);
+}
+@media (hover: hover) {
+  .intro-acc__head:hover .intro-acc__icon { transform: none; background: rgba(255, 255, 255, 0.2); }
+  .intro-acc__head:hover .intro-acc__icon i:first-child { transform: translate(-50%, -50%) scaleX(1.35); }
+  .intro-acc__head:hover .intro-acc__icon i:last-child { transform: translate(-50%, -50%) scaleY(0.4); }
+}
+
+/* ---- Slides 2–4 (statements) sit 50px higher so the Genie box clears them. */
+.intro-scene--1 .intro-scene__main,
+.intro-card,
+.intro-statement--wide,
+.intro-scene--3 .intro-scene__main { translate: 0 -20px; } /* less, so the title clears the progress line */

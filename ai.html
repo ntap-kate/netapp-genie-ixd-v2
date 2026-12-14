@@ -21,6 +21,8 @@
       <!-- ============================================================= -->
       <section class="intro" id="intro" data-nav-theme="dark" aria-label="NetApp AI">
         <div class="intro__sticky">
+          <!-- Dark → light fade lives at the bottom of the intro, so there is no seam. -->
+          <div class="intro__fade" aria-hidden="true"></div>
           <!-- Exactly the Figma layers (AI FRAME 385:6860), in a 1600×930 artboard scaled to cover:
                dark base → gradient image (linear dodge) → video (color dodge, 49%, rotated 180° like the mock). -->
           <div class="intro__bg" aria-hidden="true">
@@ -136,7 +138,6 @@
       <!-- ============================================================= -->
       <div class="flow" id="flow" data-ambient="swoosh">
         <!-- Fade in from the intro (overlaps its tail) -->
-        <div class="flow__fade-in" aria-hidden="true"></div>
 
         <!-- Ambient layers (behind content) -->
         <div class="flow__bg" aria-hidden="true">
@@ -175,14 +176,6 @@
           <a href="#" class="welcome-link"><span class="tag">Video</span><span class="welcome-link__text">Jensen Huang &amp; George Kurian, NVIDIA &amp; NetApp - AI products →</span></a>
           <a href="#" class="welcome-link"><span class="tag">Guide</span><span class="welcome-link__text">Get the CIO’s guide to scaling AI to value →</span></a>
             </div>
-          </div>
-        </section>
-
-        <!-- 2 · Get started + customer logos -->
-        <section class="fsec fsec--start" id="get-started" data-nav-theme="light">
-          <div class="fwrap">
-            <h2 class="f-display rv">Get started with NetApp</h2>
-            <div class="logos-strip rv"><img src="" data-media="flow/logos-strip.svg" alt="Customers: AWS, DreamWorks, Thor, NVIDIA, Anaplan, Johnson &amp; Johnson" /></div>
           </div>
         </section>
 
