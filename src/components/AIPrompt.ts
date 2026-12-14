@@ -21,6 +21,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconUrl } from '../utils/assets';
+import { PlaceholderAnimator, type PhStyle } from './PlaceholderAnimator';
 
 type SizeState = 'huge' | 'large' | 'small';
 
@@ -32,6 +33,8 @@ export class AIPrompt {
   private readonly sendBtn: HTMLButtonElement;
   private sizeState: SizeState = 'huge';
   private readonly glow: HTMLDivElement;
+  private defaultPlaceholder = '';
+  private animator: PlaceholderAnimator | null = null;
 
   /** True on the AI intro page (ai.html): Figma "prompt-bubble-lg" look. */
   private readonly ai = document.body.classList.contains('page-ai');
@@ -72,6 +75,20 @@ export class AIPrompt {
     this.sizeToggle = this.el.querySelector('.size-toggle') as HTMLButtonElement;
     this.sizeToggleIcon = this.el.querySelector('.size-toggle-icon') as HTMLImageElement;
     this.sendBtn = this.el.querySelector('.send-btn') as HTMLButtonElement;
+    this.defaultPlaceholder = this.textarea.placeholder;
+
+    // AI page: animated suggested questions drawn over the textarea.
+    const phHost = this.el.querySelector<HTMLElement>('.ai-prompt__ph');
+    if (this.ai && phHost) {
+      this.animator = new PlaceholderAnimator(phHost);
+      this.animator.start();
+      this.textarea.addEventListener('input', () => {
+        this.el.classList.toggle('has-text', this.textarea.value.length > 0);
+      });
+      window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
+        if (e.detail.key === 'ph') this.animator?.setStyle(e.detail.value as PhStyle);
+      }) as EventListener);
+    }
 
     // Focus outline.
     // Focus: outline on the box + the viewport glow beneath it.
@@ -105,12 +122,15 @@ export class AIPrompt {
     return `
       <div class="ai-prompt__top">
         <img src="${ic('prompt-sparkle')}" alt="" aria-hidden="true" class="prompt-icon" />
-        <textarea
-          class="ai-prompt__textarea"
-          rows="1"
-          placeholder="What AI workloads are you building today?"
-          aria-label="AI prompt input"
-        ></textarea>
+        <div class="ai-prompt__field">
+          <textarea
+            class="ai-prompt__textarea"
+            rows="1"
+            placeholder="What AI workloads are you building today?"
+            aria-label="AI prompt input"
+          ></textarea>
+          <div class="ai-prompt__ph" aria-hidden="true"></div>
+        </div>
         <button class="send-btn" type="button" aria-label="Send prompt">
           <img src="${ic('prompt-send')}" alt="" aria-hidden="true" class="send-icon" />
         </button>
@@ -183,6 +203,8 @@ export class AIPrompt {
   /** Swap the placeholder (e.g. while the AI chat modal is open). */
   setPlaceholder(text: string): void {
     this.textarea.placeholder = text;
+    // AI page: the animated questions only run for the default placeholder.
+    this.el.classList.toggle('ph-static', this.animator !== null && text !== this.defaultPlaceholder);
   }
 
   /** Bounding rect of the prompt box — used by the chat modal to expand from. */
@@ -194,6 +216,7 @@ export class AIPrompt {
     const text = this.textarea.value.trim();
     if (!text) return;
     this.textarea.value = '';
+    this.el.classList.remove('has-text');
     this.onSubmit(text);
   }
 

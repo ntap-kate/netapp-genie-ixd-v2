@@ -17,6 +17,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/page.css';
 import './styles/intro.css';
+import './styles/flow.css';
 import './styles/nav.css';
 import './styles/modals.css';
 import './styles/ai-prompt.css';
@@ -35,6 +36,8 @@ import { NewsCarousel } from './components/NewsCarousel';
 import { SlideSnap } from './components/SlideSnap';
 import { VideoMorph } from './components/VideoMorph';
 import { IntroScroll } from './components/IntroScroll';
+import { Flow } from './components/Flow';
+import { DesignOptions } from './components/DesignOptions';
 import type { PersonaChangeDetail } from './state/persona';
 import { fontUrl, iconUrl, mediaUrl } from './utils/assets';
 
@@ -135,12 +138,19 @@ async function init(): Promise<void> {
   accountModal.mount(); // z 20
   aiPrompt.mount(); // z 30
   navBar.mount(); // z 40
-  personaPicker.mount();
-  scrollScenes.mount();
-  new IntroScroll().mount(); // no-op on pages without #intro
-  new NewsCarousel().mount();
-  new SlideSnap().mount();
-  new VideoMorph().mount();
+  // Page-specific pieces only mount where their markup exists (the original
+  // homepage has the stage/moments; the AI page has the intro + flow).
+  const hasHome = !!document.querySelector('#moment-1');
+  if (hasHome) {
+    personaPicker.mount();
+    scrollScenes.mount();
+    new NewsCarousel().mount();
+    new SlideSnap().mount();
+    new VideoMorph().mount();
+  }
+  new IntroScroll().mount(); // no-op without #intro
+  new Flow().mount(); // no-op without #flow
+  if (document.body.classList.contains('page-ai')) new DesignOptions().mount();
 
   // --- Scroll lock while any modal is open --------------------------------
   // Keeps the page (and the in-flow nav bar) from scrolling away behind a

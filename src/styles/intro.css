@@ -24,7 +24,7 @@
   --intro-pad-x: clamp(24px, 11.94vw, 191px);   /* Figma 191 / 1600 */
   --intro-rail-top: 22vh;                       /* Figma 206 / 930 */
   --intro-dim: 0.22;
-  --intro-scroll: 470vh;                        /* opening screen + 3 statements (slow, calm) */
+  --intro-scroll: 540vh;                        /* opening screen + 3 statements (slow, calm) */
 
   position: relative;
   height: calc(100vh + var(--intro-scroll));

@@ -130,334 +130,209 @@
       </section>
 
       <!-- ============================================================= -->
-      <!-- Stage: moments 1–2 share one sticky earth video (Figma Home,  -->
-      <!-- Home 2). The background stays put while the sections          -->
-      <!-- scroll over it; ScrollScenes.ts scrubs its zoom and dimming.  -->
+      <!-- Flow: light sections (Figma 392:12082). The top fades in from the  -->
+      <!-- dark intro, the bottom fades out to the dark closing section — no  -->
+      <!-- hard edges. Ambient background is switchable (design options).     -->
       <!-- ============================================================= -->
-      <div class="stage" id="stage">
-        <div class="stage__bg" aria-hidden="true">
-          <!-- The zoom wrapper carries the scroll push-in, so the video element
-               itself stays transform-free: VideoMorph.ts moves this one video
-               into the featured card on the way to Recommended. -->
-          <div class="stage__zoom">
-            <video
-              class="stage__video"
-              autoplay
-              muted
-              loop
-              playsinline
-              data-video="space_video_1.mp4"
-            ></video>
+      <div class="flow" id="flow" data-ambient="swoosh">
+        <!-- Fade in from the intro (overlaps its tail) -->
+        <div class="flow__fade-in" aria-hidden="true"></div>
+
+        <!-- Ambient layers (behind content) -->
+        <div class="flow__bg" aria-hidden="true">
+          <img class="flow__swoosh flow__swoosh--top" src="" data-media="flow/swoosh-top.jpg" alt="" />
+          <img class="flow__swoosh flow__swoosh--bottom" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
+          <div class="flow__grain"></div>
+        </div>
+        <div class="flow__ambient" aria-hidden="true">
+          <div class="amb amb--aurora">
+            <i class="blob blob--1"></i><i class="blob blob--2"></i><i class="blob blob--3"></i><i class="blob blob--cursor"></i>
           </div>
-          <div class="moment__overlay moment__overlay--top"></div>
-          <div class="moment__overlay moment__overlay--bottom"></div>
-          <div class="stage__dim"></div>
+          <canvas class="amb amb--dots"></canvas>
         </div>
 
-        <!-- Section 1: Hero -->
-        <section class="moment moment--hero" id="moment-1" data-nav-theme="dark">
-          <div class="moment__content hero__content">
-            <h1 class="hero__headline">The fastest enterprise storage on the planet</h1>
-            <p class="hero__subcopy">
-              NetApp provides enterprise storage, data management, and built-in
-              security to help organizations store, protect, and move data across
-              on-premises and cloud environments.
-            </p>
-            <!-- Partner logos: a slow left→right crawl through a static edge fade.
-                 The set is rendered twice for a seamless loop; the copy is aria-hidden. -->
-            <div class="hero__partners" role="list" aria-label="Customers">
-              <div class="partner-marquee__track">
-                <div class="partner-marquee__set" role="listitem">
-                  <img class="partner-logo partner-logo--dim" src="" data-media="logos/mahindra.svg" alt="Mahindra" width="152" height="17" />
-                  <img class="partner-logo partner-logo--dim" src="" data-media="logos/sp-global.svg" alt="S&amp;P Global" width="126" height="27" />
-                  <img class="partner-logo partner-logo--dim" src="" data-media="logos/esa.svg" alt="ESA" width="93" height="34" />
-                  <img class="partner-logo" src="" data-media="logos/porsche-motorsport.svg" alt="Porsche Motorsport" width="144" height="27" />
-                  <img class="partner-logo" src="" data-media="logos/aston-martin.svg" alt="Aston Martin" width="130" height="53" />
+        <!-- 1 · Welcome -->
+        <section class="fsec fsec--welcome" id="welcome" data-nav-theme="light">
+          <div class="fwrap">
+            <h2 class="f-display rv">Welcome to NetApp</h2>
+            <div class="welcome-grid">
+              <a href="#" class="welcome-card rv">
+                <img src="" data-media="flow/card-dark.jpg" alt="" />
+                <div class="welcome-card__body">
+                  <p class="tag tag--cyan">Ready to get started?</p>
+                  <p class="welcome-card__text">Get your AI data flowing from edge to core to cloud. Talk to an AI specialist →</p>
                 </div>
-                <div class="partner-marquee__set" aria-hidden="true">
-                  <img class="partner-logo partner-logo--dim" src="" data-media="logos/mahindra.svg" alt="" width="152" height="17" />
-                  <img class="partner-logo partner-logo--dim" src="" data-media="logos/sp-global.svg" alt="" width="126" height="27" />
-                  <img class="partner-logo partner-logo--dim" src="" data-media="logos/esa.svg" alt="" width="93" height="34" />
-                  <img class="partner-logo" src="" data-media="logos/porsche-motorsport.svg" alt="" width="144" height="27" />
-                  <img class="partner-logo" src="" data-media="logos/aston-martin.svg" alt="" width="130" height="53" />
-                </div>
+              </a>
+              <div class="welcome-side rv">
+                <img src="" data-media="flow/card-people.jpg" alt="" class="welcome-side__img" />
+                <p class="tag">Connect</p>
+                <p class="f-body">Connect with the NetApp team to discuss your storage needs.</p>
+                <a href="#" class="btn-pill btn-pill--white">Talk to a specialist <span class="btn-pill__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a>
+              </div>
+            </div>
+            <div class="welcome-links rv">
+          <a href="#" class="welcome-link"><span class="tag">Guide</span><span class="welcome-link__text">Get the CIO’s guide to scaling AI to value →</span></a>
+          <a href="#" class="welcome-link"><span class="tag">Video</span><span class="welcome-link__text">Jensen Huang &amp; George Kurian, NVIDIA &amp; NetApp - AI products →</span></a>
+          <a href="#" class="welcome-link"><span class="tag">Guide</span><span class="welcome-link__text">Get the CIO’s guide to scaling AI to value →</span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 · Get started + customer logos -->
+        <section class="fsec fsec--start" id="get-started" data-nav-theme="light">
+          <div class="fwrap">
+            <h2 class="f-display rv">Get started with NetApp</h2>
+            <div class="logos-strip rv"><img src="" data-media="flow/logos-strip.svg" alt="Customers: AWS, DreamWorks, Thor, NVIDIA, Anaplan, Johnson &amp; Johnson" /></div>
+          </div>
+        </section>
+
+        <!-- 3 · One platform -->
+        <section class="fsec fsec--platform" id="platform" data-nav-theme="light">
+          <div class="fwrap">
+            <div class="platform-head">
+              <h2 class="f-display rv">One platform. Total visibility. Zero guesswork.</h2>
+              <div class="platform-points rv">
+                <p class="tag tag--dark">Unified data management</p>
+                <ul class="check-list">
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg>High-performance data management</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg>Security across hybrid environments</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11" /></svg>Seamless integration and automation</li>
+                </ul>
+                <a href="#" class="btn-pill btn-pill--purple">Play demo <span class="btn-pill__icon btn-pill__icon--play"></span></a>
+              </div>
+            </div>
+            <div class="platform-visual rv">
+              <img class="platform-visual__bg" src="" data-media="flow/platform-bg.jpg" alt="" />
+              <div class="platform-visual__window"><span class="dots"><i></i><i></i><i></i></span><img src="" data-media="flow/platform-ui.png" alt="NetApp console dashboard" /></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 · Innovation / accordion -->
+        <section class="fsec fsec--innovation" id="innovation" data-nav-theme="light">
+          <div class="fwrap">
+            <h2 class="f-display rv">Innovation. Reliability. Performance.</h2>
+            <div class="innovation-grid">
+              <ul class="lacc rv" data-lacc>
+          <li class="lacc__item is-open">
+            <button class="lacc__head" type="button" aria-expanded="true">
+              <span class="lacc__title">Advanced Data Management</span>
+              <span class="lacc__icon" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <div class="lacc__panel"><div class="lacc__inner">
+              <p>Our systems provide comprehensive data management, optimizing performance and ensuring data integrity.</p>
+              <a href="#" class="btn-pill btn-pill--dark">Learn more <span class="btn-pill__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a>
+            </div></div>
+          </li>
+          <li class="lacc__item">
+            <button class="lacc__head" type="button" aria-expanded="false">
+              <span class="lacc__title">Intelligent Automation</span>
+              <span class="lacc__icon" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <div class="lacc__panel"><div class="lacc__inner">
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a href="#" class="btn-pill btn-pill--dark">Learn more <span class="btn-pill__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a>
+            </div></div>
+          </li>
+          <li class="lacc__item">
+            <button class="lacc__head" type="button" aria-expanded="false">
+              <span class="lacc__title">Robust Security Protocols</span>
+              <span class="lacc__icon" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <div class="lacc__panel"><div class="lacc__inner">
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a href="#" class="btn-pill btn-pill--dark">Learn more <span class="btn-pill__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a>
+            </div></div>
+          </li>
+          <li class="lacc__item">
+            <button class="lacc__head" type="button" aria-expanded="false">
+              <span class="lacc__title">Seamless Integration</span>
+              <span class="lacc__icon" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <div class="lacc__panel"><div class="lacc__inner">
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              <a href="#" class="btn-pill btn-pill--dark">Learn more <span class="btn-pill__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a>
+            </div></div>
+          </li>
+              </ul>
+              <div class="innovation-visual rv"><img src="" data-media="flow/server.png" alt="NetApp storage system" /></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 · Industries carousel -->
+        <section class="fsec fsec--industry" id="industry" data-nav-theme="light">
+          <div class="fwrap">
+            <div class="industry-head rv">
+              <h2 class="f-title">Data solutions built for your industry</h2>
+              <div class="industry-arrows">
+                <button class="arrow-btn" type="button" aria-label="Previous" data-ind="prev"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
+                <button class="arrow-btn" type="button" aria-label="Next" data-ind="next"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
+              </div>
+            </div>
+            <div class="industry-track rv" data-ind-track>
+            <article class="ind-card">
+              <img src="" data-media="flow/ind-healthcare.jpg" alt="" />
+              <p class="ind-card__tag">Healthcare</p>
+            </article>
+            <article class="ind-card">
+              <img src="" data-media="flow/ind-public.jpg" alt="" />
+              <p class="ind-card__tag">US public sector</p>
+            </article>
+            <article class="ind-card">
+              <img src="" data-media="flow/ind-finance.jpg" alt="" />
+              <p class="ind-card__tag">Financial services</p>
+            </article>
+            <article class="ind-card">
+              <img src="" data-media="flow/ind-public.jpg" alt="" />
+              <p class="ind-card__tag">Manufacturing</p>
+            </article>
+            <article class="ind-card">
+              <img src="" data-media="flow/ind-finance.jpg" alt="" />
+              <p class="ind-card__tag">Energy</p>
+            </article>
+            <article class="ind-card">
+              <img src="" data-media="flow/ind-healthcare.jpg" alt="" />
+              <p class="ind-card__tag">Retail</p>
+            </article>
+            </div>
+            <div class="industry-progress rv" aria-hidden="true"><span data-ind-bar></span></div>
+          </div>
+        </section>
+
+        <!-- 6 · Manage & optimize -->
+        <section class="fsec fsec--manage" id="manage" data-nav-theme="light">
+          <div class="fwrap">
+            <h2 class="f-title rv">Manage and optimize your data</h2>
+            <div class="manage-table rv">
+              <div class="manage-cell"><span>Manage data</span></div>
+              <div class="manage-rows">
+          <a href="#" class="manage-row"><span>Set up data storage</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
+          <a href="#" class="manage-row"><span>Configure data backup</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
+          <a href="#" class="manage-row"><span>Implement data security</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
+              </div>
+              <div class="manage-cell"><span>Optimize performance</span></div>
+              <div class="manage-rows">
+          <a href="#" class="manage-row"><span>Enhance storage speed</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
+          <a href="#" class="manage-row"><span>Monitor system health</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
+          <a href="#" class="manage-row"><span>Automate performance tuning</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Section 2: Persona Builder -->
-        <section class="moment moment--stage moment--center" id="moment-2" data-nav-theme="dark">
-          <div class="moment__content persona__content">
-            <h2 class="persona__headline">Find the right NetApp solution for you</h2>
-            <!-- Inline persona dropdowns are injected into the slots by PersonaPicker.ts. -->
-            <div class="persona__sentence">
-              <p class="persona-line">I’m <span data-persona-article="role">a</span> <span class="persona-dd-slot" data-persona-dd="role"></span></p>
-              <p class="persona-line">focused on <span class="persona-dd-slot" data-persona-dd="goal"></span></p>
-            </div>
-          </div>
-        </section>
-
+        <!-- Fade out to the dark closing section -->
+        <div class="flow__fade-out" aria-hidden="true"></div>
       </div>
 
-      <!-- ============================================================= -->
-      <!-- Section 4: Recommended (light) -->
-      <!-- ============================================================= -->
-      <section class="moment moment--light" id="moment-4" data-nav-theme="light">
-        <div class="moment__content recommended__content">
-          <div class="recommended__head">
-            <h2 class="recommended__title">Recommended for you</h2>
-            <div class="recommended__arrows">
-              <button class="carousel-arrow" type="button" aria-label="Previous">
-                <img src="" alt="" aria-hidden="true" class="carousel-arrow__icon" data-icon="ic_arrow_left.svg" />
-              </button>
-              <button class="carousel-arrow" type="button" aria-label="Next">
-                <img src="" alt="" aria-hidden="true" class="carousel-arrow__icon" data-icon="ic_arrow_right.svg" />
-              </button>
-            </div>
-          </div>
-          <div class="recommended__grid">
-            <article class="feature-card">
-              <!-- Receives the stage video at the end of the persona → Recommended
-                   morph (VideoMorph.ts). -->
-              <div class="feature-card__media" aria-hidden="true"></div>
-              <div class="feature-card__overlay"></div>
-              <div class="feature-card__body">
-                <p class="eyebrow eyebrow--muted">Data infrastructure at scale</p>
-                <p class="feature-card__text">
-                  Support mission-critical operations with high-performance storage,
-                  hybrid cloud flexibility, and resilient data infrastructure.
-                </p>
-                <a href="#" class="btn btn--white">
-                  Explore infrastructure solutions
-                  <img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" />
-                </a>
-              </div>
-            </article>
-            <div class="recommended__side">
-              <div class="side-card__img" data-bg="product-overview-card.png"></div>
-              <div class="side-card__body">
-                <p class="eyebrow eyebrow--dark">Product overview</p>
-                <p class="side-card__text">
-                  Explore NetApp products and platform capabilities.
-                </p>
-                <a href="#" class="btn btn--soft">Learn more<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-              </div>
-            </div>
-          </div>
+      <!-- Closing section (placeholder) -->
+      <section class="dark-end" id="dark-end" data-nav-theme="dark">
+        <div class="dark-end__glow" aria-hidden="true"></div>
+        <div class="fwrap dark-end__inner">
+          <p class="tag tag--cyan">Placeholder section</p>
+          <h2 class="f-display f-display--light">Dark section goes here.</h2>
+          <p class="f-body f-body--light">This closing section is a placeholder so you can see the light-to-dark fade. Swap in the real content when you have it.</p>
         </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- Section 5: Customer Story -->
-      <!-- ============================================================= -->
-      <section class="moment moment--story" id="moment-5" data-nav-theme="dark">
-        <video
-          class="moment__video"
-          autoplay
-          muted
-          loop
-          playsinline
-          data-video="space_video_2.mp4"
-        ></video>
-        <div class="moment__overlay moment__overlay--story"></div>
-        <!-- Figma Home 5: ESA logo top-right (107×39 at x1303, y94 of 1600×930). -->
-        <img class="story__logo" src="" data-media="logos/esa.svg" alt="European Space Agency" width="107" height="39" />
-        <div class="moment__content story__content">
-          <p class="eyebrow eyebrow--cyan">Customer story</p>
-          <h2 class="story__headline">
-            The European Space Agency uses NetApp to store, manage, and protect the
-            data behind discovery at massive scale.
-          </h2>
-          <a href="#" class="btn btn--ghost">Read the story<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-        </div>
-      </section>
-
-      <!-- ============================================================= -->
-      <!-- Section 6: Home 6 — news, next steps, resources, footer        -->
-      <!-- Figma "Home 6" 1:1020 (Next steps 1:1021, footer 1:1151)       -->
-      <!-- ============================================================= -->
-      <section class="footer-section" id="moment-6">
-        <!-- News carousel (NewsCarousel.ts) -->
-        <div class="news" data-carousel data-nav-theme="light">
-          <div class="home6-inner">
-            <p class="eyebrow eyebrow--purple">Latest at NetApp</p>
-            <div class="news__head">
-              <h2 class="news__title">News and announcements</h2>
-              <div class="carousel-nav">
-                <button class="carousel-nav__btn" type="button" aria-label="Previous news" data-carousel-prev>
-                  <img src="" alt="" aria-hidden="true" data-icon="ic_arrow_left.svg" />
-                </button>
-                <button class="carousel-nav__btn" type="button" aria-label="Next news" data-carousel-next>
-                  <img src="" alt="" aria-hidden="true" data-icon="ic_arrow_right.svg" />
-                </button>
-              </div>
-            </div>
-            <div class="news__track" data-carousel-track tabindex="0" aria-label="News and announcements">
-              <article class="news-card">
-                <p class="news-card__tag">AWS re:Invent</p>
-                <p class="news-card__text">Join NetApp at AWS Summit Berlin to explore cloud, AI, and modern data infrastructure.</p>
-                <a href="#" class="btn btn--soft">Explore AWS Summit Berlin<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-              </article>
-              <article class="news-card">
-                <p class="news-card__tag">Gartner</p>
-                <p class="news-card__text">Discover why Gartner recognizes NetApp for leadership in enterprise storage and data infrastructure.</p>
-                <a href="#" class="btn btn--soft">Read the Gartner report<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-              </article>
-              <article class="news-card">
-                <p class="news-card__tag">Analyst report</p>
-                <p class="news-card__text">Get the latest analyst perspective on cyber resilience, data protection, and AI-ready infrastructure.</p>
-                <a href="#" class="btn btn--soft">Download the report<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-              </article>
-              <!-- Placeholder cards (not in Figma) so the carousel has somewhere to go. -->
-              <article class="news-card" data-placeholder>
-                <p class="news-card__tag">NetApp INSIGHT</p>
-                <p class="news-card__text">Watch the keynotes and breakout sessions on intelligent data infrastructure on demand.</p>
-                <a href="#" class="btn btn--soft">Watch on demand<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-              </article>
-              <article class="news-card" data-placeholder>
-                <p class="news-card__tag">Press release</p>
-                <p class="news-card__text">NetApp expands AFX and AI Data Engine to speed the path from raw data to AI-ready data.</p>
-                <a href="#" class="btn btn--soft">Read the announcement<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-              </article>
-              <article class="news-card" data-placeholder>
-                <p class="news-card__tag">Blog</p>
-                <p class="news-card__text">See how enterprises are building secure, AI-ready data pipelines across hybrid cloud.</p>
-                <a href="#" class="btn btn--soft">Read the blog<img src="" alt="" aria-hidden="true" class="btn__icon" data-icon="ic_arrow_outward.svg" /></a>
-              </article>
-            </div>
-            <div class="carousel-progress" aria-hidden="true"><span class="carousel-progress__bar" data-carousel-bar></span></div>
-          </div>
-        </div>
-
-        <!-- Next steps + Resources and support (one white block, shared glow) -->
-        <div class="next-steps-section" data-nav-theme="light">
-          <div class="home6-inner">
-            <div class="next-steps-head">
-              <div>
-                <p class="eyebrow eyebrow--purple">Next steps</p>
-                <h2 class="next-steps-title">Take the next step toward cyber resilience</h2>
-              </div>
-              <div class="quick-links">
-                <p class="quick-links__title">Emma’s quick start links</p>
-                <ul class="quick-links__list">
-                  <li><a href="#" class="quick-links__item"><img src="" alt="" aria-hidden="true" data-media="illustration/illustration_account_tree.png" class="quick-links__icon" /><span>Explore your workflows&nbsp;→</span></a></li>
-                  <li><a href="#" class="quick-links__item"><img src="" alt="" aria-hidden="true" data-media="illustration/illustration_assignment_ind.png" class="quick-links__icon" /><span>Manage your profile&nbsp;→</span></a></li>
-                  <li><a href="#" class="quick-links__item"><img src="" alt="" aria-hidden="true" data-media="illustration/illustration_border_all.png" class="quick-links__icon" /><span>Open your workspace&nbsp;→</span></a></li>
-                  <li><a href="#" class="quick-links__item"><img src="" alt="" aria-hidden="true" data-media="illustration/illustration_database.png" class="quick-links__icon" /><span>Connect your data&nbsp;→</span></a></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="image-cards-grid">
-              <a href="#" class="image-card">
-                <span class="image-card__img" data-bg="card-1.jpg"></span>
-                <span class="image-card__eyebrow">Solutions</span>
-                <span class="image-card__desc">Explore solutions for enterprise storage and large-scale data infrastructure.&nbsp;→</span>
-              </a>
-              <a href="#" class="image-card">
-                <span class="image-card__img" data-bg="card-2.jpg"></span>
-                <span class="image-card__eyebrow">Talk to sales</span>
-                <span class="image-card__desc">Connect with a NetApp expert to discuss your architecture and infrastructure goals.&nbsp;→</span>
-              </a>
-              <a href="#" class="image-card">
-                <span class="image-card__img" data-bg="card-3.jpg"></span>
-                <span class="image-card__eyebrow">Find a partner</span>
-                <span class="image-card__desc">Work with a trusted partner to evaluate and implement the right infrastructure strategy.&nbsp;→</span>
-              </a>
-            </div>
-
-            <div class="accordion">
-              <h3 class="accordion__title">Resources and support</h3>
-              <ul class="accordion__stack">
-                <li class="accordion__row">
-                  <span class="accordion__text"><strong>Downloads:</strong> Download the latest software and other updates for your NetApp products</span>
-                  <img src="" alt="" aria-hidden="true" class="accordion__icon" data-icon="ic_add.svg" />
-                </li>
-                <li class="accordion__row">
-                  <span class="accordion__text"><strong>Documentation:</strong> Access technical product documentation across storage, cloud, and data services</span>
-                  <img src="" alt="" aria-hidden="true" class="accordion__icon" data-icon="ic_add.svg" />
-                </li>
-                <li class="accordion__row">
-                  <span class="accordion__text"><strong>Troubleshooting:</strong> Find support resources and guidance to help resolve product and system issues</span>
-                  <img src="" alt="" aria-hidden="true" class="accordion__icon" data-icon="ic_add.svg" />
-                </li>
-                <li class="accordion__row">
-                  <span class="accordion__text"><strong>Training:</strong> Explore certifications and learning resources for data and IT professionals</span>
-                  <img src="" alt="" aria-hidden="true" class="accordion__icon" data-icon="ic_add.svg" />
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Mega-footer (Figma "footer" 1:1151) -->
-        <footer class="mega-footer" data-nav-theme="dark">
-          <div class="home6-inner">
-            <div class="mega-footer__top">
-              <span class="mega-footer__logo icon-mask" role="img" aria-label="NetApp" data-mask="NetApp-Logo.svg"></span>
-              <div class="mega-footer__cols">
-                <nav class="mega-footer__col" aria-label="Get started">
-                  <p class="mega-footer__eyebrow">Get started</p>
-                  <a href="#">How to Buy</a>
-                  <a href="#">Contact Sales</a>
-                  <a href="#">Find a Partner</a>
-                  <a href="#">Test Drive a Product</a>
-                  <a href="#">Start a Free Trial</a>
-                  <a href="#">Executive Briefing</a>
-                  <a href="#">Products A-Z</a>
-                  <a href="#">Product Updates</a>
-                </nav>
-                <nav class="mega-footer__col" aria-label="Resources">
-                  <p class="mega-footer__eyebrow">Resources</p>
-                  <a href="#">Support</a>
-                  <a href="#">Training</a>
-                  <a href="#">Documentation</a>
-                  <a href="#">Knowledge Base</a>
-                  <a href="#">Community</a>
-                  <a href="#">Learning Hub</a>
-                </nav>
-                <nav class="mega-footer__col" aria-label="About us">
-                  <p class="mega-footer__eyebrow">About us</p>
-                  <a href="#">Company</a>
-                  <a href="#">Partners</a>
-                  <a href="#">Careers</a>
-                  <a href="#">Investors</a>
-                  <a href="#">Trust Center</a>
-                  <a href="#">Quality Certifications</a>
-                  <a href="#">Sustainability</a>
-                  <a href="#">NetApp Instaclustr</a>
-                </nav>
-                <nav class="mega-footer__col" aria-label="News and stories">
-                  <p class="mega-footer__eyebrow">News &amp; Stories</p>
-                  <a href="#">Newsroom</a>
-                  <a href="#">Events</a>
-                  <a href="#">Blog</a>
-                  <a href="#">Customer Experience</a>
-                  <a href="#">Customer Stories</a>
-                </nav>
-                <nav class="mega-footer__col" aria-label="Contact and feedback">
-                  <p class="mega-footer__eyebrow">Contact &amp; Feedback</p>
-                  <a href="#">Contact Us</a>
-                  <a href="#">Site Feedback</a>
-                  <a href="#">Accessibility</a>
-                  <a href="#">Email Subscriptions</a>
-                </nav>
-              </div>
-            </div>
-            <div class="mega-footer__bottom">
-              <p class="mega-footer__copy">© 2026 NetApp</p>
-              <nav class="mega-footer__legal" aria-label="Legal">
-                <a href="#">Terms of Use</a>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Cookie Policy</a>
-                <a href="#">Cookie Settings</a>
-                <a href="#">Modern Slavery Statement</a>
-                <a href="#">Legal</a>
-              </nav>
-            </div>
-          </div>
-        </footer>
       </section>
     </main>
 

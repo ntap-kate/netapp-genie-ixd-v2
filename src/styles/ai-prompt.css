@@ -278,3 +278,66 @@
 .page-ai .ai-prompt.is-small .prompt-tools {
   display: none;
 }
+
+/* Animated suggested questions (AI page): overlay on the textarea. */
+.page-ai .ai-prompt__field {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.page-ai .ai-prompt__field .ai-prompt__textarea {
+  display: block;
+  width: 100%;
+}
+
+.page-ai .ai-prompt:not(.ph-static) .ai-prompt__textarea::placeholder {
+  color: transparent;
+}
+
+.page-ai .ai-prompt.has-text .ai-prompt__ph,
+.page-ai .ai-prompt.ph-static .ai-prompt__ph {
+  display: none;
+}
+
+.page-ai .ai-prompt__ph {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 30px;
+  overflow: hidden;
+  pointer-events: none;
+  color: #000;
+  font-size: var(--text-ui-lg);
+  line-height: 30px;
+  letter-spacing: var(--ls-ui);
+  white-space: nowrap;
+}
+
+.page-ai .ph-line {
+  display: block;
+  height: 30px;
+}
+
+.page-ai .ph-line--abs {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.page-ai .ph-word {
+  display: inline-block;
+  white-space: pre;
+}
+
+.page-ai .ph-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 22px;
+  margin-left: 2px;
+  vertical-align: middle;
+  background: #000;
+  animation: ph-blink 1s steps(1) infinite;
+}
+
+@keyframes ph-blink {
+  50% { opacity: 0; }
+}

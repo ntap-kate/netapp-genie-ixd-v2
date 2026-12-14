@@ -20,6 +20,8 @@ import gsap from 'gsap';
 const DIM = 0.22;
 /** Scroll units for the opening screen before statement 1 (each statement = 1). */
 const HERO = 0.5;
+/** Extra scroll after the last statement: it leaves while the light page fades up. */
+const TAIL = 0.5;
 
 export class IntroScroll {
   private scenes: HTMLElement[] = [];
@@ -58,7 +60,7 @@ export class IntroScroll {
     });
 
     const n = this.scenes.length;
-    this.total = HERO + n;
+    this.total = HERO + n + TAIL;
 
     // (The opening screen exits on its own, in lockstep with the nav — see syncExit.)
     // The progress line + counter arrive with statement 1.
@@ -77,9 +79,11 @@ export class IntroScroll {
         i === 0 ? HERO : at
       );
       // Exit (the last scene holds until the intro scrolls away).
-      if (!last) {
-        tl.to(scene, { autoAlpha: 0, y: reduced ? 0 : -20, duration: 0.2, ease: 'power1.in' }, at + 0.8);
-      }
+      tl.to(
+        scene,
+        { autoAlpha: 0, y: reduced ? 0 : -20, duration: last ? 0.3 : 0.2, ease: 'power1.in' },
+        last ? at + 0.75 : at + 0.8
+      );
 
       // Word-by-word reveal.
       if (words.length) {
