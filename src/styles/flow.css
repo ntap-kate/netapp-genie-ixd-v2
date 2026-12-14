@@ -351,7 +351,7 @@
 
 /* Closed: Regular 31 / 37.2 +1px, grey. Open: Regular 39 / 46.8 +1px, ink. */
 .lacc__title { font-weight: 400; font-size: clamp(20px, 1.94vw, 31px); line-height: 1.2; letter-spacing: 0.032em; color: #5a6b73; transition: color 0.5s var(--ease-out), font-size 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
-.lacc__item.is-open .lacc__title { font-size: clamp(24px, 2.44vw, 39px); color: var(--f-ink); }
+.lacc__item.is-open .lacc__title { font-size: clamp(24px, 2.44vw, 39px); color: #000; }
 .lacc__icon { position: relative; flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; background: rgba(233, 237, 242, 0.7); transition: transform 0.6s var(--ease-out), background 0.4s var(--ease-out); }
 .lacc__icon i { position: absolute; left: 50%; top: 50%; background: #1c1b1f; transform: translate(-50%, -50%); transition: transform 0.6s var(--ease-out); }
 .lacc__icon i:first-child { width: 15px; height: 1.5px; }
@@ -567,6 +567,17 @@ body[data-marrow='purple'] .manage-row:hover .arrow-mask { background: var(--f-p
 .intro-card:hover .intro-card__btn-icon::after { transform: translateX(0); }
 .welcome-side .btn-pill, .intro-card__btn { transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
 a.ind-card, a.ind-card:hover { color: #fff; text-decoration: none; }
+a.welcome-card, a.welcome-card:hover { color: #fff; text-decoration: none; }   /* stays white (global link hover is purple) */
+
+/* Whole card rises a few px with the zoom — the same gesture as the buttons, a touch bigger so it reads on a card.
+   (top / margin, not transform: the scroll animation owns transform.) */
+.intro-card, .welcome-card, .welcome-side, .ind-card { transition: top 0.6s var(--ease-out), margin-top 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out); }
+.welcome-card, .welcome-side, .ind-card { position: relative; top: 0; }
+@media (hover: hover) {
+  .welcome-card:hover, .welcome-side:hover, .ind-card:hover { top: -3px; box-shadow: 0 12px 30px rgba(20, 30, 60, 0.13); }
+  .intro-card:hover { margin-top: -3px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); }
+}
+.industry-track { padding-top: 6px; margin-top: 28px; }   /* room for the rise */
 
 /* ---- Parallax background options (Design options → "Parallax"); Flow.ts drives the transforms ---- */
 .flow__swoosh--top { transition: none; }
@@ -588,3 +599,35 @@ a.ind-card, a.ind-card:hover { color: #fff; text-decoration: none; }
 
 /* Design panel gets long: let it scroll */
 .design-options { max-height: 78vh; overflow-y: auto; }
+
+.lacc__inner p { color: #000; }
+
+/* Manage links: gentler move */
+.manage-row:hover { padding-left: 38px; }
+.manage-row:hover .arrow-mask { transform: translateX(3px); }
+
+/* ---- Still backgrounds (no parallax): the grain stays put while the text scrolls; it slowly fades
+   to full white by the middle of the light area, then comes back, ready to blend into the dark ---- */
+.flow__ambient {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45vh);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 45vh);
+}
+.fx--still img, .fx--weave img { position: absolute; max-width: none; height: auto; left: 50%; width: max(125vw, 1700px); margin-left: calc(max(125vw, 1700px) / -2); will-change: opacity, transform; }
+.fx--still .st-top, .fx--weave .w1, .fx--weave .w3 { top: -6vw; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); }
+.fx--still .st-bot, .fx--weave .w2, .fx--weave .w4 { bottom: -6vw; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(to top, transparent 0, #000 14%, #000 52%, transparent 100%); }
+.fx--still .st-bot { opacity: 0; }
+.st-wash { position: absolute; inset: 0; background: #f9fafc; opacity: 0; }
+.fx--weave img { opacity: 0; }
+.fx--weave .w1 { opacity: 1; }
+.fx--weave .w3 { top: 24vh; width: max(110vw, 1500px); margin-left: calc(max(110vw, 1500px) / -2 + 12vw); transform: scaleX(-1); }
+.fx--weave .w4 { bottom: 20vh; width: max(110vw, 1500px); margin-left: calc(max(110vw, 1500px) / -2 - 14vw); transform: scaleX(-1); }
+.flow[data-ambient='fade'] .fx--still, .flow[data-ambient='wash'] .fx--still, .flow[data-ambient='alive'] .fx--still, .flow[data-ambient='weave'] .fx--weave { opacity: 1; }
+/* alive: the same fade, but the grain gently breathes in place (not tied to scroll) */
+.flow[data-ambient='alive'] .fx--still img { animation: still-drift 36s ease-in-out infinite alternate; }
+.flow[data-ambient='weave'] .fx--weave .w1 { animation: still-drift 40s ease-in-out infinite alternate; }
+.flow[data-ambient='weave'] .fx--weave .w2 { animation: still-drift 34s ease-in-out -9s infinite alternate-reverse; }
+.flow[data-ambient='weave'] .fx--weave .w3 { animation: still-drift-flip 44s ease-in-out -14s infinite alternate; }
+.flow[data-ambient='weave'] .fx--weave .w4 { animation: still-drift-flip 38s ease-in-out -4s infinite alternate-reverse; }
+@keyframes still-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-2.2vw, 1.6vh, 0) scale(1.05); } }
+@keyframes still-drift-flip { from { transform: scaleX(-1) translate3d(0, 0, 0) scale(1); } to { transform: scaleX(-1) translate3d(2.4vw, -1.6vh, 0) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .fx--still img, .fx--weave img { animation: none !important; } }

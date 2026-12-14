@@ -141,6 +141,18 @@ export class Flow {
     const breatheImg = q<HTMLElement>('.fx--breathe img');
     const ribbons = Array.from(this.flow.querySelectorAll<HTMLElement>('.rb'));
     const manage = document.querySelector<HTMLElement>('#manage');
+    const stTop = q<HTMLElement>('.st-top');
+    const stBot = q<HTMLElement>('.st-bot');
+    const stWash = q<HTMLElement>('.st-wash');
+    const w1 = q<HTMLElement>('.w1');
+    const w2 = q<HTMLElement>('.w2');
+    const w3 = q<HTMLElement>('.w3');
+    const w4 = q<HTMLElement>('.w4');
+    const grain = q<HTMLElement>('.flow__grain');
+    const ss = (a: number, b: number, x: number): number => {
+      const t = clamp((x - a) / (b - a), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
 
     window.addEventListener(
       'pointermove',
@@ -176,6 +188,40 @@ export class Flow {
       const flowTop = this.flow.getBoundingClientRect().top + window.scrollY;
       const s = this.smoothY - flowTop; // px scrolled into the flow (negative before it)
       const mode = this.flow.dataset.ambient;
+
+      // Still modes: nothing moves with the scroll — only opacity changes, as one slow arc
+      // across the light area (full grain → white by the middle → full grain again).
+      const p = clamp(s / Math.max(1, this.flow.offsetHeight - vh), 0, 1);
+      let grainStrength = 1;
+      if ((mode === 'fade' || mode === 'alive') && stTop && stBot) {
+        const a = 1 - ss(0, 0.5, p);
+        const b = ss(0.5, 1, p);
+        stTop.style.opacity = a.toFixed(3);
+        stBot.style.opacity = b.toFixed(3);
+        grainStrength = Math.max(a, b);
+      }
+      if (mode === 'wash' && stTop && stBot && stWash) {
+        const bell = clamp(Math.sin(Math.PI * p) * 1.25, 0, 1);
+        stTop.style.opacity = p < 0.5 ? '1' : '0';
+        stBot.style.opacity = p < 0.5 ? '0' : '1';
+        stWash.style.opacity = bell.toFixed(3);
+        grainStrength = 1 - bell;
+      }
+      if (mode === 'weave' && w1 && w2 && w3 && w4) {
+        const a1 = 1 - ss(0, 0.42, p);
+        const a3 = (1 - ss(0.12, 0.55, p)) * 0.8;
+        const a2 = ss(0.5, 0.92, p);
+        const a4 = ss(0.58, 1, p) * 0.8;
+        w1.style.opacity = a1.toFixed(3);
+        w3.style.opacity = a3.toFixed(3);
+        w2.style.opacity = a2.toFixed(3);
+        w4.style.opacity = a4.toFixed(3);
+        grainStrength = Math.max(a1, a2, a3, a4);
+      }
+      if (grain) {
+        const still = mode === 'fade' || mode === 'alive' || mode === 'wash' || mode === 'weave';
+        grain.style.opacity = still ? (0.16 * grainStrength).toFixed(3) : '';
+      }
 
       // Bottom grain: eases into place as "Manage" arrives (all modes).
       if (bottom && manage) {

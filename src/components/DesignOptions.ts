@@ -24,14 +24,14 @@ const GROUPS: Group[] = [
   },
   {
     key: 'bg',
-    label: 'Parallax (light sections)',
-    fallback: 'drift',
+    label: 'Light-section background',
+    fallback: 'fade',
     options: [
-      { value: 'drift', label: 'Drift' },
-      { value: 'veil', label: 'Veil' },
-      { value: 'depth', label: 'Depth' },
-      { value: 'breathe', label: 'Breathe' },
-      { value: 'ribbons', label: 'Ribbons' },
+      { value: 'fade', label: 'Still fade' },
+      { value: 'wash', label: 'White wash' },
+      { value: 'alive', label: 'Still + alive' },
+      { value: 'weave', label: 'Still ribbons' },
+      { value: 'ribbons', label: 'Ribbons (parallax)' },
     ],
   },
 ];
