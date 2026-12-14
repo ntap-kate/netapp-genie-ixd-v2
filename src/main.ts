@@ -37,6 +37,7 @@ import { SlideSnap } from './components/SlideSnap';
 import { VideoMorph } from './components/VideoMorph';
 import { IntroScroll } from './components/IntroScroll';
 import { Flow } from './components/Flow';
+import { Outro } from './components/Outro';
 import { DesignOptions } from './components/DesignOptions';
 import type { PersonaChangeDetail } from './state/persona';
 import { fontUrl, iconUrl, mediaUrl } from './utils/assets';
@@ -150,6 +151,7 @@ async function init(): Promise<void> {
   }
   new IntroScroll().mount(); // no-op without #intro
   new Flow().mount(); // no-op without #flow
+  new Outro().mount(); // no-op without #dark-end
   if (document.body.classList.contains('page-ai')) new DesignOptions().mount();
 
   // --- Scroll lock while any modal is open --------------------------------

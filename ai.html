@@ -343,32 +343,45 @@
           </div>
         </section>
 
-        <!-- Fade out to the dark closing section -->
-        <div class="flow__fade-out" aria-hidden="true"></div>
       </div>
 
-      <!-- Limitless AI (Figma 391:10169): the dark closing section -->
-      <section class="limit" id="dark-end" data-nav-theme="dark">
-        <img class="limit__bg limit__bg1" src="" data-media="flow/limit-bg1.jpg" alt="" />
-        <img class="limit__bg limit__bg2" src="" data-media="flow/limit-bg2.webp" alt="" />
-        <img class="limit__orb" src="" data-media="flow/limit-orb.jpg" alt="" />
-        <div class="limit__grain" aria-hidden="true"></div>
-        <div class="limit__fade" aria-hidden="true"></div>
-        <h2 class="limit__title">Limitless AI</h2>
-        <p class="limit__sub">No barriers.<br />No fragmentation.<br />No compromises.</p>
-        <div class="limit__blocks">
-          <a href="#" class="limit-block">
-            <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Modernize your data lake: Simplify data preparation for AI with NetApp’s intelligent platform</span></span>
-            <span class="limit-btn"><span>Experience StorageGRID</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-outward.svg" /></span></span>
-          </a>
-          <a href="#" class="limit-block">
-            <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Speed time to insight: Streamline fine-tuning, inferencing, and RAG with converged AI infrastructure</span></span>
-            <span class="limit-btn"><span>Discover AIPod</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-outward.svg" /></span></span>
-          </a>
-          <a href="#" class="limit-block">
-            <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Power demanding workloads: Deliver HPC performance with NVIDIA SuperPOD AI solutions</span></span>
-            <span class="limit-btn"><span>More on HPC</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-outward.svg" /></span></span>
-          </a>
+      <!-- Limitless AI (Figma 391:10169). Pinned frame: the light page fades to dark with the same
+           parallax crossfade as dark → light, in reverse; the text then replaces the light content. -->
+      <section class="limit" id="dark-end" data-nav-theme="light">
+        <div class="limit__pin">
+          <div class="limit__stage">
+            <div class="limit__light" aria-hidden="true">
+              <img class="flow__swoosh flow__swoosh--bottom" src="" data-media="flow/swoosh-bottom.webp" alt="" />
+              <div class="flow__grain"></div>
+            </div>
+            <div class="limit__art" aria-hidden="true">
+              <img class="limit__bg limit__bg1" src="" data-media="flow/limit-bg1.jpg" alt="" />
+              <img class="limit__bg limit__bg2" src="" data-media="flow/limit-bg2.webp" alt="" />
+              <img class="limit__orb" src="" data-media="flow/limit-orb.jpg" alt="" />
+              <div class="limit__grain"></div>
+            </div>
+            <h2 class="limit__title">Limitless AI</h2>
+            <p class="limit__sub">No barriers.<br />No fragmentation.<br />No compromises.</p>
+          </div>
+        </div>
+        <div class="limit__rest">
+          <img class="limit__bg limit__bg1" src="" data-media="flow/limit-bg1.jpg" alt="" aria-hidden="true" />
+          <img class="limit__bg limit__bg2" src="" data-media="flow/limit-bg2.webp" alt="" aria-hidden="true" />
+          <div class="limit__grain" aria-hidden="true"></div>
+          <div class="limit__blocks">
+            <a href="#" class="limit-block">
+              <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Modernize your data lake: Simplify data preparation for AI with NetApp’s intelligent platform</span></span>
+              <span class="limit-btn"><span>Experience StorageGRID</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward-white.svg" /></span></span>
+            </a>
+            <a href="#" class="limit-block">
+              <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Speed time to insight: Streamline fine-tuning, inferencing, and RAG with converged AI infrastructure</span></span>
+              <span class="limit-btn"><span>Discover AIPod</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward-white.svg" /></span></span>
+            </a>
+            <a href="#" class="limit-block">
+              <span class="limit-block__text"><span class="limit-tag">overview page</span><span class="limit-label">Power demanding workloads: Deliver HPC performance with NVIDIA SuperPOD AI solutions</span></span>
+              <span class="limit-btn"><span>More on HPC</span><span class="limit-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward-white.svg" /></span></span>
+            </a>
+          </div>
         </div>
       </section>
     </main>

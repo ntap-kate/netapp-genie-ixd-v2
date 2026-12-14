@@ -224,6 +224,37 @@ export class IntroScroll {
     this.syncExit();
 
     this.sync(0);
+    if (!reduced && window.scrollY < 80) this.playHeroIn(intro);
+  }
+
+  /** On load: the background rises out of the dark, the headline lifts in word by word,
+   *  then the logos, nav and (via CSS) the Genie box ease in behind it. */
+  private playHeroIn(intro: HTMLElement): void {
+    const title = intro.querySelector<HTMLElement>('.intro-hero__title');
+    const logos = intro.querySelector<HTMLElement>('.intro-hero__logos');
+    const art = intro.querySelector<HTMLElement>('.intro__art');
+    const navInner = document.querySelector<HTMLElement>('.nav-bar-inner');
+    if (!title) return;
+
+    const text = (title.textContent ?? '').trim();
+    title.setAttribute('aria-label', text);
+    title.textContent = '';
+    const words: HTMLElement[] = [];
+    text.split(' ').forEach((w, i, arr) => {
+      const s = document.createElement('span');
+      s.className = 'hero-word';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = w;
+      title.appendChild(s);
+      words.push(s);
+      if (i < arr.length - 1) title.appendChild(document.createTextNode(' '));
+    });
+
+    const tl = gsap.timeline({ delay: 0.15, defaults: { ease: 'power3.out' } });
+    if (art) tl.from(art, { opacity: 0, duration: 1.8, ease: 'power1.out' }, 0);
+    tl.from(words, { autoAlpha: 0, y: 30, filter: 'blur(10px)', duration: 1.3, stagger: 0.085 }, 0.35);
+    if (logos) tl.from(logos, { autoAlpha: 0, duration: 1.2, ease: 'power1.out' }, 1.15);
+    if (navInner) tl.from(navInner, { autoAlpha: 0, y: -18, duration: 1.1 }, 0.7);
   }
 
   /** Wraps each word of every `[data-split]` element in a span; returns them. */
