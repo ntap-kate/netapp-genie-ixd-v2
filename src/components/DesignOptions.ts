@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'ph' | 'bg' | 'acc' | 'circ' | 'card' | 'marrow';
+  key: 'ph' | 'bg' | 'acc' | 'circ' | 'card' | 'marrow' | 'link';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -32,6 +32,28 @@ const GROUPS: Group[] = [
       { value: 'alive', label: 'Still + alive' },
       { value: 'weave', label: 'Still ribbons' },
       { value: 'ribbons', label: 'Ribbons (parallax)' },
+      { value: 'drift', label: 'Drift' },
+      { value: 'veil', label: 'Veil' },
+      { value: 'depth', label: 'Depth' },
+      { value: 'breathe', label: 'Breathe' },
+    ],
+  },
+  {
+    key: 'link',
+    label: 'Welcome link hover (purple rule)',
+    fallback: 'nudge',
+    options: [
+      { value: 'nudge', label: 'Text moves right' },
+      { value: 'rise', label: 'Rises up' },
+    ],
+  },
+  {
+    key: 'marrow',
+    label: 'Manage link hover',
+    fallback: 'purple',
+    options: [
+      { value: 'purple', label: 'Purple' },
+      { value: 'black', label: 'Black' },
     ],
   },
 ];
@@ -74,7 +96,7 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
-    if (g.key === 'acc' || g.key === 'circ' || g.key === 'card' || g.key === 'marrow') document.body.dataset[g.key] = value;
+    if (g.key === 'acc' || g.key === 'circ' || g.key === 'card' || g.key === 'marrow' || g.key === 'link') document.body.dataset[g.key] = value;
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))
