@@ -168,19 +168,32 @@
       <!-- dark intro, the bottom fades out to the dark closing section — no  -->
       <!-- hard edges. Ambient background is switchable (design options).     -->
       <!-- ============================================================= -->
-      <div class="flow" id="flow" data-ambient="swoosh">
+      <div class="flow" id="flow" data-ambient="drift">
         <!-- Fade in from the intro (overlaps its tail) -->
 
         <!-- Ambient layers (behind content) -->
         <div class="flow__bg" aria-hidden="true">
           <img class="flow__swoosh flow__swoosh--bottom" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
+          <div class="fx-ribbons">
+            <img class="rb r1" src="" data-media="flow/swoosh-top.jpg" alt="" />
+            <img class="rb r2" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
+            <img class="rb r3" src="" data-media="flow/swoosh-top.jpg" alt="" />
+            <img class="rb r4" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
+          </div>
+          <img class="flow__swoosh flow__swoosh--top" src="" data-media="flow/swoosh-top.jpg" alt="" />
           <div class="flow__grain"></div>
         </div>
         <div class="flow__ambient" aria-hidden="true">
-          <div class="amb amb--aurora">
-            <i class="blob blob--1"></i><i class="blob blob--2"></i><i class="blob blob--3"></i><i class="blob blob--cursor"></i>
+          <!-- veil: one big swoosh stays pinned behind the page and fades as you read -->
+          <div class="fx fx--veil"><img src="" data-media="flow/swoosh-top.jpg" alt="" /></div>
+          <!-- depth: three layers drifting at different speeds (+ a little pointer parallax) -->
+          <div class="fx fx--depth">
+            <img class="d1" src="" data-media="flow/swoosh-top.jpg" alt="" />
+            <img class="d2" src="" data-media="flow/swoosh-bottom.jpg" alt="" />
+            <img class="d3" src="" data-media="flow/swoosh-top.jpg" alt="" />
           </div>
-          <canvas class="amb amb--dots"></canvas>
+          <!-- breathe: one swoosh slowly zooms and turns with scroll -->
+          <div class="fx fx--breathe"><img src="" data-media="flow/swoosh-bottom.jpg" alt="" /></div>
         </div>
 
         <!-- 3 · One platform -->
@@ -304,15 +317,15 @@
             <div class="manage-table rv">
               <div class="manage-cell"><span>Manage data</span></div>
               <div class="manage-rows">
-          <a href="#" class="manage-row"><span>Set up data storage</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
-          <a href="#" class="manage-row"><span>Configure data backup</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
-          <a href="#" class="manage-row"><span>Implement data security</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
+          <a href="#" class="manage-row"><span>Set up data storage</span><span class="arrow-mask" aria-hidden="true"></span></a>
+          <a href="#" class="manage-row"><span>Configure data backup</span><span class="arrow-mask" aria-hidden="true"></span></a>
+          <a href="#" class="manage-row"><span>Implement data security</span><span class="arrow-mask" aria-hidden="true"></span></a>
               </div>
               <div class="manage-cell"><span>Optimize performance</span></div>
               <div class="manage-rows">
-          <a href="#" class="manage-row"><span>Enhance storage speed</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
-          <a href="#" class="manage-row"><span>Monitor system health</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
-          <a href="#" class="manage-row"><span>Automate performance tuning</span><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></a>
+          <a href="#" class="manage-row"><span>Enhance storage speed</span><span class="arrow-mask" aria-hidden="true"></span></a>
+          <a href="#" class="manage-row"><span>Monitor system health</span><span class="arrow-mask" aria-hidden="true"></span></a>
+          <a href="#" class="manage-row"><span>Automate performance tuning</span><span class="arrow-mask" aria-hidden="true"></span></a>
               </div>
             </div>
           </div>

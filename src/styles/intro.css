@@ -24,7 +24,7 @@
   --intro-pad-x: clamp(24px, 11.94vw, 191px);   /* Figma 191 / 1600 */
   --intro-rail-top: 16.77vh;                    /* Figma 156 / 930 (frame moved up 50px) */
   --intro-dim: 0.22;
-  --intro-scroll: 800vh;                        /* opening screen + 3 statements (slow, calm) */
+  --intro-scroll: 740vh;                        /* opening screen + 3 statements (slow, calm) */
 
   position: relative;
   height: calc(100vh + var(--intro-scroll));
@@ -561,3 +561,22 @@
 .intro-scene--welcome .welcome-links { grid-template-columns: 418px 416px 1fr; margin: 69px 0 0 8px; }
 .intro-scene--welcome .welcome-link { padding-left: 31px; min-height: 92px; }
 .intro-scene--welcome .welcome-link__text { margin-top: 7px; max-width: 310px; font-size: 20px; line-height: 30px; letter-spacing: 0.8px; }
+
+/* ---- Statement slides follow Figma exactly (offsets from the progress line, scaled by --fit) ----
+   rail 156 · eyebrow +64 · counter +94 · statement 1 +179 · checklist +509 · card +96 · statement 2 +51 · slide 3 title +64 */
+.intro { --intro-rail-top: calc(156px * var(--fit, 0.9)); }
+.intro__meta { top: calc(var(--intro-rail-top) + 64px * var(--fit, 0.9)); }
+.intro-scene--1 .intro-scene__main { top: calc(var(--intro-rail-top) + 179px * var(--fit, 0.9)); }
+.intro-checks { position: absolute; left: -2px; top: calc(330px * var(--fit, 0.9)); margin: 0; gap: calc(10px * var(--fit, 0.9)); }
+.intro-statement--wide { top: calc(var(--intro-rail-top) + 51px * var(--fit, 0.9)); }
+.intro-scene--3 .intro-scene__main { top: calc(var(--intro-rail-top) + 64px * var(--fit, 0.9)); }
+.intro-acc { margin-top: calc(53px * var(--fit, 0.9)); }
+.intro-card {
+  top: calc(var(--intro-rail-top) + 96px * var(--fit, 0.9));
+  width: calc(420px * var(--fit, 0.9));
+  padding: calc(33px * var(--fit, 0.9)) calc(37px * var(--fit, 0.9)) calc(33px * var(--fit, 0.9)) calc(38px * var(--fit, 0.9));
+  overflow: hidden;
+}
+.intro-card__img { aspect-ratio: 345 / 202; border-radius: 0; }
+.intro-card__eyebrow { margin: calc(16px * var(--fit, 0.9)) 0 calc(9px * var(--fit, 0.9)); }
+.intro-card__btn { margin-top: calc(17px * var(--fit, 0.9)); }

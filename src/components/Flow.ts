@@ -2,8 +2,10 @@
  * Flow
  * ---------------------------------------------------------------------------
  * Behaviour for the light sections on the AI page (#flow):
- *   - ambient background: parallax grain (default), aurora, or a cursor-reactive
- *     dot field — switched by [data-ambient] (see DesignOptions)
+ *   - parallax background options (set by [data-ambient], see DesignOptions):
+ *       drift · veil · depth · breathe · ribbons
+ *     All driven by one eased loop (the scroll position is smoothed, never
+ *     snapped), so nothing jumps.
  *   - gentle scroll reveals
  *   - the "Innovation" accordion (one open at a time)
  *   - the industry carousel (arrows + progress line)
@@ -13,73 +15,33 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconUrl } from '../utils/assets';
 
+const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
+
 export class Flow {
   private flow!: HTMLElement;
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // pointer (viewport px), smoothed
-  private mx = window.innerWidth / 2;
-  private my = window.innerHeight * 0.4;
-  private sx = this.mx;
-  private sy = this.my;
+  // pointer, normalised −0.5…0.5, smoothed
+  private px = 0;
+  private py = 0;
+  private spx = 0;
+  private spy = 0;
 
   private inView = false;
+  private smoothY = window.scrollY;
 
   mount(): void {
     const flow = document.querySelector<HTMLElement>('#flow');
     if (!flow) return;
     this.flow = flow;
-    // The Figma arrow, used by the button "swap" hover.
+    // The Figma arrow, used by the button "swap" hover and the link arrows.
     document.body.style.setProperty('--arrow', `url('${iconUrl('figma/btn-arrow-forward.svg')}')`);
 
-    this.parallax();
     this.reveals();
     this.accordion();
     this.carousel();
     this.windowTilt();
-    this.ambient();
-  }
-
-  /** The grainy swoosh drifts slower than the page, so it "hangs around". */
-  private parallax(): void {
-    if (this.reduced) return;
-    const top = this.flow.querySelector<HTMLElement>('.flow__swoosh--top');
-    const bottom = this.flow.querySelector<HTMLElement>('.flow__swoosh--bottom');
-    const vh = (): number => window.innerHeight;
-    if (top) {
-      gsap.fromTo(
-        top,
-        { y: 0 },
-        {
-          y: () => vh() * 0.9,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: this.flow,
-            start: 'top bottom',
-            end: () => `+=${Math.round(vh() * 2.4)}`,
-            scrub: 2.5, // softer catch-up: less jumpy
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }
-    if (bottom) {
-      gsap.fromTo(
-        bottom,
-        { y: () => -vh() * 0.7 },
-        {
-          y: 0,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#manage',
-            start: 'top bottom',
-            end: 'bottom bottom',
-            scrub: 2.5, // softer catch-up: less jumpy
-            invalidateOnRefresh: true,
-          },
-        }
-      );
-    }
+    this.parallax();
   }
 
   /** Content eases up into place as it enters. */
@@ -166,14 +128,25 @@ export class Flow {
     });
   }
 
-  // -- Ambient modes --------------------------------------------------------
+  // -- Parallax options -----------------------------------------------------
 
-  private ambient(): void {
+  private parallax(): void {
+    const q = <T extends HTMLElement>(s: string): T | null => this.flow.querySelector<T>(s);
+    const top = q<HTMLElement>('.flow__swoosh--top');
+    const bottom = q<HTMLElement>('.flow__swoosh--bottom');
+    const veilImg = q<HTMLElement>('.fx--veil img');
+    const d1 = q<HTMLElement>('.fx--depth .d1');
+    const d2 = q<HTMLElement>('.fx--depth .d2');
+    const d3 = q<HTMLElement>('.fx--depth .d3');
+    const breatheImg = q<HTMLElement>('.fx--breathe img');
+    const ribbons = Array.from(this.flow.querySelectorAll<HTMLElement>('.rb'));
+    const manage = document.querySelector<HTMLElement>('#manage');
+
     window.addEventListener(
       'pointermove',
       (e) => {
-        this.mx = e.clientX;
-        this.my = e.clientY;
+        this.px = e.clientX / window.innerWidth - 0.5;
+        this.py = e.clientY / window.innerHeight - 0.5;
       },
       { passive: true }
     );
@@ -181,66 +154,72 @@ export class Flow {
       ([entry]) => {
         this.inView = entry.isIntersecting;
       },
-      { rootMargin: '10% 0px' }
+      { rootMargin: '25% 0px' }
     ).observe(this.flow);
-
-    const canvas = this.flow.querySelector<HTMLCanvasElement>('.amb--dots');
-    const ctx = canvas?.getContext('2d') ?? null;
-    let dpr = 1;
-    const size = (): void => {
-      if (!canvas) return;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(window.innerWidth * dpr);
-      canvas.height = Math.round(window.innerHeight * dpr);
-    };
-    size();
-    window.addEventListener('resize', size);
-
-    const GAP = 30;
-    const tick = (t: number): void => {
-      requestAnimationFrame(tick);
-      if (!this.inView) return;
-      this.sx += (this.mx - this.sx) * 0.08;
-      this.sy += (this.my - this.sy) * 0.08;
-      const mode = this.flow.dataset.ambient;
-
-      if (mode === 'aurora') {
-        const el = this.flow.querySelector<HTMLElement>('.amb--aurora');
-        el?.style.setProperty('--mx', `${this.sx}px`);
-        el?.style.setProperty('--my', `${this.sy}px`);
-        const blob = this.flow.querySelector<HTMLElement>('.blob--cursor');
-        blob?.style.setProperty('--mx', `${this.sx}px`);
-        blob?.style.setProperty('--my', `${this.sy}px`);
-      }
-
-      if (mode === 'dots' && ctx && canvas) {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, w, h);
-        const R = 190;
-        const off = (window.scrollY * 0.35) % GAP; // dots drift with scroll
-        for (let y = -GAP + off; y < h + GAP; y += GAP) {
-          for (let x = 0; x < w + GAP; x += GAP) {
-            const dx = x - this.sx;
-            const dy = y - this.sy;
-            const d = Math.sqrt(dx * dx + dy * dy);
-            const near = Math.max(0, 1 - d / R);
-            const wave = 0.5 + 0.5 * Math.sin(t / 1400 + x * 0.012 + y * 0.01);
-            const a = 0.1 + wave * 0.07 + near * near * 0.7;
-            const r = 1.1 + near * 2.6;
-            ctx.fillStyle = near > 0.02 ? `rgba(${Math.round(70 + near * 53)},${Math.round(90 - near * 50)},${Math.round(170 + near * 85)},${a})` : `rgba(70,95,150,${a})`;
-            ctx.beginPath();
-            ctx.arc(x, y, r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
-    };
-    requestAnimationFrame(tick);
 
     window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
       if (e.detail.key === 'bg') this.flow.dataset.ambient = e.detail.value;
     }) as EventListener);
+
+    if (this.reduced) return;
+
+    const tick = (): void => {
+      requestAnimationFrame(tick);
+      if (!this.inView) return;
+
+      // Smooth the scroll itself — this is what removes the jumpiness.
+      this.smoothY += (window.scrollY - this.smoothY) * 0.07;
+      this.spx += (this.px - this.spx) * 0.05;
+      this.spy += (this.py - this.spy) * 0.05;
+
+      const vh = window.innerHeight;
+      const flowTop = this.flow.getBoundingClientRect().top + window.scrollY;
+      const s = this.smoothY - flowTop; // px scrolled into the flow (negative before it)
+      const mode = this.flow.dataset.ambient;
+
+      // Bottom grain: eases into place as "Manage" arrives (all modes).
+      if (bottom && manage) {
+        const mTop = manage.getBoundingClientRect().top + window.scrollY;
+        const p = clamp((this.smoothY + vh - mTop) / (vh + manage.offsetHeight), 0, 1);
+        bottom.style.transform = `translate3d(0, ${(-0.7 * vh * (1 - p)).toFixed(1)}px, 0)`;
+      }
+
+      if (mode === 'drift' && top) {
+        // Hangs around: drifts at ~40% of the page's speed.
+        const y = 0.4 * Math.max(0, s + vh);
+        top.style.transform = `translate3d(${(this.spx * -14).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      }
+
+      if (mode === 'veil' && veilImg) {
+        const o = clamp(1 - (s + 0.15 * vh) / (3.4 * vh), 0, 1);
+        veilImg.style.opacity = (0.9 * o).toFixed(3);
+        veilImg.style.transform = `translate3d(0, ${(-0.1 * Math.max(0, s)).toFixed(1)}px, 0)`;
+      }
+
+      if (mode === 'depth' && d1 && d2 && d3) {
+        const m = Math.max(0, s);
+        d1.style.transform = `translate3d(${(this.spx * -30).toFixed(1)}px, ${(-0.1 * m + this.spy * -14).toFixed(1)}px, 0)`;
+        d2.style.transform = `scaleX(-1) translate3d(${(this.spx * 46).toFixed(1)}px, ${(-0.22 * m + this.spy * -22).toFixed(1)}px, 0)`;
+        d3.style.transform = `translate3d(${(this.spx * -70).toFixed(1)}px, ${(-0.38 * m + this.spy * -34).toFixed(1)}px, 0)`;
+      }
+
+      if (mode === 'breathe' && breatheImg) {
+        const m = Math.max(0, s);
+        const sc = 1 + Math.min(0.35, m * 0.00013);
+        breatheImg.style.transform = `translate3d(${(this.spx * -20).toFixed(1)}px, 0, 0) scale(${sc.toFixed(4)}) rotate(${(m * 0.0014).toFixed(3)}deg)`;
+        breatheImg.style.opacity = (0.15 + 0.7 * clamp(1 - m / (4 * vh), 0, 1)).toFixed(3);
+      }
+
+      if (mode === 'ribbons') {
+        ribbons.forEach((r, i) => {
+          const dir = i % 2 === 0 ? 1 : -1;
+          const y = dir * s * 0.1;
+          const x = Math.sin(s / 800 + i * 1.7) * 36 + this.spx * 18 * dir;
+          const flip = i % 2 === 1 ? 'scaleX(-1) ' : '';
+          r.style.transform = `${flip}translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+        });
+      }
+    };
+    requestAnimationFrame(tick);
   }
 }

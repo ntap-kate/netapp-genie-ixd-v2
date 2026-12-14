@@ -235,7 +235,7 @@
   text-decoration: none;
   transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), filter 0.4s var(--ease-out);
 }
-.btn-pill:hover { transform: translateY(-2px); }
+.btn-pill:hover { transform: translateY(-1px); }
 .btn-pill__icon { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; transition: transform 0.5s var(--ease-out); }
 .btn-pill:hover .btn-pill__icon { transform: translateX(3px); }
 .btn-pill__icon img { width: 12px; height: 12px; display: block; }
@@ -268,7 +268,6 @@
   background: #0d0b16;
 }
 .welcome-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
-.welcome-card:hover img { transform: scale(1.05); }
 .welcome-card__body { position: absolute; left: 7.6%; bottom: 9.5%; width: 78%; }
 .welcome-card__text { margin: 10px 0 0; font-weight: 400; font-size: clamp(17px, 1.56vw, 25px); line-height: 1.5; letter-spacing: 0.032em; }
 
@@ -356,9 +355,9 @@
 .lacc__item.is-open .lacc__panel { grid-template-rows: 1fr; }
 .lacc__inner { overflow: hidden; min-height: 0; }
 .lacc__inner p { margin: 0 0 22px; max-width: 515px; font-size: clamp(15px, 1.25vw, 20px); line-height: 1.5; letter-spacing: 0.04em; opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ease-out) 0.1s, transform 0.7s var(--ease-out) 0.1s; }
-.lacc__inner .btn-pill { margin-bottom: clamp(24px, 3vw, 40px); opacity: 0; transition: opacity 0.6s var(--ease-out) 0.2s, transform 0.5s var(--ease-out); }
-.lacc__item.is-open .lacc__inner p,
-.lacc__item.is-open .lacc__inner .btn-pill { opacity: 1; transform: none; }
+.lacc__inner .btn-pill { margin-bottom: clamp(24px, 3vw, 40px); opacity: 0; transition: opacity 0.6s var(--ease-out) 0.2s, transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+.lacc__item.is-open .lacc__inner p { opacity: 1; transform: none; }
+.lacc__item.is-open .lacc__inner .btn-pill { opacity: 1; }
 
 /* ---- 5 · Industries ---- */
 .industry-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
@@ -461,14 +460,18 @@
 .manage-table { max-width: 1187px; margin-top: 45px; }
 .manage-cell { padding: 28px 35px; font-size: 25px; line-height: 30px; letter-spacing: 1px; }
 .manage-row { min-height: 69px; padding: 0 34px 0 33px; font-size: 20px; line-height: 24px; letter-spacing: 0.6px; }
-.manage-row:hover { padding-left: 33px; }
+.manage-row:hover { padding-left: 43px; }
 
 /* ---- Buttons: swap the arrow + lift with a soft drop shadow; colours never change on hover ---- */
 .btn-pill, .intro-card__btn { transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
-.btn-pill:hover, .intro-card__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(30, 37, 47, 0.22); }
-.btn-pill--white:hover { box-shadow: 0 12px 30px rgba(30, 37, 47, 0.2); }
-.btn-pill--purple:hover { box-shadow: 0 10px 30px rgba(123, 39, 255, 0.35); }
-.intro-card__btn:hover { box-shadow: 0 10px 30px rgba(0, 221, 244, 0.35); }
+.btn-pill:hover, .intro-card__btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(30, 37, 47, 0.12); }
+.btn-pill--white:hover { box-shadow: 0 8px 28px rgba(30, 37, 47, 0.12); }
+.btn-pill--purple:hover { box-shadow: 0 6px 24px rgba(123, 39, 255, 0.2); }
+.intro-card__btn:hover { box-shadow: 0 6px 24px rgba(0, 221, 244, 0.22); }
+/* Text never changes colour on hover (the global link hover is purple) */
+.btn-pill--white, .btn-pill--white:hover, .btn-pill--white:focus-visible { color: var(--f-ink); }
+.btn-pill--dark, .btn-pill--dark:hover, .btn-pill--purple, .btn-pill--purple:hover { color: #fff; }
+.intro-card__btn, .intro-card__btn:hover { color: #1e252f; }
 
 .btn-pill__icon, .intro-card__btn-icon { position: relative; overflow: hidden; }
 .btn-pill__icon::after, .intro-card__btn-icon::after {
@@ -482,8 +485,17 @@
 .btn-pill:hover .btn-pill__icon, .intro-card__btn:hover .intro-card__btn-icon { transform: none; }
 .btn-pill:hover .btn-pill__icon img, .intro-card__btn:hover .intro-card__btn-icon img { transform: translateX(150%); }
 .btn-pill:hover .btn-pill__icon::after, .intro-card__btn:hover .intro-card__btn-icon::after { transform: translateX(0); }
-.btn-pill__icon--play::after { display: none; }
-.btn-pill--purple:hover .btn-pill__icon--play { transform: translateX(2px); }
+/* Play demo: the triangle swaps like the arrow does (one slides out right, the next comes in from the left). */
+.btn-pill__icon--play::before, .btn-pill__icon--play::after {
+  content: ''; position: absolute; left: 50%; top: 50%; margin: 0; background: none; filter: none;
+  width: 0; height: 0;
+  border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent;
+  transition: transform 0.5s var(--ease-out);
+}
+.btn-pill__icon--play::before { transform: translate(-35%, -50%); }
+.btn-pill__icon--play::after { transform: translate(-35%, -50%) translateX(-190%); }
+.btn-pill:hover .btn-pill__icon--play::before { transform: translate(-35%, -50%) translateX(190%); }
+.btn-pill:hover .btn-pill__icon--play::after { transform: translate(-35%, -50%) translateX(0); }
 
 /* ---- Accordion hover options (Design options → "Accordion hover"; both accordions) ----
    Plus never changes. Nothing reacts once a row is expanded. */
@@ -512,3 +524,70 @@
   body[data-acc='title'] .lacc__item:not(.is-open) .lacc__head:hover .lacc__title,
   body[data-acc='title'] .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__title { transform: translateX(8px); }
 }
+
+/* ---- Manage links: text eases in on hover, stays black; arrow can turn purple (option) ---- */
+.manage-row, .manage-row:hover { color: var(--f-ink); }
+.arrow-mask { flex: 0 0 auto; width: 12px; height: 12px; background: #000; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: transform 0.5s var(--ease-out), background 0.4s var(--ease-out); }
+.manage-row:hover .arrow-mask { transform: translateX(5px); }
+body[data-marrow='purple'] .manage-row:hover .arrow-mask { background: var(--f-purple); }
+
+/* ---- Circle hover colours for the accordion plus (rows that are not expanded) ---- */
+.lacc__icon, .intro-acc__icon { transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), transform 0.6s var(--ease-out); }
+@media (hover: hover) {
+  body[data-circ='tint'] .lacc__item:not(.is-open) .lacc__head:hover .lacc__icon { background: rgba(30, 37, 47, 0.1); }
+  body[data-circ='tint'] .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__icon { background: rgba(255, 255, 255, 0.2); }
+  body[data-circ='purple'] .lacc__item:not(.is-open) .lacc__head:hover .lacc__icon { background: rgba(123, 39, 255, 0.14); }
+  body[data-circ='purple'] .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__icon { background: rgba(123, 39, 255, 0.5); }
+  body[data-circ='cyan'] .lacc__item:not(.is-open) .lacc__head:hover .lacc__icon { background: rgba(0, 221, 244, 0.26); }
+  body[data-circ='cyan'] .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__icon { background: rgba(0, 221, 244, 0.28); }
+  body[data-circ='ring'] .lacc__item:not(.is-open) .lacc__head:hover .lacc__icon { box-shadow: inset 0 0 0 1.5px rgba(123, 39, 255, 0.75); }
+  body[data-circ='ring'] .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__icon { box-shadow: inset 0 0 0 1.5px #00ddf4; }
+}
+
+/* ---- Card hover options: Assessment, Ready to get started, Connect (Design options → "Card hover") ----
+   Lift uses `top`/`margin` rather than transform so it never fights the scroll animation. */
+.intro-card, .welcome-card, .welcome-side { transition: top 0.6s var(--ease-out), margin-top 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out); }
+.intro-card img, .welcome-card img, .welcome-side__img { transition: transform 1.2s var(--ease-out); }
+.welcome-side { position: relative; top: 0; }
+.welcome-card { top: 0; }
+@media (hover: hover) {
+  /* zoom: the photo eases in */
+  body[data-card='zoom'] .intro-card:hover .intro-card__img,
+  body[data-card='zoom'] .welcome-card:hover img,
+  body[data-card='zoom'] .welcome-side:hover .welcome-side__img { transform: scale(1.05); }
+  /* lift: the card rises a few px with a soft shadow */
+  body[data-card='lift'] .welcome-card:hover, body[data-card='lift'] .welcome-side:hover { top: -5px; box-shadow: 0 16px 40px rgba(20, 30, 60, 0.16); }
+  body[data-card='lift'] .intro-card:hover { margin-top: -5px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3); }
+  /* glow: a soft coloured halo */
+  body[data-card='glow'] .intro-card:hover, body[data-card='glow'] .welcome-card:hover { box-shadow: 0 0 0 1px rgba(0, 221, 244, 0.55), 0 0 38px rgba(0, 221, 244, 0.28); }
+  body[data-card='glow'] .welcome-side:hover { box-shadow: 0 0 0 1px rgba(123, 39, 255, 0.35), 0 0 36px rgba(123, 39, 255, 0.18); }
+}
+/* sheen: a diagonal glint sweeps across */
+body[data-card='sheen'] .welcome-side { overflow: hidden; }
+body[data-card='sheen'] .intro-card::after, body[data-card='sheen'] .welcome-card::after, body[data-card='sheen'] .welcome-side::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.2) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform 1s var(--ease-out);
+}
+body[data-card='sheen'] .intro-card:hover::after, body[data-card='sheen'] .welcome-card:hover::after, body[data-card='sheen'] .welcome-side:hover::after { transform: translateX(120%); }
+
+/* ---- Parallax background options (Design options → "Parallax"); Flow.ts drives the transforms ---- */
+.flow__swoosh--top { transition: none; }
+.fx { position: fixed; inset: 0; width: 100vw; height: 100vh; opacity: 0; pointer-events: none; transition: opacity 0.9s ease; overflow: hidden; }
+.fx img { position: absolute; max-width: none; height: auto; will-change: transform, opacity; }
+.flow[data-ambient='veil'] .fx--veil, .flow[data-ambient='depth'] .fx--depth, .flow[data-ambient='breathe'] .fx--breathe { opacity: 1; }
+.fx--veil img { left: 50%; top: -4vw; width: max(125vw, 1700px); margin-left: calc(max(125vw, 1700px) / -2); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 50%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 50%, transparent 100%); }
+.fx--depth img { width: 120vw; left: -10vw; opacity: 0.5; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 20%, #000 60%, transparent 100%); }
+.fx--depth .d1 { top: -10vh; }
+.fx--depth .d2 { top: 30vh; opacity: 0.38; transform: scaleX(-1); }
+.fx--depth .d3 { top: 70vh; opacity: 0.3; width: 150vw; left: -25vw; }
+.fx--breathe img { left: 50%; bottom: -10vw; width: max(140vw, 1900px); margin-left: calc(max(140vw, 1900px) / -2); transform-origin: 50% 80%; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 18%, #000 55%, transparent 100%); mask-image: linear-gradient(to top, transparent 0, #000 18%, #000 55%, transparent 100%); }
+.fx-ribbons { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.9s ease; }
+.flow[data-ambient='ribbons'] .fx-ribbons { opacity: 1; }
+.rb { position: absolute; width: 100vw; max-width: none; height: auto; opacity: 0.55; will-change: transform; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 25%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 25%, #000 70%, transparent 100%); }
+.rb.r1 { top: 6%; left: -20vw; } .rb.r2 { top: 30%; left: 0; transform: scaleX(-1); } .rb.r3 { top: 56%; left: -30vw; } .rb.r4 { top: 78%; left: -5vw; transform: scaleX(-1); }
+/* only the chosen mode shows the page-length top swoosh */
+.flow:not([data-ambient='drift']) .flow__swoosh--top { opacity: 0; }
+
+/* Design panel gets long: let it scroll */
+.design-options { max-height: 78vh; overflow-y: auto; }

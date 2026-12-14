@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'ph' | 'bg' | 'acc';
+  key: 'ph' | 'bg' | 'acc' | 'circ' | 'card' | 'marrow';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -24,12 +24,14 @@ const GROUPS: Group[] = [
   },
   {
     key: 'bg',
-    label: 'Light-section background',
-    fallback: 'swoosh',
+    label: 'Parallax (light sections)',
+    fallback: 'drift',
     options: [
-      { value: 'swoosh', label: 'Parallax grain' },
-      { value: 'aurora', label: 'Aurora' },
-      { value: 'dots', label: 'Dot field' },
+      { value: 'drift', label: 'Drift' },
+      { value: 'veil', label: 'Veil' },
+      { value: 'depth', label: 'Depth' },
+      { value: 'breathe', label: 'Breathe' },
+      { value: 'ribbons', label: 'Ribbons' },
     ],
   },
   {
@@ -38,10 +40,39 @@ const GROUPS: Group[] = [
     fallback: 'move',
     options: [
       { value: 'move', label: 'Lines move' },
-      { value: 'draw', label: 'Lines draw' },
-      { value: 'tint', label: 'Soft tint' },
       { value: 'title', label: 'Title nudge' },
+    ],
+  },
+  {
+    key: 'circ',
+    label: 'Accordion circle hover',
+    fallback: 'tint',
+    options: [
+      { value: 'tint', label: 'Soft tint' },
+      { value: 'purple', label: 'Purple' },
+      { value: 'cyan', label: 'Cyan' },
+      { value: 'ring', label: 'Ring' },
       { value: 'none', label: 'None' },
+    ],
+  },
+  {
+    key: 'card',
+    label: 'Card hover',
+    fallback: 'zoom',
+    options: [
+      { value: 'zoom', label: 'Zoom' },
+      { value: 'lift', label: 'Lift' },
+      { value: 'sheen', label: 'Sheen' },
+      { value: 'glow', label: 'Glow' },
+    ],
+  },
+  {
+    key: 'marrow',
+    label: 'Manage-link arrow hover',
+    fallback: 'black',
+    options: [
+      { value: 'black', label: 'Black' },
+      { value: 'purple', label: 'Purple' },
     ],
   },
 ];
@@ -84,7 +115,7 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
-    if (g.key === 'acc') document.body.dataset.acc = value;
+    if (g.key === 'acc' || g.key === 'circ' || g.key === 'card' || g.key === 'marrow') document.body.dataset[g.key] = value;
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))

@@ -24,7 +24,7 @@ const DIM = 0.22;
 /** Scroll units for the opening screen before statement 1 (each statement = 1). */
 const HERO = 0.5;
 /** Scroll units for the Welcome slide (enter + hold) after the last statement. */
-const WELCOME = 2.6;
+const WELCOME = 2.2;
 
 export class IntroScroll {
   private root!: HTMLElement;
@@ -139,12 +139,12 @@ export class IntroScroll {
     if (light && lightInner && darkBg) {
       gsap.set(darkBg, { scale: 1.1, transformOrigin: '50% 0%' });
       // The dark art drifts up and away (slow parallax); the light layer rises into place.
-      tl.to(darkBg, { yPercent: reduced ? 0 : -7, duration: 2, ease: 'sine.inOut' }, W0);
-      tl.fromTo(light, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.5, ease: 'sine.inOut' }, W0);
+      tl.to(darkBg, { yPercent: reduced ? 0 : -7, duration: 1.6, ease: 'sine.inOut' }, W0);
+      tl.fromTo(light, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'sine.inOut' }, W0);
       tl.fromTo(
         lightInner,
         { yPercent: reduced ? 0 : 9 },
-        { yPercent: 0, duration: 2, ease: 'sine.out' },
+        { yPercent: 0, duration: 1.6, ease: 'sine.out' },
         W0
       );
     }
@@ -155,7 +155,7 @@ export class IntroScroll {
         this.welcome,
         { autoAlpha: 0, y: reduced ? 0 : 20 },
         { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power1.out' },
-        W0 + 1.15
+        W0 + 0.95
       );
       if (welcomeWords.length) {
         if (reduced) gsap.set(welcomeWords, { opacity: 1 });
@@ -164,7 +164,7 @@ export class IntroScroll {
             welcomeWords,
             { opacity: DIM },
             { opacity: 1, duration: 0.2, stagger: { each: 0.35 / welcomeWords.length, ease: 'none' } },
-            W0 + 1.2
+            W0 + 1.0
           );
       }
       const side = this.welcome.querySelectorAll<HTMLElement>('[data-intro-side]');
@@ -173,7 +173,7 @@ export class IntroScroll {
           side,
           { autoAlpha: 0, y: reduced ? 0 : 24 },
           { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.14, ease: 'power1.out' },
-          W0 + 1.45
+          W0 + 1.22
         );
       }
       const items = this.welcome.querySelectorAll<HTMLElement>('[data-intro-item]');
@@ -182,7 +182,7 @@ export class IntroScroll {
           items,
           { autoAlpha: 0, y: reduced ? 0 : 16 },
           { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.12, ease: 'power1.out' },
-          W0 + 1.8
+          W0 + 1.5
         );
       }
     }
@@ -250,7 +250,7 @@ export class IntroScroll {
   private sync(progress: number): void {
     const n = this.scenes.length;
     const t = progress * this.total - HERO; // < 0 while the opening screen is up
-    const inWelcome = t >= n + 1.05;
+    const inWelcome = t >= n + 0.85;
     const state = t < 0 ? -1 : inWelcome ? n : Math.min(n - 1, Math.floor(t));
 
     // One line across all statements: each fills a third of the width.
@@ -263,7 +263,7 @@ export class IntroScroll {
       this.scenes.forEach((s, i) => s.classList.toggle('is-active', i === state));
       this.welcome?.classList.toggle('is-active', state === n);
       // The nav turns dark-on-light once the light layer is up.
-      this.root.dataset.navTheme = t >= n + 0.7 ? 'light' : 'dark';
+      this.root.dataset.navTheme = t >= n + 0.55 ? 'light' : 'dark';
     }
   }
 
