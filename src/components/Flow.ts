@@ -11,6 +11,7 @@
  */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { iconUrl } from '../utils/assets';
 
 export class Flow {
   private flow!: HTMLElement;
@@ -28,6 +29,8 @@ export class Flow {
     const flow = document.querySelector<HTMLElement>('#flow');
     if (!flow) return;
     this.flow = flow;
+    // The Figma arrow, used by the button "swap" hover.
+    document.body.style.setProperty('--arrow', `url('${iconUrl('figma/btn-arrow-forward.svg')}')`);
 
     this.parallax();
     this.reveals();

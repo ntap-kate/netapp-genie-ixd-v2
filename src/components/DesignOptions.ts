@@ -5,10 +5,8 @@
  * pick favourites (choices are remembered and can be set by URL, e.g.
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
-import { iconUrl } from '../utils/assets';
-
 interface Group {
-  key: 'ph' | 'bg' | 'btn';
+  key: 'ph' | 'bg' | 'acc';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -35,24 +33,21 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    key: 'btn',
-    label: 'Button arrow hover',
-    fallback: 'slide',
+    key: 'acc',
+    label: 'Accordion hover',
+    fallback: 'move',
     options: [
-      { value: 'slide', label: 'Slide' },
-      { value: 'swap', label: 'Swap' },
-      { value: 'fill', label: 'Bloom' },
-      { value: 'diag', label: 'Diagonal' },
-      { value: 'bounce', label: 'Bounce' },
-      { value: 'grow', label: 'Grow' },
+      { value: 'move', label: 'Lines move' },
+      { value: 'draw', label: 'Lines draw' },
+      { value: 'tint', label: 'Soft tint' },
+      { value: 'title', label: 'Title nudge' },
+      { value: 'none', label: 'None' },
     ],
   },
 ];
 
 export class DesignOptions {
   mount(): void {
-    // The Figma arrow, for the "swap" hover.
-    document.body.style.setProperty('--arrow', `url('${iconUrl('figma/btn-arrow-forward.svg')}')`);
     const params = new URLSearchParams(window.location.search);
     const panel = document.createElement('div');
     panel.className = 'design-options';
@@ -89,7 +84,7 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
-    if (g.key === 'btn') document.body.dataset.btn = value;
+    if (g.key === 'acc') document.body.dataset.acc = value;
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))

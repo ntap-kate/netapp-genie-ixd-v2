@@ -166,7 +166,7 @@
 .fsec {
   position: relative;
   z-index: 2;
-  padding-block: clamp(72px, 11vh, 150px);
+  padding-block: clamp(72px, 7.5vw, 120px);
 }
 
 .fwrap {
@@ -244,6 +244,7 @@
 .btn-pill--dark .btn-pill__icon img { filter: invert(1); }
 .btn-pill--purple { background: var(--f-purple); color: #fff; }
 .btn-pill--purple:hover { box-shadow: 0 10px 30px rgba(123, 39, 255, 0.35); }
+.btn-pill__icon--play { width: 20px; }
 .btn-pill__icon--play::before { content: ''; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
 
 /* ---- 1 · Welcome ---- */
@@ -297,18 +298,16 @@
 .logos-strip img { display: block; width: 100%; height: auto; opacity: 0.9; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); }
 
 /* ---- 3 · Platform ---- */
-.platform-head {
-  display: grid;
-  grid-template-columns: minmax(0, 901fr) minmax(0, 509fr);
-  gap: clamp(24px, 3vw, 46px);
-  align-items: start;
-}
-.platform-points { padding-top: clamp(8px, 4vw, 66px); }
-.check-list { list-style: none; margin: 18px 0 clamp(18px, 3vh, 28px); padding: 0; display: grid; gap: 10px; }
-.check-list li { display: flex; align-items: center; gap: 10px; font-size: clamp(15px, 1.56vw, 25px); line-height: 1.5; letter-spacing: 0.032em; }
-.check-list svg { flex: 0 0 auto; width: 24px; height: 24px; fill: none; stroke: var(--f-purple); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.platform-head { position: relative; }
+.platform-head .f-display { max-width: 901px; }
+/* right column sits at x946 (61.9%), tag 26px below the title top, list 21px under the tag */
+.platform-points { position: absolute; left: 61.9%; right: 0; top: 26px; }
+.check-list { list-style: none; margin: 21px 0 23px; padding: 0; display: grid; gap: 10px; }
+.check-list li { display: flex; align-items: center; gap: 10px; min-height: 42px; font-size: clamp(15px, 1.56vw, 25px); line-height: 1.5; letter-spacing: 0.032em; }
+.check-list .chk { flex: 0 0 auto; width: 42px; height: 42px; display: block; }
+.platform-points .btn-pill { margin-left: 7px; padding-inline: 26px; }
 
-.platform-visual { position: relative; margin-top: clamp(32px, 6vh, 72px); aspect-ratio: 1220 / 593; overflow: hidden; perspective: 1200px; }
+.platform-visual { position: relative; margin-top: clamp(24px, 3.4vw, 54px); aspect-ratio: 1220 / 593; overflow: hidden; perspective: 1200px; }
 .platform-visual__bg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.4s var(--ease-out); }
 .platform-visual:hover .platform-visual__bg { transform: scale(1.03); }
 .platform-visual__window {
@@ -333,17 +332,17 @@
 .innovation-grid {
   display: grid;
   grid-template-columns: minmax(0, 636fr) minmax(0, 519fr);
-  gap: clamp(24px, 5.6vw, 90px);
-  margin-top: clamp(40px, 8vh, 110px);
+  column-gap: 6.6%;
+  margin-top: 24.4%;      /* 298px at 1600 — title bottom to the first rule */
   align-items: start;
 }
-.innovation-visual { margin-top: calc(-1 * clamp(80px, 19vw, 307px)); justify-self: end; width: min(100%, 519px); }
+.innovation-visual { margin-top: -59.2%; width: 100%; }   /* −307px at 1600 */
 .innovation-visual img { display: block; width: 100%; height: auto; transition: transform 1.2s var(--ease-out); }
 .innovation-visual:hover img { transform: translateY(-8px) scale(1.015); }
 
 .lacc { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(30, 37, 47, 0.14); }
 .lacc__item { border-bottom: 1px solid rgba(30, 37, 47, 0.14); }
-.lacc__head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(20px, 2.5vw, 40px) 0; background: none; border: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.lacc__head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(20px, 2.5vw, 40px) 0; transition: padding 0.6s var(--ease-out), background 0.5s var(--ease-out); background: none; border: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 
 /* Closed: Regular 31 / 37.2 +1px, grey. Open: Regular 39 / 46.8 +1px, ink. */
 .lacc__title { font-weight: 400; font-size: clamp(20px, 1.94vw, 31px); line-height: 1.2; letter-spacing: 0.032em; color: #5a6b73; transition: color 0.5s var(--ease-out), font-size 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
@@ -353,12 +352,6 @@
 .lacc__icon i:first-child { width: 15px; height: 1.5px; }
 .lacc__icon i:last-child { width: 1.5px; height: 15px; }
 .lacc__item.is-open .lacc__icon i:last-child { transform: translate(-50%, -50%) scaleY(0); }
-@media (hover: hover) {
-  /* Only rows that are not open react; once expanded, hover does nothing. */
-  .lacc__item:not(.is-open) .lacc__head:hover .lacc__title { color: var(--f-ink); transform: translateX(8px); }
-  .lacc__item:not(.is-open) .lacc__head:hover .lacc__icon { background: var(--f-ink); transform: scale(1.08); }
-  .lacc__item:not(.is-open) .lacc__head:hover .lacc__icon i { background: #fff; }
-}
 .lacc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease-out); }
 .lacc__item.is-open .lacc__panel { grid-template-rows: 1fr; }
 .lacc__inner { overflow: hidden; min-height: 0; }
@@ -450,56 +443,72 @@
 /* Three-line display heading (Figma: Innovation. / Reliability. / Performance.) */
 .f-display--stack span { display: block; }
 
-/* ---- Button arrow hover options (Design options → "Button arrow hover") ----
-   Default = slide. The arrow is exported from Figma; swap uses it as --arrow. */
-body[data-btn='swap'] .btn-pill__icon,
-body[data-btn='swap'] .intro-card__btn-icon { position: relative; overflow: hidden; }
-body[data-btn='swap'] .btn-pill__icon::after,
-body[data-btn='swap'] .intro-card__btn-icon::after {
+
+/* Open row (Figma): rule → title 45px, body 5px under the title, button, 45px to the next rule. */
+.lacc__item.is-open .lacc__head { padding: 45px 0 5px; }
+.lacc__inner p { margin: 0 0 14px; }
+.lacc__inner .btn-pill { margin-bottom: 45px; }
+
+/* ---- Industries (Figma): cards 383 × 480, 35px gaps, 34px under the title, rule 58px under the cards ---- */
+.industry-head { align-items: flex-end; }
+.industry-arrows { margin-bottom: 6px; }
+.industry-track { gap: 35px; margin-top: 34px; }
+.ind-card { flex: 0 0 calc((100% - 70px) / 3); }
+.ind-card__tag { left: 34px; top: 25px; }
+.industry-progress { margin-top: 58px; }
+
+/* ---- Manage table (Figma): 1187 wide, rows 69 high, paddings from the mock ---- */
+.manage-table { max-width: 1187px; margin-top: 45px; }
+.manage-cell { padding: 28px 35px; font-size: 25px; line-height: 30px; letter-spacing: 1px; }
+.manage-row { min-height: 69px; padding: 0 34px 0 33px; font-size: 20px; line-height: 24px; letter-spacing: 0.6px; }
+.manage-row:hover { padding-left: 33px; }
+
+/* ---- Buttons: swap the arrow + lift with a soft drop shadow; colours never change on hover ---- */
+.btn-pill, .intro-card__btn { transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+.btn-pill:hover, .intro-card__btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(30, 37, 47, 0.22); }
+.btn-pill--white:hover { box-shadow: 0 12px 30px rgba(30, 37, 47, 0.2); }
+.btn-pill--purple:hover { box-shadow: 0 10px 30px rgba(123, 39, 255, 0.35); }
+.intro-card__btn:hover { box-shadow: 0 10px 30px rgba(0, 221, 244, 0.35); }
+
+.btn-pill__icon, .intro-card__btn-icon { position: relative; overflow: hidden; }
+.btn-pill__icon::after, .intro-card__btn-icon::after {
   content: ''; position: absolute; inset: 0;
   background: var(--arrow) center / 12px 12px no-repeat;
   transform: translateX(-150%);
   transition: transform 0.5s var(--ease-out);
 }
-body[data-btn='swap'] .btn-pill--dark .btn-pill__icon::after,
-body[data-btn='swap'] .btn-pill--purple .btn-pill__icon::after { filter: invert(1); }
-body[data-btn='swap'] .btn-pill__icon img,
-body[data-btn='swap'] .intro-card__btn-icon img { transition: transform 0.5s var(--ease-out); }
-body[data-btn='swap'] .btn-pill:hover .btn-pill__icon,
-body[data-btn='swap'] .intro-card__btn:hover .intro-card__btn-icon { transform: none; }
-body[data-btn='swap'] .btn-pill:hover .btn-pill__icon img,
-body[data-btn='swap'] .intro-card__btn:hover .intro-card__btn-icon img { transform: translateX(150%); }
-body[data-btn='swap'] .btn-pill:hover .btn-pill__icon::after,
-body[data-btn='swap'] .intro-card__btn:hover .intro-card__btn-icon::after { transform: translateX(0); }
+.btn-pill--dark .btn-pill__icon::after, .btn-pill--purple .btn-pill__icon::after { filter: invert(1); }
+.btn-pill__icon img, .intro-card__btn-icon img { transition: transform 0.5s var(--ease-out); }
+.btn-pill:hover .btn-pill__icon, .intro-card__btn:hover .intro-card__btn-icon { transform: none; }
+.btn-pill:hover .btn-pill__icon img, .intro-card__btn:hover .intro-card__btn-icon img { transform: translateX(150%); }
+.btn-pill:hover .btn-pill__icon::after, .intro-card__btn:hover .intro-card__btn-icon::after { transform: translateX(0); }
+.btn-pill__icon--play::after { display: none; }
+.btn-pill--purple:hover .btn-pill__icon--play { transform: translateX(2px); }
 
-/* fill: a soft circle blooms behind the arrow */
-body[data-btn='fill'] .btn-pill__icon,
-body[data-btn='fill'] .intro-card__btn-icon { border-radius: 50%; transition: background 0.4s var(--ease-out), transform 0.5s var(--ease-out); }
-body[data-btn='fill'] .btn-pill:hover .btn-pill__icon,
-body[data-btn='fill'] .intro-card__btn:hover .intro-card__btn-icon { background: rgba(30, 37, 47, 0.16); transform: scale(1.3); }
-body[data-btn='fill'] .btn-pill--dark:hover .btn-pill__icon,
-body[data-btn='fill'] .btn-pill--purple:hover .btn-pill__icon { background: rgba(255, 255, 255, 0.24); }
-
-/* diag: the arrow turns up and to the right */
-body[data-btn='diag'] .btn-pill:hover .btn-pill__icon,
-body[data-btn='diag'] .intro-card__btn:hover .intro-card__btn-icon { transform: none; }
-body[data-btn='diag'] .btn-pill__icon img,
-body[data-btn='diag'] .intro-card__btn-icon img,
-body[data-btn='diag'] .manage-row img { transition: transform 0.5s var(--ease-out); }
-body[data-btn='diag'] .btn-pill:hover .btn-pill__icon img,
-body[data-btn='diag'] .intro-card__btn:hover .intro-card__btn-icon img,
-body[data-btn='diag'] .manage-row:hover img { transform: rotate(-45deg); }
-
-/* bounce: two quick nudges */
-body[data-btn='bounce'] .btn-pill:hover .btn-pill__icon,
-body[data-btn='bounce'] .intro-card__btn:hover .intro-card__btn-icon { transform: none; }
-body[data-btn='bounce'] .btn-pill:hover .btn-pill__icon img,
-body[data-btn='bounce'] .intro-card__btn:hover .intro-card__btn-icon img,
-body[data-btn='bounce'] .manage-row:hover img { animation: btn-bounce 0.7s ease-in-out 2; }
-@keyframes btn-bounce { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
-
-/* grow: the button opens up to make room, arrow slides to the end */
-body[data-btn='grow'] .btn-pill__icon,
-body[data-btn='grow'] .intro-card__btn-icon { justify-content: flex-end; transition: width 0.5s var(--ease-out); }
-body[data-btn='grow'] .btn-pill:hover .btn-pill__icon,
-body[data-btn='grow'] .intro-card__btn:hover .intro-card__btn-icon { width: 38px; transform: none; }
+/* ---- Accordion hover options (Design options → "Accordion hover"; both accordions) ----
+   Plus never changes. Nothing reacts once a row is expanded. */
+.lacc__item, .intro-acc__item { position: relative; }
+.intro-acc__head { transition: padding 0.6s var(--ease-out), background 0.5s var(--ease-out); }
+@media (hover: hover) {
+  /* move: the rules above and below the row drift apart (row opens up a touch) */
+  body[data-acc='move'] .lacc__item:not(.is-open) .lacc__head:hover { padding-block: calc(clamp(20px, 2.5vw, 40px) + 9px); }
+  body[data-acc='move'] .intro-acc__item:not(.is-open) .intro-acc__head:hover { padding-block: calc(clamp(14px, 2.4vh, 28px) + 8px); }
+  /* draw: an ink rule draws across the top and bottom of the row */
+  body[data-acc='draw'] .lacc__item::before, body[data-acc='draw'] .lacc__item::after,
+  body[data-acc='draw'] .intro-acc__item::before, body[data-acc='draw'] .intro-acc__item::after {
+    content: ''; position: absolute; left: 0; right: 0; height: 1px; transform: scaleX(0); transform-origin: left center;
+    transition: transform 0.7s var(--ease-out); pointer-events: none;
+  }
+  body[data-acc='draw'] .lacc__item::before, body[data-acc='draw'] .intro-acc__item::before { top: -1px; }
+  body[data-acc='draw'] .lacc__item::after, body[data-acc='draw'] .intro-acc__item::after { bottom: -1px; transform-origin: right center; }
+  body[data-acc='draw'] .lacc__item::before, body[data-acc='draw'] .lacc__item::after { background: var(--f-ink); }
+  body[data-acc='draw'] .intro-acc__item::before, body[data-acc='draw'] .intro-acc__item::after { background: #fff; }
+  body[data-acc='draw'] .lacc__item:not(.is-open):hover::before, body[data-acc='draw'] .lacc__item:not(.is-open):hover::after,
+  body[data-acc='draw'] .intro-acc__item:not(.is-open):hover::before, body[data-acc='draw'] .intro-acc__item:not(.is-open):hover::after { transform: scaleX(1); }
+  /* tint: the row picks up a barely-there wash */
+  body[data-acc='tint'] .lacc__item:not(.is-open) .lacc__head:hover { background: rgba(30, 37, 47, 0.035); }
+  body[data-acc='tint'] .intro-acc__item:not(.is-open) .intro-acc__head:hover { background: rgba(255, 255, 255, 0.05); }
+  /* title: just the title eases over a few pixels */
+  body[data-acc='title'] .lacc__item:not(.is-open) .lacc__head:hover .lacc__title,
+  body[data-acc='title'] .intro-acc__item:not(.is-open) .intro-acc__head:hover .intro-acc__title { transform: translateX(8px); }
+}
