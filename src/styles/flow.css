@@ -631,7 +631,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    Type: Thin 119/130.9 +1 · Regular 39/46.8 +1 · Medium 16 +2 caps · Regular 20/30 +0.8
    ==================================================================== */
 .limit { --u: calc(100vw / 1600); --f-ink: #1e252f; --f-purple: #7b27ff; --f-cyan: #00ddf4; position: relative; z-index: 1; color: #fff; background: #0b1028; }
-.limit__pin { height: calc(100vh + 400vh); }   /* stats + Limitless AI: one pinned frame, ~91vh per beat */
+.limit__pin { height: calc(100vh + 460vh); }   /* stats + Limitless AI: one pinned frame, ~88vh per beat */
 .limit__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
 .limit__light { position: absolute; inset: 0 0 -10vh 0; background: #fff; }   /* taller than the frame: drifting up never shows a gap */
 .limit__light .flow__swoosh--bottom { bottom: calc(-6vw + 10vh); }
@@ -639,7 +639,8 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 .limit__bg { position: absolute; max-width: none; height: auto; display: block; }
 .limit__bg1 { left: calc(var(--u) * -22); top: calc(var(--u) * -42); width: calc(var(--u) * 2516); }
 .limit__bg2 { left: calc(var(--u) * -119); top: calc(var(--u) * -28); width: calc(var(--u) * 2341); filter: saturate(0.85); }
-.limit__orb { position: absolute; max-width: none; height: auto; left: calc(var(--u) * 621); top: calc(var(--u) * 196); width: calc(var(--u) * 1094); mix-blend-mode: lighten; animation: limit-float 11s ease-in-out infinite alternate; }
+.limit__orbwrap { position: absolute; left: calc(var(--u) * 621); top: calc(var(--u) * 196); width: calc(var(--u) * 1094); mix-blend-mode: lighten; will-change: transform; }
+.limit__orb { display: block; width: 100%; height: auto; max-width: none; animation: limit-float 11s ease-in-out infinite alternate; }
 @keyframes limit-drift { to { transform: translate3d(calc(var(--u) * -34), calc(var(--u) * 14), 0); } }
 @keyframes limit-float { from { transform: translate3d(0, calc(var(--u) * -10), 0); } to { transform: translate3d(calc(var(--u) * 8), calc(var(--u) * 12), 0); } }
 .limit__grain { position: absolute; inset: 0; opacity: 0.2; mix-blend-mode: soft-light; pointer-events: none;
@@ -747,7 +748,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 
 .stats__rail { position: absolute; left: 191px; top: 145px; width: 1219px; height: 40px; opacity: 0; }
 .stats__track { position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: rgba(255, 255, 255, 0.19); overflow: hidden; }
-.stats__track i { display: block; width: 100%; height: 100%; background: #fff; transform: scaleX(0.3333); transform-origin: left center; }
+.stats__track i { display: block; width: 100%; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left center; }
 .stats__count { position: absolute; right: 0; top: 19px; font-weight: 400; font-size: 14px; line-height: 19.6px; letter-spacing: 2px; text-transform: uppercase; color: #fff; font-variant-numeric: tabular-nums; }
 
 .stat { position: absolute; inset: 0; opacity: 0; visibility: hidden; color: #fff; }
@@ -777,4 +778,43 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
   .arrow-btn:hover:not(:disabled) { background: rgba(233, 237, 242, 0.95); }
   .arrow-btn:first-child:hover:not(:disabled) img { transform: rotate(180deg) translateX(3px); }
   .arrow-btn:last-child:hover:not(:disabled) img { transform: translateX(3px); }
+}
+
+/* ====================================================================
+   Nav glass (Figma nav: 100px radius, black 10% fill, Glass effect) — AI page only.
+   Frosted, a hair darker than what's behind it, with a 1px rim that catches light at the top-left and bottom-right.
+   ==================================================================== */
+.page-ai .nav-pill {
+  position: relative;
+  border: 0;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+}
+.page-ai .nav-bar-wrapper[data-theme='dark'] .nav-pill,
+.page-ai .nav-bar-wrapper[data-theme='dark'] .nav-pill:has(.menu-btn.is-active) {
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 38%, rgba(0, 0, 0, 0.1) 100%),
+    rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -10px 18px rgba(255, 255, 255, 0.03), 0 14px 38px rgba(25, 0, 55, 0.2);
+}
+.page-ai .nav-bar-wrapper[data-theme='light'] .nav-pill,
+.page-ai .nav-bar-wrapper[data-theme='light'] .nav-pill:has(.menu-btn.is-active) {
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.4) 45%, rgba(255, 255, 255, 0.55) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 34px rgba(0, 57, 131, 0.12);
+}
+.page-ai .nav-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0.1) 62%, rgba(255, 255, 255, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.page-ai .nav-bar-wrapper[data-theme='light'] .nav-pill::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.35) 40%, rgba(30, 37, 47, 0.06) 70%, rgba(255, 255, 255, 0.9));
 }
