@@ -24,6 +24,23 @@ export class Console {
     const count = root.querySelector<HTMLElement>('.console__count');
     if (!steps.length || steps.length !== slides.length || !fill || !count) return;
 
+    // The pinned UI leans a few degrees toward the pointer, like the dashboard window in "One platform".
+    const panel = root.querySelector<HTMLElement>('.console__panel');
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (panel && fine && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.addEventListener('pointermove', (e) => {
+        const r = panel.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        panel.style.setProperty('--ty', `${(nx * 6).toFixed(2)}deg`);
+        panel.style.setProperty('--tx', `${(-ny * 5).toFixed(2)}deg`);
+      });
+      panel.addEventListener('pointerleave', () => {
+        panel.style.setProperty('--ty', '0deg');
+        panel.style.setProperty('--tx', '0deg');
+      });
+    }
+
     const n = steps.length;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wide = window.matchMedia('(min-width: 901px)');

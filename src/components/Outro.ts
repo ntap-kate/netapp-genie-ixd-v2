@@ -110,20 +110,6 @@ export class Outro {
     svg.setAttribute('height', String(size));
     svg.setAttribute('aria-hidden', 'true');
 
-    // a very faint inner circle sits behind the ticks (the thin outer circle is gone)
-    const inner = document.createElementNS(NS, 'circle');
-    inner.setAttribute('cx', String(c));
-    inner.setAttribute('cy', String(c));
-    inner.setAttribute('r', '150');
-    inner.setAttribute('fill', 'none');
-    inner.setAttribute('stroke', '#fff');
-    inner.setAttribute('stroke-opacity', '0.1');
-    inner.setAttribute('stroke-width', '1');
-    inner.setAttribute('class', 'ring-inner');
-    inner.setAttribute('stroke-dasharray', String(2 * Math.PI * 150));
-    inner.setAttribute('stroke-dashoffset', '0');
-    svg.appendChild(inner);
-
     const N = 38;
     const rIn = 191.3;
     const rOut = 220.7;
@@ -192,7 +178,7 @@ export class Outro {
     gsap.set([title, sub], { clearProps: 'transform' });
     scenes.forEach((sc) => {
       gsap.set(sc, { clearProps: 'transform,opacity,visibility' });
-      gsap.set(sc.querySelectorAll('.stat__copy > *, .stat__num, .tick, .ring-inner'), { clearProps: 'all' });
+      gsap.set(sc.querySelectorAll('.stat__copy > *, .stat__num, .tick'), { clearProps: 'all' });
     });
 
     const tx = gsap.timeline({ defaults: { ease: 'none' } });
@@ -226,7 +212,6 @@ export class Outro {
       const num = sc.querySelector<HTMLElement>('.stat__n')!;
       const target = Number(num.dataset.to ?? '0');
       const ticks = sc.querySelectorAll<SVGLineElement>('.tick');
-      const inner = sc.querySelector<SVGCircleElement>('.ring-inner');
       const copy = sc.querySelectorAll<HTMLElement>('.stat__copy > *');
       const numWrap = sc.querySelector<HTMLElement>('.stat__num')!;
 
@@ -253,7 +238,6 @@ export class Outro {
         { strokeDashoffset: 0, opacity: (_i: number, el: Element) => Number((el as SVGLineElement).dataset.o), duration: 0.25, stagger: { each: 0.014 }, ease: 'power1.out' },
         at + 0.2
       );
-      if (inner) tx.fromTo(inner, { strokeDashoffset: 942, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.8, ease: 'power2.inOut' }, at + 0.4);
 
       // copy rises in once the number is up
       tx.fromTo(copy, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.09, ease: 'power2.out' }, at + 0.45);
