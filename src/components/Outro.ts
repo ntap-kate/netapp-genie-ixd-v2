@@ -1,35 +1,45 @@
 /**
  * Outro (Limitless AI)
  * ---------------------------------------------------------------------------
- * The mirror of the Welcome slide. A pinned frame at the end of the light page:
- *   - the light layer drifts up and fades out (grain, white page)
- *   - the dark art rises into place from slightly below and fades in
- *   - once it is mostly dark, "Limitless AI" and the three lines rise in
- * One scrubbed timeline, same easing family as the dark → light slide, so the
- * two transitions feel like a pair. After the pin releases, the three link
- * blocks ease in as they enter. Under reduced motion it simply shows the end state.
+ * The mirror of the Welcome slide: a pinned frame at the end of the light page.
+ * The dark art replaces the light page, then "Limitless AI" and the three lines
+ * rise in. Same logic as dark → light: the background changes first, the text
+ * follows once it has mostly landed, and the whole thing is compact (~160vh of
+ * scroll) so it never feels drawn out.
+ *
+ * The background change can be soft (parallax crossfade) or one of the hard
+ * styles in transitions.ts — chosen in the Design options panel.
  */
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
 
-const T = 2; // timeline length in units
+const T = 1.6; // timeline length (1 unit ≈ 100vh of scroll)
 
 export class Outro {
+  private root!: HTMLElement;
+  private tl!: gsap.core.Timeline;
+  private tx: gsap.core.Timeline | null = null;
+  private words: HTMLElement[] = [];
+  private navAt = 0.35;
+  private reduced = false;
+
   mount(): void {
     const root = document.querySelector<HTMLElement>('#dark-end');
     if (!root) return;
+    this.root = root;
     const pin = root.querySelector<HTMLElement>('.limit__pin');
     const light = root.querySelector<HTMLElement>('.limit__light');
     const art = root.querySelector<HTMLElement>('.limit__art');
-    const orb = root.querySelector<HTMLElement>('.limit__orb');
     const title = root.querySelector<HTMLElement>('.limit__title');
     const sub = root.querySelector<HTMLElement>('.limit__sub');
     const blocks = Array.from(root.querySelectorAll<HTMLElement>('.limit-block'));
     if (!pin || !light || !art || !title || !sub) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const words = this.splitWords(title);
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.words = this.splitWords(title);
 
-    if (reduced) {
+    if (this.reduced) {
       gsap.set(light, { autoAlpha: 0 });
       gsap.set(art, { autoAlpha: 1 });
       gsap.set([title, sub], { autoAlpha: 1 });
@@ -37,40 +47,26 @@ export class Outro {
       return;
     }
 
-    const tl = gsap.timeline({
+    this.tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: pin,
-        start: 'top top',
+        start: 'top 60%', // begins as the frame slides in, like the other slides overlap their neighbours
         end: 'bottom bottom',
         scrub: 1.4,
         onUpdate: (self) => {
-          root.dataset.navTheme = self.progress * T >= 0.55 ? 'dark' : 'light';
+          root.dataset.navTheme = self.progress * T >= this.navAt ? 'dark' : 'light';
         },
       },
     });
-
-    // Light page: drifts up and dissolves.
-    tl.to(light, { autoAlpha: 0, duration: 1.2, ease: 'sine.inOut' }, 0);
-    tl.to(light, { yPercent: -7, duration: 1.6, ease: 'sine.inOut' }, 0);
-    // Dark art: rises in from a little below.
-    // (A short rise + a touch of scale. The rise stays within the art's own 42-px top margin, so its
-    // top edge can never show; the scale gives the rest of the parallax feel.)
-    gsap.set(art, { autoAlpha: 0, y: () => (36 * window.innerWidth) / 1600, scale: 1.05, transformOrigin: '50% 100%' });
-    tl.to(art, { autoAlpha: 1, duration: 1.2, ease: 'sine.inOut' }, 0.05);
-    tl.to(art, { y: 0, scale: 1, duration: 1.6, ease: 'sine.out' }, 0);
-    if (orb) {
-      gsap.set(orb, { scale: 0.94, transformOrigin: '50% 50%' });
-      tl.to(orb, { scale: 1, duration: 1.6, ease: 'sine.out' }, 0.2);
-    }
-
-    // Text arrives once the dark is mostly in (same order as the other slides).
-    gsap.set([title, sub], { autoAlpha: 1 });
-    gsap.set(words, { autoAlpha: 0, y: 28 });
-    gsap.set(sub, { autoAlpha: 0, y: 20 });
-    tl.to(words, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.12, ease: 'power2.out' }, 0.95);
-    tl.to(sub, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.35);
-    tl.set({}, {}, T);
+    this.tl.set({}, {}, T);
+    this.build(readTx());
+    window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
+      if (e.detail.key === 'tx') {
+        this.build(e.detail.value as TxMode);
+        ScrollTrigger.refresh();
+      }
+    }) as EventListener);
 
     // The three blocks ease up as they enter.
     if (blocks.length) {
@@ -84,6 +80,63 @@ export class Outro {
         scrollTrigger: { trigger: root.querySelector('.limit__rest'), start: 'top 85%', once: true },
       });
     }
+  }
+
+  /** (Re)builds the whole transition for a style. Safe to call again when the style changes. */
+  private build(mode: TxMode): void {
+    const root = this.root;
+    const light = root.querySelector<HTMLElement>('.limit__light')!;
+    const art = root.querySelector<HTMLElement>('.limit__art')!;
+    const orb = root.querySelector<HTMLElement>('.limit__orb');
+    const title = root.querySelector<HTMLElement>('.limit__title')!;
+    const sub = root.querySelector<HTMLElement>('.limit__sub')!;
+
+    if (this.tx) {
+      this.tl.remove(this.tx);
+      this.tx.kill();
+    }
+    // neutral baseline
+    resetReveal(light);
+    resetReveal(art);
+    gsap.set([light, art], { clearProps: 'opacity,visibility' });
+    gsap.set(art, { opacity: 0 }); // CSS default; the style decides how it arrives
+    if (orb) gsap.set(orb, { clearProps: 'transform' });
+    gsap.set(this.words, { clearProps: 'all' });
+    gsap.set([title, sub], { clearProps: 'transform' });
+
+    const tx = gsap.timeline({ defaults: { ease: 'none' } });
+    this.tx = tx;
+    this.tl.add(tx, 0);
+
+    let words = 0.6;
+    let subAt = 0.9;
+    if (mode === 'soft') {
+      // Light page drifts up and dissolves; dark art rises in (short rise + a touch of scale, so its top edge never shows).
+      tx.fromTo(light, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.8, ease: 'sine.inOut' }, 0);
+      tx.fromTo(light, { yPercent: 0 }, { yPercent: -7, duration: 1.1, ease: 'sine.inOut' }, 0);
+      gsap.set(art, { autoAlpha: 0, y: () => (36 * window.innerWidth) / 1600, scale: 1.05, transformOrigin: '50% 100%' });
+      tx.to(art, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut' }, 0.03);
+      tx.to(art, { y: 0, scale: 1, duration: 1.1, ease: 'sine.out' }, 0);
+      this.navAt = 0.4;
+    } else {
+      // Hard styles: the dark art arrives with a crisp edge over the light page.
+      gsap.set(light, { autoAlpha: 1 });
+      tx.fromTo(light, { yPercent: 0 }, { yPercent: -4, duration: 0.7, ease: 'power1.inOut' }, 0.05);
+      hardReveal(tx, mode, art, 0.05, 0.65);
+      words = 0.45;
+      subAt = 0.72;
+      this.navAt = 0.3;
+    }
+    if (orb) {
+      gsap.set(orb, { scale: 0.94, transformOrigin: '50% 50%' });
+      tx.to(orb, { scale: 1, duration: 1.0, ease: 'sine.out' }, 0.15);
+    }
+
+    gsap.set([title, sub], { autoAlpha: 1 });
+    gsap.set(this.words, { autoAlpha: 0, y: 28 });
+    gsap.set(sub, { autoAlpha: 0, y: 20 });
+    tx.to(this.words, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.1, ease: 'power2.out' }, words);
+    tx.to(sub, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, subAt);
   }
 
   /** Wraps each word in an inline-block span so it can rise on its own. */

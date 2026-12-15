@@ -586,25 +586,10 @@ a.welcome-card, a.welcome-card:hover { color: #fff; text-decoration: none; }   /
 
 /* ---- Still backgrounds (no parallax): the grain stays put while the text scrolls; it slowly fades
    to full white by the middle of the light area, then comes back, ready to blend into the dark ---- */
-.fx--still img, .fx--weave img { position: absolute; max-width: none; height: auto; left: 50%; width: max(125vw, 1700px); margin-left: calc(max(125vw, 1700px) / -2); will-change: opacity, transform; }
-.fx--still .st-top, .fx--weave .w1, .fx--weave .w3 { top: -6vw; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); }
-.fx--still .st-bot, .fx--weave .w2, .fx--weave .w4 { bottom: -6vw; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(to top, transparent 0, #000 14%, #000 52%, transparent 100%); }
-.fx--still .st-bot { opacity: 0; }
-.st-wash { position: absolute; inset: 0; background: #f9fafc; opacity: 0; }
-.fx--weave img { opacity: 0; }
-.fx--weave .w1 { opacity: 1; }
-.fx--weave .w3 { top: 24vh; width: max(110vw, 1500px); margin-left: calc(max(110vw, 1500px) / -2 + 12vw); transform: scaleX(-1); }
-.fx--weave .w4 { bottom: 20vh; width: max(110vw, 1500px); margin-left: calc(max(110vw, 1500px) / -2 - 14vw); transform: scaleX(-1); }
-.flow__ambient[data-ambient='fade'] .fx--still, .flow__ambient[data-ambient='wash'] .fx--still, .flow__ambient[data-ambient='alive'] .fx--still, .flow__ambient[data-ambient='weave'] .fx--weave { opacity: 1; }
-/* alive: the same fade, but the grain gently breathes in place (not tied to scroll) */
-.flow__ambient[data-ambient='alive'] .fx--still img { animation: still-drift 36s ease-in-out infinite alternate; }
-.flow__ambient[data-ambient='weave'] .fx--weave .w1 { animation: still-drift 40s ease-in-out infinite alternate; }
-.flow__ambient[data-ambient='weave'] .fx--weave .w2 { animation: still-drift 34s ease-in-out -9s infinite alternate-reverse; }
-.flow__ambient[data-ambient='weave'] .fx--weave .w3 { animation: still-drift-flip 44s ease-in-out -14s infinite alternate; }
-.flow__ambient[data-ambient='weave'] .fx--weave .w4 { animation: still-drift-flip 38s ease-in-out -4s infinite alternate-reverse; }
-@keyframes still-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-2.2vw, 1.6vh, 0) scale(1.05); } }
-@keyframes still-drift-flip { from { transform: scaleX(-1) translate3d(0, 0, 0) scale(1); } to { transform: scaleX(-1) translate3d(2.4vw, -1.6vh, 0) scale(1.05); } }
-@media (prefers-reduced-motion: reduce) { .fx--still img, .fx--weave img { animation: none !important; } }
+.fx--still img { position: absolute; max-width: none; height: auto; left: 50%; width: max(125vw, 1700px); margin-left: calc(max(125vw, 1700px) / -2); will-change: opacity; }
+.fx--still .st-top { top: -6vw; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); }
+.fx--still .st-bot { bottom: -6vw; opacity: 0; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(to top, transparent 0, #000 14%, #000 52%, transparent 100%); }
+.fx--still { opacity: 1; }
 
 /* ---- Three links under "Welcome to NetApp": only the rule turns purple; the text stays black ---- */
 .welcome-link, .welcome-link:hover { color: var(--f-ink); }
@@ -658,7 +643,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    Type: Thin 119/130.9 +1 · Regular 39/46.8 +1 · Medium 16 +2 caps · Regular 20/30 +0.8
    ==================================================================== */
 .limit { --u: calc(100vw / 1600); position: relative; z-index: 2; color: #fff; background: #0b1028; }
-.limit__pin { height: calc(100vh + 260vh); }
+.limit__pin { height: calc(100vh + 100vh); }
 .limit__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
 .limit__light { position: absolute; inset: 0 0 -10vh 0; background: #fff; }   /* taller than the frame: drifting up never shows a gap */
 .limit__light .flow__swoosh--bottom { bottom: calc(-6vw + 10vh); }
@@ -712,4 +697,19 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
   body[data-link='both'] .welcome-link:hover { top: -2px; }
   body[data-link='both'] .welcome-link:hover .tag,
   body[data-link='both'] .welcome-link:hover .welcome-link__text { transform: translateX(4px); }
+}
+
+/* ---- Ready to get started: hover prototype — slide right instead of rising ---- */
+.welcome-card { left: 0; transition: top 0.6s var(--ease-out), left 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out); }
+@media (hover: hover) {
+  body[data-wcard='slide'] .welcome-card:hover { top: 0; left: 10px; box-shadow: none; }
+}
+
+/* ---- Dark ↔ light transition styles (see transitions.ts) ---- */
+/* wipe: a cyan hairline rides the leading edge of the sheet */
+.tx-edge::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 6; background: #00ddf4; box-shadow: 0 0 18px rgba(0, 221, 244, 0.55); }
+/* blinds: eight strips, hard edges (--bw is the open height of each strip, 0 → 12.5%) */
+.tx-blinds {
+  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0, #000 calc(var(--bw, 0) * 1%), transparent calc(var(--bw, 0) * 1%), transparent 12.5%);
+  mask-image: repeating-linear-gradient(to bottom, #000 0, #000 calc(var(--bw, 0) * 1%), transparent calc(var(--bw, 0) * 1%), transparent 12.5%);
 }

@@ -129,20 +129,11 @@ export class Flow {
     const ambient = q<HTMLElement>('.flow__ambient');
     const stTop = q<HTMLElement>('.st-top');
     const stBot = q<HTMLElement>('.st-bot');
-    const stWash = q<HTMLElement>('.st-wash');
-    const w1 = q<HTMLElement>('.w1');
-    const w2 = q<HTMLElement>('.w2');
-    const w3 = q<HTMLElement>('.w3');
-    const w4 = q<HTMLElement>('.w4');
     const grain = this.flow.querySelector<HTMLElement>('.flow__grain');
     const ss = (a: number, b: number, x: number): number => {
       const t = clamp((x - a) / (b - a), 0, 1);
       return t * t * (3 - 2 * t);
     };
-
-    window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-      if (e.detail.key === 'bg' && ambient) ambient.dataset.ambient = e.detail.value;
-    }) as EventListener);
 
     let sp = -1; // eased progress
     const tick = (): void => {
@@ -159,33 +150,14 @@ export class Flow {
       const target = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
       sp = sp < 0 ? target : sp + (target - sp) * 0.08;
       const p = sp;
-      const mode = ambient.dataset.ambient;
-
+      // Still fade: the top grain fades out over the first half, the bottom grain fades in over the second.
       let grainStrength = 1;
-      if ((mode === 'fade' || mode === 'alive') && stTop && stBot) {
+      if (stTop && stBot) {
         const a = 1 - ss(0, 0.5, p);
         const b = ss(0.5, 1, p);
         stTop.style.opacity = a.toFixed(3);
         stBot.style.opacity = b.toFixed(3);
         grainStrength = Math.max(a, b);
-      }
-      if (mode === 'wash' && stTop && stBot && stWash) {
-        const bell = clamp(Math.sin(Math.PI * p) * 1.25, 0, 1);
-        stTop.style.opacity = p < 0.5 ? '1' : '0';
-        stBot.style.opacity = p < 0.5 ? '0' : '1';
-        stWash.style.opacity = bell.toFixed(3);
-        grainStrength = 1 - bell;
-      }
-      if (mode === 'weave' && w1 && w2 && w3 && w4) {
-        const a1 = 1 - ss(0, 0.42, p);
-        const a3 = (1 - ss(0.12, 0.55, p)) * 0.8;
-        const a2 = ss(0.5, 0.92, p);
-        const a4 = ss(0.58, 1, p) * 0.8;
-        w1.style.opacity = a1.toFixed(3);
-        w3.style.opacity = a3.toFixed(3);
-        w2.style.opacity = a2.toFixed(3);
-        w4.style.opacity = a4.toFixed(3);
-        grainStrength = Math.max(a1, a2, a3, a4);
       }
       if (grain) grain.style.opacity = (0.16 * grainStrength).toFixed(3);
     };

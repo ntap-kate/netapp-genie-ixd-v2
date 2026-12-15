@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'ph' | 'bg' | 'acc' | 'circ' | 'card' | 'marrow' | 'link';
+  key: 'ph' | 'tx' | 'wcard' | 'link';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -14,23 +14,34 @@ interface Group {
 
 const GROUPS: Group[] = [
   {
+    key: 'tx',
+    label: 'Dark ↔ light transition',
+    fallback: 'soft',
+    options: [
+      { value: 'soft', label: 'Soft fade' },
+      { value: 'wipe', label: 'Hard wipe' },
+      { value: 'blinds', label: 'Blinds (lines)' },
+      { value: 'diag', label: 'Diagonal' },
+      { value: 'iris', label: 'Iris' },
+      { value: 'cut', label: 'Cut' },
+    ],
+  },
+  {
+    key: 'wcard',
+    label: '"Ready to get started" hover',
+    fallback: 'rise',
+    options: [
+      { value: 'rise', label: 'Rise' },
+      { value: 'slide', label: 'Slide right' },
+    ],
+  },
+  {
     key: 'ph',
     label: 'Prompt question animation',
     fallback: 'type',
     options: [
       { value: 'type', label: 'Typewriter' },
       { value: 'words', label: 'Word rise' },
-    ],
-  },
-  {
-    key: 'bg',
-    label: 'Light-section background',
-    fallback: 'fade',
-    options: [
-      { value: 'fade', label: 'Still fade' },
-      { value: 'wash', label: 'White wash' },
-      { value: 'alive', label: 'Still + alive' },
-      { value: 'weave', label: 'Still ribbons' },
     ],
   },
   {
@@ -83,7 +94,7 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
-    if (g.key === 'acc' || g.key === 'circ' || g.key === 'card' || g.key === 'marrow' || g.key === 'link') document.body.dataset[g.key] = value;
+    if (g.key === 'tx' || g.key === 'wcard' || g.key === 'link') document.body.dataset[g.key] = value;
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))

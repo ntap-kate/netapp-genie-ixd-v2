@@ -18,6 +18,8 @@
  * Reduced motion: no word reveals or slides; scenes cut.
  */
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
 
 /** Opacity of a word before it is "read". */
 const DIM = 0.22;
@@ -37,6 +39,12 @@ export class IntroScroll {
   private activeState = -9; // -1 hero, 0..n-1 statements, n welcome
   private total = 0;
   private navEl: HTMLElement | null = null;
+  private mainTl!: gsap.core.Timeline;
+  private wTl: gsap.core.Timeline | null = null;
+  private W0 = 0;
+  private reducedMotion = false;
+  private navT = 0.65 + 2.9; // when the nav flips to its light theme (in statement units)
+  private actT = 0.95 + 2.9; // when the Welcome slide becomes interactive
 
   mount(): void {
     const intro = document.querySelector<HTMLElement>('#intro');
@@ -56,7 +64,7 @@ export class IntroScroll {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wordsByScene = this.scenes.map((s) => this.splitWords(s));
-    const welcomeWords = this.welcome ? this.splitWords(this.welcome) : [];
+    if (this.welcome) this.splitWords(this.welcome);
 
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -132,60 +140,17 @@ export class IntroScroll {
     });
 
     // ---- Welcome slide: background goes dark → light, content replaces the text ----
-    const W0 = HERO + n - 0.1;
-    const light = intro.querySelector<HTMLElement>('.intro__light');
-    const lightInner = intro.querySelector<HTMLElement>('.intro__light-inner');
-    const darkBg = intro.querySelector<HTMLElement>('.intro__bg');
-    if (light && lightInner && darkBg) {
-      gsap.set(darkBg, { scale: 1.1, transformOrigin: '50% 0%' });
-      // The dark art drifts up and away (slow parallax); the light layer rises into place.
-      tl.to(darkBg, { yPercent: reduced ? 0 : -7, duration: 1.6, ease: 'sine.inOut' }, W0);
-      tl.fromTo(light, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'sine.inOut' }, W0);
-      tl.fromTo(
-        lightInner,
-        { yPercent: reduced ? 0 : 9 },
-        { yPercent: 0, duration: 1.6, ease: 'sine.out' },
-        W0
-      );
-    }
-    tl.to(this.railEls, { autoAlpha: 0, duration: 0.4 }, W0 + 0.15);
-
-    if (this.welcome) {
-      tl.fromTo(
-        this.welcome,
-        { autoAlpha: 0, y: reduced ? 0 : 20 },
-        { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power1.out' },
-        W0 + 0.95
-      );
-      if (welcomeWords.length) {
-        if (reduced) gsap.set(welcomeWords, { opacity: 1 });
-        else
-          tl.fromTo(
-            welcomeWords,
-            { opacity: DIM },
-            { opacity: 1, duration: 0.2, stagger: { each: 0.35 / welcomeWords.length, ease: 'none' } },
-            W0 + 1.0
-          );
+    // Built by buildWelcome() so the style can be switched live (soft crossfade or one of the hard reveals).
+    this.mainTl = tl;
+    this.reducedMotion = reduced;
+    this.W0 = HERO + n - 0.1;
+    this.buildWelcome(readTx());
+    window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
+      if (e.detail.key === 'tx') {
+        this.buildWelcome(e.detail.value as TxMode);
+        ScrollTrigger.refresh();
       }
-      const side = this.welcome.querySelectorAll<HTMLElement>('[data-intro-side]');
-      if (side.length) {
-        tl.fromTo(
-          side,
-          { autoAlpha: 0, y: reduced ? 0 : 24 },
-          { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.14, ease: 'power1.out' },
-          W0 + 1.22
-        );
-      }
-      const items = this.welcome.querySelectorAll<HTMLElement>('[data-intro-item]');
-      if (items.length) {
-        tl.fromTo(
-          items,
-          { autoAlpha: 0, y: reduced ? 0 : 16 },
-          { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.12, ease: 'power1.out' },
-          W0 + 1.5
-        );
-      }
-    }
+    }) as EventListener);
 
     // Pad the tail so progress maps cleanly onto the timeline.
     tl.set({}, {}, this.total);
@@ -225,6 +190,71 @@ export class IntroScroll {
 
     this.sync(0);
     if (!reduced && window.scrollY < 80) this.playHeroIn(intro);
+  }
+
+  /** (Re)builds the dark → light slide for a style. Safe to call again when the style changes. */
+  private buildWelcome(mode: TxMode): void {
+    const intro = this.root;
+    const tl = this.mainTl;
+    const n = this.scenes.length;
+    const reduced = this.reducedMotion;
+    const welcome = this.welcome;
+    const light = intro.querySelector<HTMLElement>('.intro__light');
+    const lightInner = intro.querySelector<HTMLElement>('.intro__light-inner');
+    const darkBg = intro.querySelector<HTMLElement>('.intro__bg');
+    if (!welcome) return;
+
+    if (this.wTl) {
+      tl.remove(this.wTl);
+      this.wTl.kill();
+    }
+    const side = Array.from(welcome.querySelectorAll<HTMLElement>('[data-intro-side]'));
+    const items = Array.from(welcome.querySelectorAll<HTMLElement>('[data-intro-item]'));
+    const words = Array.from(welcome.querySelectorAll<HTMLElement>('.intro-word'));
+
+    // neutral baseline, then apply the style
+    gsap.set([welcome, ...words, ...side, ...items], { clearProps: 'opacity,visibility,transform,filter' });
+    if (light) {
+      resetReveal(light);
+      gsap.set(light, { clearProps: 'opacity,visibility' });
+    }
+    if (lightInner) gsap.set(lightInner, { clearProps: 'transform' });
+    if (darkBg) gsap.set(darkBg, { clearProps: 'transform' });
+    if (darkBg) gsap.set(darkBg, { scale: 1.1, transformOrigin: '50% 0%' });
+
+    const w = gsap.timeline({ defaults: { ease: 'none' } });
+    this.wTl = w;
+    tl.add(w, this.W0);
+
+    const soft = mode === 'soft';
+    // [welcome content, words, side cards, items] — soft waits for the light; hard styles land fast
+    const at = soft ? { c: 0.95, w: 1.0, s: 1.22, i: 1.5 } : { c: 0.55, w: 0.6, s: 0.8, i: 1.05 };
+    this.navT = n - 0.1 + (soft ? 0.65 : 0.45);
+    this.actT = n - 0.1 + (soft ? 0.95 : 0.55);
+
+    if (light && lightInner && darkBg) {
+      if (soft) {
+        w.to(darkBg, { yPercent: reduced ? 0 : -7, duration: 1.6, ease: 'sine.inOut' }, 0);
+        w.fromTo(light, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'sine.inOut' }, 0);
+        w.fromTo(lightInner, { yPercent: reduced ? 0 : 9 }, { yPercent: 0, duration: 1.6, ease: 'sine.out' }, 0);
+      } else {
+        w.to(darkBg, { yPercent: reduced ? 0 : -5, duration: 0.9, ease: 'power1.inOut' }, 0.05);
+        hardReveal(w, mode as Exclude<TxMode, 'soft'>, light, 0.05, 0.75);
+      }
+    }
+    w.fromTo(this.railEls, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4, immediateRender: false }, soft ? 0.15 : 0.05);
+
+    w.fromTo(welcome, { autoAlpha: 0, y: reduced ? 0 : 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power1.out' }, at.c);
+    if (words.length) {
+      if (reduced) gsap.set(words, { opacity: 1 });
+      else w.fromTo(words, { opacity: DIM }, { opacity: 1, duration: 0.2, stagger: { each: 0.35 / words.length, ease: 'none' } }, at.w);
+    }
+    if (side.length) {
+      w.fromTo(side, { autoAlpha: 0, y: reduced ? 0 : 24 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.14, ease: 'power1.out' }, at.s);
+    }
+    if (items.length) {
+      w.fromTo(items, { autoAlpha: 0, y: reduced ? 0 : 16 }, { autoAlpha: 1, y: 0, duration: 0.2, stagger: 0.12, ease: 'power1.out' }, at.i);
+    }
   }
 
   /** On load: the background rises out of the dark, the headline lifts in word by word,
@@ -281,7 +311,7 @@ export class IntroScroll {
   private sync(progress: number): void {
     const n = this.scenes.length;
     const t = progress * this.total - HERO; // < 0 while the opening screen is up
-    const inWelcome = t >= n + 0.85;
+    const inWelcome = t >= this.actT;
     const state = t < 0 ? -1 : inWelcome ? n : Math.min(n - 1, Math.floor(t));
 
     // One line across all statements: each fills a third of the width.
@@ -295,7 +325,7 @@ export class IntroScroll {
       this.welcome?.classList.toggle('is-active', state === n);
       // The nav turns dark-on-light once the light layer is up.
       this.railEls.forEach((el) => el.classList.toggle('is-s1', state === 0));
-      this.root.dataset.navTheme = t >= n + 0.55 ? 'light' : 'dark';
+      this.root.dataset.navTheme = t >= this.navT ? 'light' : 'dark';
     }
   }
 
