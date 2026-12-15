@@ -31,11 +31,6 @@ const GROUPS: Group[] = [
       { value: 'wash', label: 'White wash' },
       { value: 'alive', label: 'Still + alive' },
       { value: 'weave', label: 'Still ribbons' },
-      { value: 'ribbons', label: 'Ribbons (parallax)' },
-      { value: 'drift', label: 'Drift' },
-      { value: 'veil', label: 'Veil' },
-      { value: 'depth', label: 'Depth' },
-      { value: 'breathe', label: 'Breathe' },
     ],
   },
   {
@@ -45,15 +40,7 @@ const GROUPS: Group[] = [
     options: [
       { value: 'nudge', label: 'Text moves right' },
       { value: 'rise', label: 'Rises up' },
-    ],
-  },
-  {
-    key: 'marrow',
-    label: 'Manage link hover',
-    fallback: 'black',
-    options: [
-      { value: 'black', label: 'Black' },
-      { value: 'purple', label: 'Purple' },
+      { value: 'both', label: 'Both' },
     ],
   },
 ];

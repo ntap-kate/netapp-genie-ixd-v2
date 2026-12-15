@@ -168,46 +168,13 @@
       <!-- dark intro, the bottom fades out to the dark closing section — no  -->
       <!-- hard edges. Ambient background is switchable (design options).     -->
       <!-- ============================================================= -->
-      <div class="flow" id="flow" data-ambient="drift">
+      <div class="flow" id="flow" data-ambient="fade">
         <!-- Fade in from the intro (overlaps its tail) -->
 
         <!-- Ambient layers (behind content) -->
         <div class="flow__bg" aria-hidden="true">
-          <img class="flow__swoosh flow__swoosh--bottom" src="" data-media="flow/swoosh-bottom.webp" alt="" />
-          <div class="fx-ribbons">
-            <img class="rb r1" src="" data-media="flow/swoosh-top.webp" alt="" />
-            <img class="rb r2" src="" data-media="flow/swoosh-bottom.webp" alt="" />
-            <img class="rb r3" src="" data-media="flow/swoosh-top.webp" alt="" />
-            <img class="rb r4" src="" data-media="flow/swoosh-bottom.webp" alt="" />
-          </div>
-          <img class="flow__swoosh flow__swoosh--top" src="" data-media="flow/swoosh-top.webp" alt="" />
           <div class="flow__grain"></div>
         </div>
-        <div class="flow__ambient" aria-hidden="true">
-          <!-- still: grain stays in place while the text scrolls; fades to white mid-page and returns -->
-          <div class="fx fx--still">
-            <img class="st-top" src="" data-media="flow/swoosh-top.webp" alt="" />
-            <img class="st-bot" src="" data-media="flow/swoosh-bottom.webp" alt="" />
-            <div class="st-wash"></div>
-          </div>
-          <div class="fx fx--weave">
-            <img class="w1" src="" data-media="flow/swoosh-top.webp" alt="" />
-            <img class="w2" src="" data-media="flow/swoosh-bottom.webp" alt="" />
-            <img class="w3" src="" data-media="flow/swoosh-top.webp" alt="" />
-            <img class="w4" src="" data-media="flow/swoosh-bottom.webp" alt="" />
-          </div>
-          <!-- veil: one big swoosh stays pinned behind the page and fades as you read -->
-          <div class="fx fx--veil"><img src="" data-media="flow/swoosh-top.webp" alt="" /></div>
-          <!-- depth: three layers drifting at different speeds (+ a little pointer parallax) -->
-          <div class="fx fx--depth">
-            <img class="d1" src="" data-media="flow/swoosh-top.webp" alt="" />
-            <img class="d2" src="" data-media="flow/swoosh-bottom.webp" alt="" />
-            <img class="d3" src="" data-media="flow/swoosh-top.webp" alt="" />
-          </div>
-          <!-- breathe: one swoosh slowly zooms and turns with scroll -->
-          <div class="fx fx--breathe"><img src="" data-media="flow/swoosh-bottom.webp" alt="" /></div>
-        </div>
-
         <!-- 3 · One platform -->
         <section class="fsec fsec--platform" id="platform" data-nav-theme="light">
           <div class="fwrap">
@@ -384,6 +351,21 @@
           </div>
         </div>
       </section>
+      <!-- Still backgrounds: one fixed layer above the page (multiply keeps text dark); Flow.ts fades it in and out. -->
+      <div class="flow__ambient" data-ambient="fade" aria-hidden="true">
+        <!-- still: grain stays in place while the text scrolls; fades to white mid-page and returns -->
+        <div class="fx fx--still">
+          <img class="st-top" src="" data-media="flow/swoosh-top.webp" alt="" />
+          <img class="st-bot" src="" data-media="flow/swoosh-bottom.webp" alt="" />
+          <div class="st-wash"></div>
+        </div>
+        <div class="fx fx--weave">
+          <img class="w1" src="" data-media="flow/swoosh-top.webp" alt="" />
+          <img class="w2" src="" data-media="flow/swoosh-bottom.webp" alt="" />
+          <img class="w3" src="" data-media="flow/swoosh-top.webp" alt="" />
+          <img class="w4" src="" data-media="flow/swoosh-bottom.webp" alt="" />
+        </div>
+      </div>
     </main>
 
     <script type="module" src="/src/main.ts"></script>

@@ -2,10 +2,8 @@
  * Flow
  * ---------------------------------------------------------------------------
  * Behaviour for the light sections on the AI page (#flow):
- *   - parallax background options (set by [data-ambient], see DesignOptions):
- *       drift · veil · depth · breathe · ribbons
- *     All driven by one eased loop (the scroll position is smoothed, never
- *     snapped), so nothing jumps.
+ *   - the still backgrounds (set by [data-ambient], see DesignOptions): the grain stays put and only its opacity
+ *     changes — grain → white by the middle of the light area → grain again. No scroll-linked movement.
  *   - gentle scroll reveals
  *   - the "Innovation" accordion (one open at a time)
  *   - the industry carousel (arrows + progress line)
@@ -20,15 +18,6 @@ const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(
 export class Flow {
   private flow!: HTMLElement;
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // pointer, normalised −0.5…0.5, smoothed
-  private px = 0;
-  private py = 0;
-  private spx = 0;
-  private spy = 0;
-
-  private inView = false;
-  private smoothY = window.scrollY;
 
   mount(): void {
     const flow = document.querySelector<HTMLElement>('#flow');
@@ -129,19 +118,15 @@ export class Flow {
     });
   }
 
-  // -- Parallax options -----------------------------------------------------
+  // -- Still backgrounds -----------------------------------------------------
+  //
+  // Nothing here moves with the scroll. The grain stays where it is; only its opacity changes,
+  // as one slow arc across the light area (full grain → white by the middle → full grain again).
+  // The progress value is eased, so any change in page height glides instead of jumping.
 
   private parallax(): void {
-    const q = <T extends HTMLElement>(s: string): T | null => this.flow.querySelector<T>(s);
-    const top = q<HTMLElement>('.flow__swoosh--top');
-    const bottom = q<HTMLElement>('.flow__swoosh--bottom');
-    const veilImg = q<HTMLElement>('.fx--veil img');
-    const d1 = q<HTMLElement>('.fx--depth .d1');
-    const d2 = q<HTMLElement>('.fx--depth .d2');
-    const d3 = q<HTMLElement>('.fx--depth .d3');
-    const breatheImg = q<HTMLElement>('.fx--breathe img');
-    const ribbons = Array.from(this.flow.querySelectorAll<HTMLElement>('.rb'));
-    const manage = document.querySelector<HTMLElement>('#manage');
+    const q = <T extends HTMLElement>(s: string): T | null => document.querySelector<T>(s);
+    const ambient = q<HTMLElement>('.flow__ambient');
     const stTop = q<HTMLElement>('.st-top');
     const stBot = q<HTMLElement>('.st-bot');
     const stWash = q<HTMLElement>('.st-wash');
@@ -149,50 +134,33 @@ export class Flow {
     const w2 = q<HTMLElement>('.w2');
     const w3 = q<HTMLElement>('.w3');
     const w4 = q<HTMLElement>('.w4');
-    const grain = q<HTMLElement>('.flow__grain');
+    const grain = this.flow.querySelector<HTMLElement>('.flow__grain');
     const ss = (a: number, b: number, x: number): number => {
       const t = clamp((x - a) / (b - a), 0, 1);
       return t * t * (3 - 2 * t);
     };
 
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        this.px = e.clientX / window.innerWidth - 0.5;
-        this.py = e.clientY / window.innerHeight - 0.5;
-      },
-      { passive: true }
-    );
-    new IntersectionObserver(
-      ([entry]) => {
-        this.inView = entry.isIntersecting;
-      },
-      { rootMargin: '25% 0px' }
-    ).observe(this.flow);
-
     window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-      if (e.detail.key === 'bg') this.flow.dataset.ambient = e.detail.value;
+      if (e.detail.key === 'bg' && ambient) ambient.dataset.ambient = e.detail.value;
     }) as EventListener);
 
-    if (this.reduced) return;
-
+    let sp = -1; // eased progress
     const tick = (): void => {
       requestAnimationFrame(tick);
-      if (!this.inView) return;
-
-      // Smooth the scroll itself — this is what removes the jumpiness.
-      this.smoothY += (window.scrollY - this.smoothY) * 0.07;
-      this.spx += (this.px - this.spx) * 0.05;
-      this.spy += (this.py - this.spy) * 0.05;
-
+      if (!ambient) return;
       const vh = window.innerHeight;
-      const flowTop = this.flow.getBoundingClientRect().top + window.scrollY;
-      const s = this.smoothY - flowTop; // px scrolled into the flow (negative before it)
-      const mode = this.flow.dataset.ambient;
+      const r = this.flow.getBoundingClientRect();
 
-      // Still modes: nothing moves with the scroll — only opacity changes, as one slow arc
-      // across the light area (full grain → white by the middle → full grain again).
-      const p = clamp(s / Math.max(1, this.flow.offsetHeight - vh), 0, 1);
+      // The layer fades in as the light page arrives and out as the dark page takes over.
+      const vis = clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1) * clamp((r.bottom - vh * 0.1) / (vh * 0.5), 0, 1);
+      ambient.style.opacity = vis.toFixed(3);
+      if (vis <= 0.001) return;
+
+      const target = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
+      sp = sp < 0 ? target : sp + (target - sp) * 0.08;
+      const p = sp;
+      const mode = ambient.dataset.ambient;
+
       let grainStrength = 1;
       if ((mode === 'fade' || mode === 'alive') && stTop && stBot) {
         const a = 1 - ss(0, 0.5, p);
@@ -219,53 +187,7 @@ export class Flow {
         w4.style.opacity = a4.toFixed(3);
         grainStrength = Math.max(a1, a2, a3, a4);
       }
-      if (grain) {
-        const still = mode === 'fade' || mode === 'alive' || mode === 'wash' || mode === 'weave';
-        grain.style.opacity = still ? (0.16 * grainStrength).toFixed(3) : '';
-      }
-
-      // Bottom grain: eases into place as "Manage" arrives (all modes).
-      if (bottom && manage) {
-        const mTop = manage.getBoundingClientRect().top + window.scrollY;
-        const p = clamp((this.smoothY + vh - mTop) / (vh + manage.offsetHeight), 0, 1);
-        bottom.style.transform = `translate3d(0, ${(-0.7 * vh * (1 - p)).toFixed(1)}px, 0)`;
-      }
-
-      if (mode === 'drift' && top) {
-        // Hangs around: drifts at ~40% of the page's speed.
-        const y = 0.4 * Math.max(0, s + vh);
-        top.style.transform = `translate3d(${(this.spx * -14).toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      }
-
-      if (mode === 'veil' && veilImg) {
-        const o = clamp(1 - (s + 0.15 * vh) / (3.4 * vh), 0, 1);
-        veilImg.style.opacity = (0.9 * o).toFixed(3);
-        veilImg.style.transform = `translate3d(0, ${(-0.1 * Math.max(0, s)).toFixed(1)}px, 0)`;
-      }
-
-      if (mode === 'depth' && d1 && d2 && d3) {
-        const m = Math.max(0, s);
-        d1.style.transform = `translate3d(${(this.spx * -30).toFixed(1)}px, ${(-0.1 * m + this.spy * -14).toFixed(1)}px, 0)`;
-        d2.style.transform = `scaleX(-1) translate3d(${(this.spx * 46).toFixed(1)}px, ${(-0.22 * m + this.spy * -22).toFixed(1)}px, 0)`;
-        d3.style.transform = `translate3d(${(this.spx * -70).toFixed(1)}px, ${(-0.38 * m + this.spy * -34).toFixed(1)}px, 0)`;
-      }
-
-      if (mode === 'breathe' && breatheImg) {
-        const m = Math.max(0, s);
-        const sc = 1 + Math.min(0.35, m * 0.00013);
-        breatheImg.style.transform = `translate3d(${(this.spx * -20).toFixed(1)}px, 0, 0) scale(${sc.toFixed(4)}) rotate(${(m * 0.0014).toFixed(3)}deg)`;
-        breatheImg.style.opacity = (0.15 + 0.7 * clamp(1 - m / (4 * vh), 0, 1)).toFixed(3);
-      }
-
-      if (mode === 'ribbons') {
-        ribbons.forEach((r, i) => {
-          const dir = i % 2 === 0 ? 1 : -1;
-          const y = dir * s * 0.1;
-          const x = Math.sin(s / 800 + i * 1.7) * 36 + this.spx * 18 * dir;
-          const flip = i % 2 === 1 ? 'scaleX(-1) ' : '';
-          r.style.transform = `${flip}translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-        });
-      }
+      if (grain) grain.style.opacity = (0.16 * grainStrength).toFixed(3);
     };
     requestAnimationFrame(tick);
   }
