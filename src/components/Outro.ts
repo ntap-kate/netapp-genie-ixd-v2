@@ -8,7 +8,7 @@
  * scroll) so it never feels drawn out.
  *
  * The background change can be soft (parallax crossfade) or one of the hard
- * styles in transitions.ts — chosen in the Design options panel.
+ * styles in transitions.ts — chosen separately from the dark → light change.
  */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -60,9 +60,9 @@ export class Outro {
       },
     });
     this.tl.set({}, {}, T);
-    this.build(readTx());
+    this.build(readTx('txo'));
     window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-      if (e.detail.key === 'tx') {
+      if (e.detail.key === 'txo') {
         this.build(e.detail.value as TxMode);
         ScrollTrigger.refresh();
       }

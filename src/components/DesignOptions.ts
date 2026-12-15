@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'ph' | 'tx' | 'wcard' | 'link';
+  key: 'ph' | 'tx' | 'txo' | 'link';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -15,24 +15,26 @@ interface Group {
 const GROUPS: Group[] = [
   {
     key: 'tx',
-    label: 'Dark ↔ light transition',
+    label: 'Dark → light (Welcome slide)',
     fallback: 'soft',
     options: [
       { value: 'soft', label: 'Soft fade' },
       { value: 'wipe', label: 'Hard wipe' },
       { value: 'blinds', label: 'Blinds (lines)' },
       { value: 'diag', label: 'Diagonal' },
-      { value: 'iris', label: 'Iris' },
       { value: 'cut', label: 'Cut' },
     ],
   },
   {
-    key: 'wcard',
-    label: '"Ready to get started" hover',
-    fallback: 'rise',
+    key: 'txo',
+    label: 'Light → dark (Limitless AI)',
+    fallback: 'soft',
     options: [
-      { value: 'rise', label: 'Rise' },
-      { value: 'slide', label: 'Slide right' },
+      { value: 'soft', label: 'Soft fade' },
+      { value: 'wipe', label: 'Hard wipe' },
+      { value: 'blinds', label: 'Blinds (lines)' },
+      { value: 'diag', label: 'Diagonal' },
+      { value: 'cut', label: 'Cut' },
     ],
   },
   {
@@ -51,7 +53,6 @@ const GROUPS: Group[] = [
     options: [
       { value: 'nudge', label: 'Text moves right' },
       { value: 'rise', label: 'Rises up' },
-      { value: 'both', label: 'Both' },
     ],
   },
 ];
@@ -94,7 +95,7 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
-    if (g.key === 'tx' || g.key === 'wcard' || g.key === 'link') document.body.dataset[g.key] = value;
+    if (g.key === 'link') document.body.dataset[g.key] = value;
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))

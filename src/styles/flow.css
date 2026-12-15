@@ -692,18 +692,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    it leaves; there is no clip or mask on it, so nothing repaints or shifts while you scroll. */
 .flow__ambient { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: multiply; }
 
-/* Welcome links, "both": a small lift and a small slide together */
-@media (hover: hover) {
-  body[data-link='both'] .welcome-link:hover { top: -2px; }
-  body[data-link='both'] .welcome-link:hover .tag,
-  body[data-link='both'] .welcome-link:hover .welcome-link__text { transform: translateX(4px); }
-}
 
-/* ---- Ready to get started: hover prototype — slide right instead of rising ---- */
-.welcome-card { left: 0; transition: top 0.6s var(--ease-out), left 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out); }
-@media (hover: hover) {
-  body[data-wcard='slide'] .welcome-card:hover { top: 0; left: 10px; box-shadow: none; }
-}
 
 /* ---- Dark ↔ light transition styles (see transitions.ts) ---- */
 /* wipe: a cyan hairline rides the leading edge of the sheet */

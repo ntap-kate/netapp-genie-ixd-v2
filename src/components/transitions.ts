@@ -8,7 +8,6 @@
  *   wipe    a hard-edged sheet slides up and replaces the old background (cyan hairline on its edge)
  *   blinds  eight horizontal strips open, hard edges — it reads as lines
  *   diag    a hard diagonal edge sweeps across
- *   iris    a circle opens from the middle, hard edge
  *   cut     an instant replace (one quick beat), no in-between
  *
  * Every hard style is a scrubbed tween on the INCOMING layer, so it follows the scroll
@@ -16,12 +15,13 @@
  */
 import gsap from 'gsap';
 
-export type TxMode = 'soft' | 'wipe' | 'blinds' | 'diag' | 'iris' | 'cut';
+export type TxMode = 'soft' | 'wipe' | 'blinds' | 'diag' | 'cut';
 
-const MODES: TxMode[] = ['soft', 'wipe', 'blinds', 'diag', 'iris', 'cut'];
+const MODES: TxMode[] = ['soft', 'wipe', 'blinds', 'diag', 'cut'];
 
-export function readTx(): TxMode {
-  const v = new URLSearchParams(window.location.search).get('tx') ?? localStorage.getItem('opt-tx') ?? 'soft';
+/** `key` is 'tx' for dark → light (Welcome) and 'txo' for light → dark (Limitless AI). */
+export function readTx(key: 'tx' | 'txo' = 'tx'): TxMode {
+  const v = new URLSearchParams(window.location.search).get(key) ?? localStorage.getItem(`opt-${key}`) ?? 'soft';
   return (MODES as string[]).includes(v) ? (v as TxMode) : 'soft';
 }
 
@@ -65,11 +65,6 @@ export function hardReveal(tl: gsap.core.Timeline, mode: Exclude<TxMode, 'soft'>
       tl.to(o, { t: 1, duration: dur, ease: 'power2.inOut', onUpdate: () => apply(o.t) }, at);
       break;
     }
-
-    case 'iris':
-      gsap.set(el, { clipPath: 'circle(0% at 50% 58%)' });
-      tl.to(el, { clipPath: 'circle(80% at 50% 58%)', duration: dur, ease: 'power2.inOut' }, at);
-      break;
 
     case 'cut':
       gsap.set(el, { autoAlpha: 0 });

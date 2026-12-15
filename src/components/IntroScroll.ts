@@ -144,7 +144,7 @@ export class IntroScroll {
     this.mainTl = tl;
     this.reducedMotion = reduced;
     this.W0 = HERO + n - 0.1;
-    this.buildWelcome(readTx());
+    this.buildWelcome(readTx('tx'));
     window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
       if (e.detail.key === 'tx') {
         this.buildWelcome(e.detail.value as TxMode);
