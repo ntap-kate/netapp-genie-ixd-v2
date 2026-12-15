@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'motion' | 'dir' | 'tx' | 'txo' | 'sdir' | 'orb';
+  key: 'dir' | 'tx' | 'txo' | 'sdir' | 'orb';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -32,17 +32,6 @@ const GROUPS: Group[] = [
       { value: 'orbit', label: 'Orbit' },
       { value: 'zoom', label: 'Zoom' },
       { value: 'pointer', label: 'Rise + cursor' },
-    ],
-  },
-  {
-    key: 'motion',
-    label: 'Page motion theme (reloads)',
-    fallback: 'calm',
-    options: [
-      { value: 'calm', label: 'Calm' },
-      { value: 'float', label: 'Float' },
-      { value: 'crisp', label: 'Crisp' },
-      { value: 'cascade', label: 'Cascade' },
     ],
   },
   {
@@ -115,13 +104,6 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
-    // Motion themes are read once as the page builds, so changing one re-loads it (the choice is remembered).
-    if (persist && g.key === 'motion') {
-      const url = new URL(window.location.href);
-      url.searchParams.delete('motion');
-      window.location.replace(url.toString());
-      return;
-    }
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))

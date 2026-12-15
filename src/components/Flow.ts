@@ -12,7 +12,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconUrl } from '../utils/assets';
-import { motion, splitIntoWords } from './Motion';
+import { motion } from './Motion';
 
 const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
 
@@ -35,38 +35,17 @@ export class Flow {
     this.parallax();
   }
 
-  /** Content arrives as it enters the screen — distance, speed, softness and text style come from the page's motion theme. */
+  /** Content eases up into place as it enters the screen (the page's "Calm" motion). */
   private reveals(): void {
     const items = gsap.utils.toArray<HTMLElement>('#flow .rv');
     if (this.reduced) return;
     const m = motion();
     items.forEach((el) => {
-      const st = { trigger: el, start: 'top 88%', once: true };
-
-      // cascade: headings arrive word by word (stacked headings keep their own line structure, so they use the normal reveal)
-      if (m.split && el.matches('.f-display, .f-title') && !el.matches('.f-display--stack')) {
-        const words = splitIntoWords(el);
-        gsap.fromTo(words, { autoAlpha: 0, y: m.words.y }, { autoAlpha: 1, y: 0, duration: m.words.dur, ease: m.ease, stagger: m.words.stagger, scrollTrigger: st });
-        return;
-      }
-
-      const from: gsap.TweenVars = { autoAlpha: 0, y: m.y };
-      const to: gsap.TweenVars = { autoAlpha: 1, y: 0, duration: m.dur, ease: m.ease, scrollTrigger: st };
-      if (m.blur > 0) {
-        from.filter = `blur(${m.blur}px)`;
-        to.filter = 'blur(0px)';
-        to.onComplete = () => {
-          gsap.set(el, { clearProps: 'filter' });
-        };
-      }
-      gsap.fromTo(el, from, to);
-
-      // photos settle in from a hair larger (float)
-      if (m.imgScale !== 1) {
-        el.querySelectorAll<HTMLElement>('img:not(.chk)').forEach((img) => {
-          gsap.fromTo(img, { scale: m.imgScale }, { scale: 1, duration: m.dur * 1.5, ease: 'power2.out', scrollTrigger: st, onComplete: () => { gsap.set(img, { clearProps: 'transform' }); } });
-        });
-      }
+      gsap.fromTo(
+        el,
+        { autoAlpha: 0, y: m.y },
+        { autoAlpha: 1, y: 0, duration: m.dur, ease: m.ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }
+      );
     });
   }
 
