@@ -697,8 +697,3 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 /* ---- Dark ↔ light transition styles (see transitions.ts) ---- */
 /* wipe: a cyan hairline rides the leading edge of the sheet */
 .tx-edge::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 6; background: #00ddf4; box-shadow: 0 0 18px rgba(0, 221, 244, 0.55); }
-/* blinds: eight strips, hard edges (--bw is the open height of each strip, 0 → 12.5%) */
-.tx-blinds {
-  -webkit-mask-image: repeating-linear-gradient(to bottom, #000 0, #000 calc(var(--bw, 0) * 1%), transparent calc(var(--bw, 0) * 1%), transparent 12.5%);
-  mask-image: repeating-linear-gradient(to bottom, #000 0, #000 calc(var(--bw, 0) * 1%), transparent calc(var(--bw, 0) * 1%), transparent 12.5%);
-}

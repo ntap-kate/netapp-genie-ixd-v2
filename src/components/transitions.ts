@@ -6,8 +6,6 @@
  *
  *   soft    the current slow parallax crossfade (built inline by each component)
  *   wipe    a hard-edged sheet slides up and replaces the old background (cyan hairline on its edge)
- *   blinds  eight horizontal strips open, hard edges — it reads as lines
- *   diag    a hard diagonal edge sweeps across
  *   cut     an instant replace (one quick beat), no in-between
  *
  * Every hard style is a scrubbed tween on the INCOMING layer, so it follows the scroll
@@ -15,9 +13,9 @@
  */
 import gsap from 'gsap';
 
-export type TxMode = 'soft' | 'wipe' | 'blinds' | 'diag' | 'cut';
+export type TxMode = 'soft' | 'wipe' | 'cut';
 
-const MODES: TxMode[] = ['soft', 'wipe', 'blinds', 'diag', 'cut'];
+const MODES: TxMode[] = ['soft', 'wipe', 'cut'];
 
 /** `key` is 'tx' for dark → light (Welcome) and 'txo' for light → dark (Limitless AI). */
 export function readTx(key: 'tx' | 'txo' = 'tx'): TxMode {
@@ -27,9 +25,8 @@ export function readTx(key: 'tx' | 'txo' = 'tx'): TxMode {
 
 /** Puts an incoming layer back to a neutral state before a style is (re)applied. */
 export function resetReveal(el: HTMLElement): void {
-  el.classList.remove('tx-blinds', 'tx-edge');
+  el.classList.remove('tx-edge');
   gsap.set(el, { clearProps: 'transform,clipPath,webkitClipPath,maskImage,webkitMaskImage' });
-  el.style.removeProperty('--bw');
   el.style.clipPath = '';
   el.style.setProperty('-webkit-clip-path', '');
 }
@@ -45,26 +42,6 @@ export function hardReveal(tl: gsap.core.Timeline, mode: Exclude<TxMode, 'soft'>
       gsap.set(el, { yPercent: 100 });
       tl.to(el, { yPercent: 0, duration: dur, ease: 'power2.inOut' }, at);
       break;
-
-    case 'blinds':
-      el.classList.add('tx-blinds');
-      gsap.set(el, { '--bw': 0 });
-      tl.to(el, { '--bw': 12.5, duration: dur, ease: 'power1.inOut' }, at);
-      break;
-
-    case 'diag': {
-      const o = { t: 0 };
-      const apply = (t: number): void => {
-        const left = 125 - t * 150;
-        const right = 100 - t * 150;
-        const v = `polygon(0% ${left}%, 100% ${right}%, 100% 160%, 0% 160%)`;
-        el.style.clipPath = v;
-        el.style.setProperty('-webkit-clip-path', v);
-      };
-      apply(0);
-      tl.to(o, { t: 1, duration: dur, ease: 'power2.inOut', onUpdate: () => apply(o.t) }, at);
-      break;
-    }
 
     case 'cut':
       gsap.set(el, { autoAlpha: 0 });

@@ -20,8 +20,6 @@ const GROUPS: Group[] = [
     options: [
       { value: 'soft', label: 'Soft fade' },
       { value: 'wipe', label: 'Hard wipe' },
-      { value: 'blinds', label: 'Blinds (lines)' },
-      { value: 'diag', label: 'Diagonal' },
       { value: 'cut', label: 'Cut' },
     ],
   },
@@ -32,8 +30,6 @@ const GROUPS: Group[] = [
     options: [
       { value: 'soft', label: 'Soft fade' },
       { value: 'wipe', label: 'Hard wipe' },
-      { value: 'blinds', label: 'Blinds (lines)' },
-      { value: 'diag', label: 'Diagonal' },
       { value: 'cut', label: 'Cut' },
     ],
   },
