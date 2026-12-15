@@ -818,3 +818,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 .page-ai .nav-bar-wrapper[data-theme='light'] .nav-pill::before {
   background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.35) 40%, rgba(30, 37, 47, 0.06) 70%, rgba(255, 255, 255, 0.9));
 }
+
+/* Customer logos on the AI page crawl right → left, the usual direction for a logo strip
+   (James's homepage keeps its original left → right). */
+.page-ai .partner-marquee__track { animation-direction: reverse; }
