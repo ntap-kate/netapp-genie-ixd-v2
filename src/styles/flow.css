@@ -631,7 +631,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    Type: Thin 119/130.9 +1 · Regular 39/46.8 +1 · Medium 16 +2 caps · Regular 20/30 +0.8
    ==================================================================== */
 .limit { --u: calc(100vw / 1600); --f-ink: #1e252f; --f-purple: #7b27ff; --f-cyan: #00ddf4; position: relative; z-index: 1; margin-top: -56vh;   /* the pinned frame takes over while the last table rows are still leaving: no empty stretch */ color: #fff; background: #0b1028; }
-.limit__pin { height: calc(100vh + 420vh); }   /* stats + Limitless AI: one pinned frame, ~88vh per beat */
+.limit__pin { height: calc(100vh + 465vh); }   /* stats + Limitless AI: one pinned frame, ~88vh per beat */
 .limit__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
 .limit__light { position: absolute; inset: 0 0 -10vh 0; background: #fff; }   /* taller than the frame: drifting up never shows a gap */
 .limit__light .flow__swoosh--bottom { bottom: calc(-6vw + 10vh); }

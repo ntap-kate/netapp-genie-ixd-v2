@@ -18,7 +18,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
 import { motion } from './Motion';
 
-const T = 4.8; // timeline length in units (1 unit ≈ 88vh of scroll)
+const T = 5.3; // timeline length in units (1 unit ≈ 88vh of scroll)
 const STAT_AT = [0.3, 1.45, 2.6]; // when each stat starts arriving
 const STAT_EXIT = 0.85; // …and when it starts leaving, relative to its arrival
 const NS = 'http://www.w3.org/2000/svg';
@@ -258,28 +258,31 @@ export class Outro {
     tx.fromTo(rail, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, STAT_AT[0] - 0.1);
     tx.to(rail, { autoAlpha: 0, duration: 0.3 }, railEnd);
 
-    // ---- 3 · stats → Limitless AI: the background fades, and Limitless AI arrives like a 4th stat slide ---------------
-    const B = STAT_AT[2] + STAT_EXIT; // when the dark art starts arriving
-    tx.to(art, { autoAlpha: 1, duration: 0.95, ease: 'sine.inOut' }, B);
-    tx.to(stats, { autoAlpha: 0, duration: 0.2 }, B + 0.95);
+    // ---- 3 · stats → Limitless AI: the last stat leaves FIRST; only then does Limitless AI arrive ----------------
+    // B = when stat 3 starts to leave; GONE = when it has fully left. The background can start fading while it leaves,
+    // but the orb, the title and the subtitle wait until nothing from the stats is left on screen.
+    const B = STAT_AT[2] + STAT_EXIT;
+    const GONE = B + 0.65;
+    tx.to(art, { autoAlpha: 1, duration: 0.95, ease: 'sine.inOut' }, B + 0.15);
+    tx.to(stats, { autoAlpha: 0, duration: 0.3 }, GONE);
 
     // The orb is its own layer, so it can move differently from the art behind it.
-    this.buildOrb(tx, orbWrap, B);
+    this.buildOrb(tx, orbWrap, GONE);
 
     // title + subtitle rise into place the same way the stat slides do
     gsap.set([title, sub], { autoAlpha: 1 });
     gsap.set(this.words, { autoAlpha: 0, y: 36 });
     gsap.set(sub, { autoAlpha: 0, y: 28 });
-    tx.to(this.words, { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.06, ease: 'sine.out' }, B + 0.45);
-    tx.to(sub, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'sine.out' }, B + 0.7);
+    tx.to(this.words, { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.06, ease: 'sine.out' }, GONE + 0.2);
+    tx.to(sub, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'sine.out' }, GONE + 0.45);
   }
 
   /** The orb is its own layer, so it zooms on its own timing: it starts small and part-transparent and grows to its
    *  full Figma size (1094px, scale 1) as you scroll through the Limitless AI slide. */
-  private buildOrb(tx: gsap.core.Timeline, orb: HTMLElement | null, B: number): void {
+  private buildOrb(tx: gsap.core.Timeline, orb: HTMLElement | null, start: number): void {
     if (!orb) return;
-    gsap.set(orb, { scale: 0.55, opacity: 0.3, transformOrigin: '50% 50%' });
-    tx.to(orb, { scale: 1, opacity: 1, duration: T - B - 0.15, ease: 'power1.out' }, B + 0.05);
+    gsap.set(orb, { scale: 0.55, opacity: 0, transformOrigin: '50% 50%' }); // hidden until the stats are gone
+    tx.to(orb, { scale: 1, opacity: 1, duration: T - start - 0.1, ease: 'power1.out' }, start);
   }
 
   /** Wraps each word in an inline-block span so it can rise on its own. */
