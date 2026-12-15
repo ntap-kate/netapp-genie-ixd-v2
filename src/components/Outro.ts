@@ -23,6 +23,9 @@ const STAT_AT = [0.3, 1.45, 2.6]; // when each stat starts arriving
 const STAT_EXIT = 0.85; // …and when it starts leaving, relative to its arrival
 const NS = 'http://www.w3.org/2000/svg';
 
+/** How far into the Limitless frame we are (in timeline units); Flow.ts reads it to fade the grain layer out in step. */
+export const outroState = { t: 0 };
+
 export type StatsDir = 'down' | 'side';
 
 export function readSDir(): StatsDir {
@@ -69,6 +72,7 @@ export class Outro {
         end: 'bottom bottom',
         scrub: 1.6, // a longer catch-up makes every beat glide
         onUpdate: (self) => {
+          outroState.t = self.progress * T;
           root.dataset.navTheme = self.progress * T >= this.navAt ? 'dark' : 'light';
         },
       },
@@ -156,6 +160,7 @@ export class Outro {
     const title = q('.limit__title');
     const sub = q('.limit__sub');
     const scenes = Array.from(root.querySelectorAll<HTMLElement>('.stat'));
+    const lblue = q('.limit__lblue');
     const rail = q('.stats__rail');
     const fill = q('.stats__track i');
     const count = q('.stats__count');
@@ -173,6 +178,7 @@ export class Outro {
     gsap.set(stats, { opacity: 0 });
     gsap.set(art, { opacity: 0 });
     gsap.set(light, { clearProps: 'transform' });
+    gsap.set(lblue, { clearProps: 'opacity,visibility' });
     if (orbWrap) gsap.set(orbWrap, { clearProps: 'all' });
     gsap.set(this.words, { clearProps: 'all' });
     gsap.set([title, sub], { clearProps: 'transform' });
@@ -187,6 +193,10 @@ export class Outro {
     const pan = mode === 'pan';
     const soft = mode === 'soft';
     const hard = !soft && !pan ? (mode as Exclude<TxMode, 'soft' | 'pan'>) : null;
+
+    // The frame's own blue (same colour + swoosh as the page's end state) comes up as the fixed grain layer above it fades
+    // out, so the page never goes white between the light blue and the hot pink.
+    tx.fromTo(lblue, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'none' }, 0);
 
     // ---- 1 · light page → stats ------------------------------------------------------------------------------------
     if (pan) {

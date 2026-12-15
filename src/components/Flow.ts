@@ -13,6 +13,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconUrl } from '../utils/assets';
 import { motion } from './Motion';
+import { outroState } from './Outro';
 
 const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
 
@@ -124,7 +125,7 @@ export class Flow {
     const q = <T extends HTMLElement>(s: string): T | null => document.querySelector<T>(s);
     const ambient = q<HTMLElement>('.flow__ambient');
     const stTop = q<HTMLElement>('.st-top');
-    const stBot = q<HTMLElement>('.st-bot');
+    const stBlue = q<HTMLElement>('.st-blue');
     const grain = this.flow.querySelector<HTMLElement>('.flow__grain');
     const ss = (a: number, b: number, x: number): number => {
       const t = clamp((x - a) / (b - a), 0, 1);
@@ -138,24 +139,24 @@ export class Flow {
       const vh = window.innerHeight;
       const r = this.flow.getBoundingClientRect();
 
-      // The layer fades in as the light page arrives and out as the dark page takes over.
-      const lim = document.querySelector<HTMLElement>('#dark-end');
-      const lt = lim ? lim.getBoundingClientRect().top : r.bottom;
-      const vis = clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1) * clamp((lt - vh * 0.05) / (vh * 0.6), 0, 1);
+      // The layer fades in as the light page arrives; it stays through the handover to the pink stats and fades out in
+      // step with the Limitless frame's own blue (see Outro.ts), so there is never a white moment in between.
+      const vis = clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1) * (1 - clamp(outroState.t / 0.35, 0, 1));
       ambient.style.opacity = vis.toFixed(3);
       if (vis <= 0.001) return;
 
       const target = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
       sp = sp < 0 ? target : sp + (target - sp) * 0.08;
       const p = sp;
-      // Still fade: the top grain fades out over the first half, the bottom grain fades in over the second.
+      // Still fade: the textured blue fades to clean white by the middle of the light area, then the SAME blue (the swoosh
+      // + a blue wash, matching "One platform") comes back and holds through "Manage and optimize".
       let grainStrength = 1;
-      if (stTop && stBot) {
+      if (stTop && stBlue) {
         const a = 1 - ss(0, 0.5, p);
-        const b = ss(0.5, 1, p);
-        stTop.style.opacity = a.toFixed(3);
-        stBot.style.opacity = b.toFixed(3);
-        grainStrength = Math.max(a, b);
+        const r2 = ss(0.52, 0.78, p);
+        stTop.style.opacity = Math.max(a, 0.85 * r2).toFixed(3);
+        stBlue.style.opacity = r2.toFixed(3);
+        grainStrength = Math.max(a, r2);
       }
       if (grain) grain.style.opacity = (0.16 * grainStrength).toFixed(3);
     };
