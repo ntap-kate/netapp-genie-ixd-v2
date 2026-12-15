@@ -19,7 +19,6 @@ const GROUPS: Group[] = [
     fallback: 'soft',
     options: [
       { value: 'soft', label: 'Soft fade' },
-      { value: 'wipe', label: 'Hard wipe' },
       { value: 'cut', label: 'Cut' },
     ],
   },
@@ -29,7 +28,6 @@ const GROUPS: Group[] = [
     fallback: 'soft',
     options: [
       { value: 'soft', label: 'Soft fade' },
-      { value: 'wipe', label: 'Hard wipe' },
       { value: 'cut', label: 'Cut' },
     ],
   },

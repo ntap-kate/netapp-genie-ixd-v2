@@ -5,7 +5,6 @@
  * (dark → light after the statements, light → dark into Limitless AI).
  *
  *   soft    the current slow parallax crossfade (built inline by each component)
- *   wipe    a hard-edged sheet slides up and replaces the old background (cyan hairline on its edge)
  *   cut     an instant replace (one quick beat), no in-between
  *
  * Every hard style is a scrubbed tween on the INCOMING layer, so it follows the scroll
@@ -13,9 +12,9 @@
  */
 import gsap from 'gsap';
 
-export type TxMode = 'soft' | 'wipe' | 'cut';
+export type TxMode = 'soft' | 'cut';
 
-const MODES: TxMode[] = ['soft', 'wipe', 'cut'];
+const MODES: TxMode[] = ['soft', 'cut'];
 
 /** `key` is 'tx' for dark → light (Welcome) and 'txo' for light → dark (Limitless AI). */
 export function readTx(key: 'tx' | 'txo' = 'tx'): TxMode {
@@ -25,8 +24,7 @@ export function readTx(key: 'tx' | 'txo' = 'tx'): TxMode {
 
 /** Puts an incoming layer back to a neutral state before a style is (re)applied. */
 export function resetReveal(el: HTMLElement): void {
-  el.classList.remove('tx-edge');
-  gsap.set(el, { clearProps: 'transform,clipPath,webkitClipPath,maskImage,webkitMaskImage' });
+    gsap.set(el, { clearProps: 'transform,clipPath,webkitClipPath,maskImage,webkitMaskImage' });
   el.style.clipPath = '';
   el.style.setProperty('-webkit-clip-path', '');
 }
@@ -37,12 +35,6 @@ export function hardReveal(tl: gsap.core.Timeline, mode: Exclude<TxMode, 'soft'>
   gsap.set(el, { autoAlpha: 1 });
 
   switch (mode) {
-    case 'wipe':
-      el.classList.add('tx-edge');
-      gsap.set(el, { yPercent: 100 });
-      tl.to(el, { yPercent: 0, duration: dur, ease: 'power2.inOut' }, at);
-      break;
-
     case 'cut':
       gsap.set(el, { autoAlpha: 0 });
       tl.to(el, { autoAlpha: 1, duration: 0.03, ease: 'none' }, at + dur * 0.45);

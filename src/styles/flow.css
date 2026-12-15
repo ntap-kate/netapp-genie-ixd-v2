@@ -347,7 +347,7 @@
 .lacc__item.is-open .lacc__icon i:last-child { transform: translate(-50%, -50%) scaleY(0); }
 .lacc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.7s var(--ease-out); }
 .lacc__item.is-open .lacc__panel { grid-template-rows: 1fr; }
-.lacc__inner { overflow: hidden; min-height: 0; }
+.lacc__inner { overflow: visible; min-height: 0; clip-path: inset(0 -48px 0 -48px); }   /* clips the collapsed height, but lets a button's shadow spread sideways */
 .lacc__inner p { margin: 0 0 22px; max-width: 515px; font-size: clamp(15px, 1.25vw, 20px); line-height: 1.5; letter-spacing: 0.04em; opacity: 0; transform: translateY(8px); transition: opacity 0.6s var(--ease-out) 0.1s, transform 0.7s var(--ease-out) 0.1s; }
 .lacc__inner .btn-pill { margin-bottom: clamp(24px, 3vw, 40px); opacity: 0; transition: opacity 0.6s var(--ease-out) 0.2s, transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
 .lacc__item.is-open .lacc__inner p { opacity: 1; transform: none; }
@@ -694,8 +694,6 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 
 
 /* ---- Dark ↔ light transition styles (see transitions.ts) ---- */
-/* wipe: a cyan hairline rides the leading edge of the sheet */
-.tx-edge::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 6; background: #00ddf4; box-shadow: 0 0 18px rgba(0, 221, 244, 0.55); }
 
 /* The grain inside the Limitless frame carries on exactly where the page's grain ends — no top mask here, or the
    page above has grain and the frame below doesn't (that was the faint line). */
@@ -708,3 +706,8 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    so the two never move at different paces. Only the arrow swap plays. */
 .intro-card .intro-card__btn, .intro-card:hover .intro-card__btn, .intro-card .intro-card__btn:hover { transform: none; box-shadow: none; }
 .welcome-side .btn-pill, .welcome-side:hover .btn-pill, .welcome-side .btn-pill:hover { transform: none; box-shadow: 0 6px 20px rgba(30, 37, 47, 0.1); }
+
+/* Limitless AI: type and button rise together as one block; the button adds no lift or shadow of its own */
+.limit-block { transition: margin-top 0.6s var(--ease-out); }
+.limit-block:hover { margin-top: calc(var(--u) * -3); }
+.limit-block .limit-btn, .limit-block:hover .limit-btn { transform: none; box-shadow: none; }
