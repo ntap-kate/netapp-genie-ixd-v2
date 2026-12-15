@@ -6,34 +6,13 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'dir' | 'tx' | 'txo' | 'sdir' | 'orb';
+  key: 'dir' | 'tx' | 'txo';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
 }
 
 const GROUPS: Group[] = [
-  {
-    key: 'sdir',
-    label: 'Stats direction',
-    fallback: 'down',
-    options: [
-      { value: 'down', label: 'Down (like the top)' },
-      { value: 'side', label: 'Sideways →' },
-    ],
-  },
-  {
-    key: 'orb',
-    label: 'Limitless AI orb on scroll',
-    fallback: 'still',
-    options: [
-      { value: 'still', label: 'Still' },
-      { value: 'rise', label: 'Rise' },
-      { value: 'orbit', label: 'Orbit' },
-      { value: 'zoom', label: 'Zoom' },
-      { value: 'pointer', label: 'Rise + cursor' },
-    ],
-  },
   {
     key: 'dir',
     label: 'Intro scroll direction',
@@ -55,7 +34,7 @@ const GROUPS: Group[] = [
   },
   {
     key: 'txo',
-    label: 'Manage → stats → Limitless AI',
+    label: 'Manage → stats',
     fallback: 'soft',
     options: [
       { value: 'soft', label: 'Soft fade' },

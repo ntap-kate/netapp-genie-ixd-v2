@@ -139,7 +139,9 @@ export class Flow {
       const r = this.flow.getBoundingClientRect();
 
       // The layer fades in as the light page arrives and out as the dark page takes over.
-      const vis = clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1) * clamp((r.bottom - vh * 0.1) / (vh * 0.5), 0, 1);
+      const lim = document.querySelector<HTMLElement>('#dark-end');
+      const lt = lim ? lim.getBoundingClientRect().top : r.bottom;
+      const vis = clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1) * clamp((lt - vh * 0.05) / (vh * 0.6), 0, 1);
       ambient.style.opacity = vis.toFixed(3);
       if (vis <= 0.001) return;
 

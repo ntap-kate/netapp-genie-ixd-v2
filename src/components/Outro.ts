@@ -8,8 +8,8 @@
  *   2. Three stats (1+ EB · 4TB/S · 99%; Figma 401:15755). Each arrives, its number counts up and the ring of tick
  *      marks around it draws in, clockwise. The slides can go DOWN the page (default — fade + rise, like the top of the
  *      page) or SIDEWAYS (pan right-to-left). The rail along the top fills 0 → 100% across the three.
- *   3. The background hands over to the dark Limitless AI art (same style as step 1) and "Limitless AI" rises in.
- *      The orb is its own layer: panel option "Orb on scroll" picks how it moves independently of the art.
+ *   3. The background FADES to the dark Limitless AI art and "Limitless AI" arrives like a fourth stat slide; the orb is
+ *      its own layer and zooms from small/part-transparent to its full Figma size. Then the page scrolls normally.
  *
  * One scrubbed GSAP timeline, so it plays both ways. Under reduced motion it shows end states.
  */
@@ -18,22 +18,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
 import { motion } from './Motion';
 
-const T = 5.2; // timeline length in units (1 unit ≈ 88vh of scroll)
-const STAT_AT = [0.6, 1.75, 2.9]; // when each stat starts arriving
+const T = 4.8; // timeline length in units (1 unit ≈ 88vh of scroll)
+const STAT_AT = [0.3, 1.45, 2.6]; // when each stat starts arriving
 const STAT_EXIT = 0.85; // …and when it starts leaving, relative to its arrival
 const NS = 'http://www.w3.org/2000/svg';
 
 export type StatsDir = 'down' | 'side';
-export type OrbMode = 'still' | 'rise' | 'orbit' | 'zoom' | 'pointer';
 
 export function readSDir(): StatsDir {
   const v = new URLSearchParams(window.location.search).get('sdir') ?? localStorage.getItem('opt-sdir') ?? 'down';
   return v === 'side' ? 'side' : 'down';
-}
-
-export function readOrb(): OrbMode {
-  const v = new URLSearchParams(window.location.search).get('orb') ?? localStorage.getItem('opt-orb') ?? 'still';
-  return (['still', 'rise', 'orbit', 'zoom', 'pointer'] as string[]).includes(v) ? (v as OrbMode) : 'still';
 }
 
 export class Outro {
@@ -45,9 +39,6 @@ export class Outro {
   private reduced = false;
   private mode: TxMode = 'soft';
   private sdir: StatsDir = 'down';
-  private orbMode: OrbMode = 'still';
-  private orbX: ((v: number) => void) | null = null;
-  private orbY: ((v: number) => void) | null = null;
 
   mount(): void {
     const root = document.querySelector<HTMLElement>('#dark-end');
@@ -69,7 +60,6 @@ export class Outro {
 
     this.mode = readTx('txo');
     this.sdir = readSDir();
-    this.orbMode = readOrb();
 
     this.tl = gsap.timeline({
       defaults: { ease: 'none' },
@@ -89,22 +79,10 @@ export class Outro {
       const { key, value } = e.detail;
       if (key === 'txo') this.mode = value as TxMode;
       else if (key === 'sdir') this.sdir = value as StatsDir;
-      else if (key === 'orb') this.orbMode = value as OrbMode;
       else return;
       this.build();
       ScrollTrigger.refresh();
     }) as EventListener);
-
-    // Orb "pointer" option: it also leans toward/away from the cursor, on top of its scroll motion.
-    window.addEventListener(
-      'pointermove',
-      (e) => {
-        if (this.orbMode !== 'pointer' || !this.orbX || !this.orbY) return;
-        this.orbX(-(e.clientX / window.innerWidth - 0.5) * 70);
-        this.orbY(-(e.clientY / window.innerHeight - 0.5) * 46);
-      },
-      { passive: true }
-    );
 
     // The three blocks ease up as they enter.
     if (blocks.length) {
@@ -296,68 +274,28 @@ export class Outro {
     tx.fromTo(rail, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, STAT_AT[0] - 0.1);
     tx.to(rail, { autoAlpha: 0, duration: 0.3 }, railEnd);
 
-    // ---- 3 · stats → Limitless AI -------------------------------------------------------------------------------
+    // ---- 3 · stats → Limitless AI: the background fades, and Limitless AI arrives like a 4th stat slide ---------------
     const B = STAT_AT[2] + STAT_EXIT; // when the dark art starts arriving
-    let wordsAt = B + 0.6;
-    let subAt = B + 0.85;
-    if (pan) {
-      tx.fromTo(art, { autoAlpha: 1, xPercent: 100 }, { xPercent: 0, duration: 0.95, ease: 'power2.inOut' }, B);
-      tx.to(stats, { xPercent: -100, duration: 0.95, ease: 'power2.inOut' }, B);
-    } else if (soft) {
-      tx.to(art, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut' }, B);
-      tx.to(stats, { autoAlpha: 0, duration: 0.2 }, B + 0.8);
-    } else {
-      hardReveal(tx, hard!, art, B, 0.6);
-      tx.to(stats, { autoAlpha: 0, duration: 0.05 }, B + 0.6);
-      wordsAt = B + 0.5;
-      subAt = B + 0.75;
-    }
+    tx.to(art, { autoAlpha: 1, duration: 0.95, ease: 'sine.inOut' }, B);
+    tx.to(stats, { autoAlpha: 0, duration: 0.2 }, B + 0.95);
 
     // The orb is its own layer, so it can move differently from the art behind it.
     this.buildOrb(tx, orbWrap, B);
 
+    // title + subtitle rise into place the same way the stat slides do
     gsap.set([title, sub], { autoAlpha: 1 });
-    gsap.set(this.words, { autoAlpha: 0, y: 26 });
-    gsap.set(sub, { autoAlpha: 0, y: 18 });
-    tx.to(this.words, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.09, ease: 'power2.out' }, wordsAt);
-    tx.to(sub, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, subAt);
+    gsap.set(this.words, { autoAlpha: 0, y: 36 });
+    gsap.set(sub, { autoAlpha: 0, y: 28 });
+    tx.to(this.words, { autoAlpha: 1, y: 0, duration: 0.75, stagger: 0.06, ease: 'sine.out' }, B + 0.45);
+    tx.to(sub, { autoAlpha: 1, y: 0, duration: 0.75, ease: 'sine.out' }, B + 0.7);
   }
 
-  /** Orb motion options — all tied to the scroll through the Limitless AI beat. */
+  /** The orb is its own layer, so it zooms on its own timing: it starts small and part-transparent and grows to its
+   *  full Figma size (1094px, scale 1) as you scroll through the Limitless AI slide. */
   private buildOrb(tx: gsap.core.Timeline, orb: HTMLElement | null, B: number): void {
-    this.orbX = this.orbY = null;
     if (!orb) return;
-    const span = T - B;
-    const vw = window.innerWidth;
-    switch (this.orbMode) {
-      case 'still':
-        // arrives with a slight settle; the gentle float is CSS
-        gsap.set(orb, { scale: 0.94, transformOrigin: '50% 50%' });
-        tx.to(orb, { scale: 1, duration: 0.9, ease: 'sine.out' }, B + 0.1);
-        break;
-      case 'rise':
-        // lifts slowly up through the frame while it grows a little — clearly separate from the art
-        gsap.set(orb, { yPercent: 22, scale: 0.94, transformOrigin: '50% 50%' });
-        tx.to(orb, { yPercent: -14, scale: 1.06, duration: span, ease: 'none' }, B);
-        break;
-      case 'orbit':
-        // travels a gentle arc across the frame, turning as it goes
-        gsap.set(orb, { x: -0.06 * vw, yPercent: 12, rotate: -10, transformOrigin: '50% 50%' });
-        tx.to(orb, { x: 0.06 * vw, yPercent: -12, rotate: 12, duration: span, ease: 'sine.inOut' }, B);
-        break;
-      case 'zoom':
-        // pulls toward you out of a soft blur
-        gsap.set(orb, { scale: 0.72, filter: 'blur(14px)', transformOrigin: '50% 50%' });
-        tx.to(orb, { scale: 1.22, filter: 'blur(0px)', duration: span * 0.9, ease: 'power1.out' }, B);
-        break;
-      case 'pointer':
-        // rises like "rise", and also leans against the cursor for depth
-        gsap.set(orb, { yPercent: 18, scale: 0.95, transformOrigin: '50% 50%' });
-        tx.to(orb, { yPercent: -10, scale: 1.05, duration: span, ease: 'none' }, B);
-        this.orbX = gsap.quickTo(orb, 'x', { duration: 1.2, ease: 'power3.out' });
-        this.orbY = gsap.quickTo(orb, 'y', { duration: 1.2, ease: 'power3.out' });
-        break;
-    }
+    gsap.set(orb, { scale: 0.55, opacity: 0.3, transformOrigin: '50% 50%' });
+    tx.to(orb, { scale: 1, opacity: 1, duration: T - B - 0.15, ease: 'power1.out' }, B + 0.05);
   }
 
   /** Wraps each word in an inline-block span so it can rise on its own. */
