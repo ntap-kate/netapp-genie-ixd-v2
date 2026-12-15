@@ -3,23 +3,24 @@
  * ---------------------------------------------------------------------------
  * One pinned frame at the end of the light page, three movements:
  *
- *   1. The light page changes to the pink/crimson stats background (soft fade or a hard style,
- *      chosen in the Design options panel as "Light → dark").
+ *   1. The light page hands over to the pink/crimson stats background. Style (panel: "Manage → stats"):
+ *      soft fade · hard wipe · cut · slide right (the light page slides out left, the stats arrive from the right).
  *   2. Three stats (1+ EB · 4TB/S · 99%; Figma 401:15755) travel SIDEWAYS — each slide comes in from the right and
- *      leaves to the left, so it feels like moving along the page rather than down it. As each arrives its number
- *      counts up and the ring of tick marks around it draws in, clockwise, with a thin outer circle tracing
- *      behind. The rail + counter along the top fill 1/3 → 3/3, like the other progress lines.
- *   3. The background changes to the dark Limitless AI art and "Limitless AI" rises in (same style as step 1).
+ *      leaves to the left. As each arrives its number counts up and the ring of tick marks around it draws in,
+ *      clockwise, with a thin outer circle tracing behind. The rail + counter along the top fill 1/3 → 3/3.
+ *   3. The background hands over to the dark Limitless AI art (same style as step 1) and "Limitless AI" rises in.
  *
- * Everything is one scrubbed GSAP timeline, so it plays both ways. Under reduced motion it shows end states.
+ * Tightened: ~4.4 beats at ~90vh each (was ~5.6), and the heavy bits are opacity/transform only — no full-bleed
+ * image scaling — so it stays smooth. One scrubbed GSAP timeline, so it plays both ways.
  */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
+import { motion } from './Motion';
 
-const T = 5.6; // timeline length in units (1 unit ≈ 96vh of scroll)
-const STAT_AT = [0.6, 1.8, 3.0]; // when each stat starts arriving
-const STAT_EXIT = 0.95; // …and when it starts leaving, relative to its arrival
+const T = 4.4; // timeline length in units (1 unit ≈ 91vh of scroll)
+const STAT_AT = [0.55, 1.45, 2.35]; // when each stat starts arriving
+const STAT_EXIT = 0.75; // …and when it starts leaving, relative to its arrival
 const NS = 'http://www.w3.org/2000/svg';
 
 export class Outro {
@@ -27,7 +28,7 @@ export class Outro {
   private tl!: gsap.core.Timeline;
   private tx: gsap.core.Timeline | null = null;
   private words: HTMLElement[] = [];
-  private navAt = 0.4;
+  private navAt = 0.35;
   private reduced = false;
 
   mount(): void {
@@ -54,7 +55,7 @@ export class Outro {
         trigger: pin,
         start: 'top top', // starts once the frame is pinned: it arrives as plain white, so its top edge never shows
         end: 'bottom bottom',
-        scrub: 1.4,
+        scrub: 1.2,
         onUpdate: (self) => {
           root.dataset.navTheme = self.progress * T >= this.navAt ? 'dark' : 'light';
         },
@@ -71,13 +72,14 @@ export class Outro {
 
     // The three blocks ease up as they enter.
     if (blocks.length) {
-      gsap.set(blocks, { autoAlpha: 0, y: 28 });
+      const m = motion();
+      gsap.set(blocks, { autoAlpha: 0, y: m.y + 4 });
       gsap.to(blocks, {
         autoAlpha: 1,
         y: 0,
-        duration: 1,
-        ease: 'power2.out',
-        stagger: 0.14,
+        duration: m.dur,
+        ease: m.ease,
+        stagger: m.stagger,
         scrollTrigger: { trigger: root.querySelector('.limit__rest'), start: 'top 85%', once: true },
       });
     }
@@ -153,7 +155,6 @@ export class Outro {
     const q = <E extends HTMLElement>(s: string): E => root.querySelector<E>(s)!;
     const light = q('.limit__light');
     const stats = q('.limit__stats');
-    const statsBg = q('.stats__bg');
     const art = q('.limit__art');
     const orb = root.querySelector<HTMLElement>('.limit__orb');
     const title = q('.limit__title');
@@ -175,7 +176,6 @@ export class Outro {
     });
     gsap.set(stats, { opacity: 0 });
     gsap.set(art, { opacity: 0 });
-    gsap.set(statsBg, { clearProps: 'transform' });
     gsap.set(light, { clearProps: 'transform' });
     if (orb) gsap.set(orb, { clearProps: 'transform' });
     gsap.set(this.words, { clearProps: 'all' });
@@ -188,23 +188,27 @@ export class Outro {
     const tx = gsap.timeline({ defaults: { ease: 'none' } });
     this.tx = tx;
     this.tl.add(tx, 0);
+    const pan = mode === 'pan';
     const soft = mode === 'soft';
+    const hard = !soft && !pan ? (mode as Exclude<TxMode, 'soft' | 'pan'>) : null;
 
-    // ---- 1 · light page → stats background -------------------------------------------------------------------------
-    if (soft) {
-      tx.fromTo(light, { yPercent: 0 }, { yPercent: -7, duration: 1.0, ease: 'sine.inOut' }, 0);
-      gsap.set(statsBg, { scale: 1.08, transformOrigin: '50% 100%' });
-      tx.fromTo(stats, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut' }, 0.02);
-      tx.to(statsBg, { scale: 1, duration: 1.2, ease: 'sine.out' }, 0);
+    // ---- 1 · light page → stats ------------------------------------------------------------------------------------
+    if (pan) {
+      // moving right along the page: the white page slides out to the left, the stats arrive from the right
+      tx.fromTo(light, { xPercent: 0 }, { xPercent: -100, duration: 0.85, ease: 'power2.inOut' }, 0.03);
+      tx.fromTo(stats, { autoAlpha: 1, xPercent: 100 }, { xPercent: 0, duration: 0.85, ease: 'power2.inOut' }, 0.03);
       this.navAt = 0.4;
+    } else if (soft) {
+      tx.fromTo(light, { yPercent: 0 }, { yPercent: -6, duration: 0.9, ease: 'sine.inOut' }, 0);
+      tx.fromTo(stats, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.7, ease: 'sine.inOut' }, 0.02);
+      this.navAt = 0.35;
     } else {
       tx.fromTo(light, { yPercent: 0 }, { yPercent: -4, duration: 0.7, ease: 'power1.inOut' }, 0.05);
-      hardReveal(tx, mode as Exclude<TxMode, 'soft'>, stats, 0.05, 0.6);
+      hardReveal(tx, hard!, stats, 0.05, 0.55);
       this.navAt = 0.3;
     }
 
     // ---- 2 · the three stats travel sideways ------------------------------------------------------------------------
-    let railIdx = { v: 0 };
     scenes.forEach((sc, k) => {
       const at = STAT_AT[k];
       const num = sc.querySelector<HTMLElement>('.stat__n')!;
@@ -216,70 +220,66 @@ export class Outro {
       const numWrap = sc.querySelector<HTMLElement>('.stat__num')!;
 
       // pan: in from the right, out to the left (neighbours overlap while they pass)
-      tx.fromTo(sc, { autoAlpha: 1, xPercent: 110 }, { xPercent: 0, duration: 0.55, ease: 'power2.inOut' }, at);
-      if (k < scenes.length - 1) {
-        tx.to(sc, { xPercent: -110, duration: 0.55, ease: 'power2.inOut' }, at + STAT_EXIT);
-      } else {
-        // the last stat leaves as the Limitless AI background arrives
-        tx.to(sc, { xPercent: -110, duration: 0.55, ease: 'power2.inOut' }, at + STAT_EXIT + 0.1);
-      }
+      tx.fromTo(sc, { autoAlpha: 1, xPercent: 110 }, { xPercent: 0, duration: 0.5, ease: 'power2.inOut' }, at);
+      tx.to(sc, { xPercent: -110, duration: 0.5, ease: 'power2.inOut' }, at + STAT_EXIT + (k === scenes.length - 1 ? 0.05 : 0));
 
       // the number counts up (ease-out), then settles
       num.textContent = '0';
       const o = { v: 0 };
-      tx.to(o, { v: target, duration: 0.7, ease: 'power2.out', onUpdate: () => (num.textContent = String(Math.round(o.v))) }, at + 0.3);
-      tx.fromTo(numWrap, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, at + 0.25);
+      tx.to(o, { v: target, duration: 0.55, ease: 'power2.out', onUpdate: () => (num.textContent = String(Math.round(o.v))) }, at + 0.25);
+      tx.fromTo(numWrap, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, at + 0.2);
 
       // the ring: ticks draw outward, clockwise from the top; the thin circles trace in behind
       tx.fromTo(
         ticks,
         { strokeDashoffset: 30, opacity: 0 },
-        { strokeDashoffset: 0, opacity: (_i: number, el: Element) => Number((el as SVGLineElement).dataset.o), duration: 0.25, stagger: { each: 0.016 }, ease: 'power1.out' },
-        at + 0.2
+        { strokeDashoffset: 0, opacity: (_i: number, el: Element) => Number((el as SVGLineElement).dataset.o), duration: 0.2, stagger: { each: 0.012 }, ease: 'power1.out' },
+        at + 0.15
       );
-      if (outer) tx.fromTo(outer, { strokeDashoffset: 1571 }, { strokeDashoffset: 0, duration: 1.0, ease: 'power2.inOut' }, at + 0.25);
-      if (inner) tx.fromTo(inner, { strokeDashoffset: 942, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.9, ease: 'power2.inOut' }, at + 0.45);
+      if (outer) tx.fromTo(outer, { strokeDashoffset: 1571 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, at + 0.2);
+      if (inner) tx.fromTo(inner, { strokeDashoffset: 942, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.7, ease: 'power2.inOut' }, at + 0.35);
 
       // copy rises in once the number is up
-      tx.fromTo(copy, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.1, ease: 'power2.out' }, at + 0.5);
+      tx.fromTo(copy, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.08, ease: 'power2.out' }, at + 0.4);
     });
 
     // rail + counter: one line, 1/3 → 3/3 (continuous), counter follows the stat in focus
     gsap.set(fill, { scaleX: 1 / 3 });
-    tx.fromTo(fill, { scaleX: 1 / 3 }, { scaleX: 1, duration: STAT_AT[2] - STAT_AT[0] + 0.5, ease: 'none' }, STAT_AT[0] + 0.3);
-    railIdx = { v: 0 };
+    tx.fromTo(fill, { scaleX: 1 / 3 }, { scaleX: 1, duration: STAT_AT[2] - STAT_AT[0] + 0.4, ease: 'none' }, STAT_AT[0] + 0.25);
+    const railIdx = { v: 0 };
     tx.to(railIdx, {
       v: 2,
       duration: STAT_AT[2] - STAT_AT[0],
       ease: 'none',
       onUpdate: () => (count.textContent = `${String(Math.round(railIdx.v) + 1).padStart(2, '0')}/03`),
-    }, STAT_AT[0] + 0.55);
-    tx.fromTo(rail, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, STAT_AT[0] - 0.1);
-    tx.to(rail, { autoAlpha: 0, duration: 0.3 }, STAT_AT[2] + STAT_EXIT);
+    }, STAT_AT[0] + 0.45);
+    tx.fromTo(rail, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.25 }, STAT_AT[0] - 0.1);
+    tx.to(rail, { autoAlpha: 0, duration: 0.25 }, STAT_AT[2] + STAT_EXIT);
 
     // ---- 3 · stats → Limitless AI -------------------------------------------------------------------------------
     const B = STAT_AT[2] + STAT_EXIT; // when the dark art starts arriving
-    let wordsAt = B + 0.75;
-    let subAt = B + 1.05;
-    if (soft) {
-      gsap.set(art, { autoAlpha: 0, y: () => (36 * window.innerWidth) / 1600, scale: 1.05, transformOrigin: '50% 100%' });
-      tx.to(art, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut' }, B);
-      tx.to(art, { y: 0, scale: 1, duration: 1.1, ease: 'sine.out' }, B - 0.03);
-      tx.to(stats, { autoAlpha: 0, duration: 0.2 }, B + 0.85);
+    let wordsAt = B + 0.55;
+    let subAt = B + 0.8;
+    if (pan) {
+      tx.fromTo(art, { autoAlpha: 1, xPercent: 100 }, { xPercent: 0, duration: 0.8, ease: 'power2.inOut' }, B);
+      tx.to(stats, { xPercent: -100, duration: 0.8, ease: 'power2.inOut' }, B);
+    } else if (soft) {
+      tx.to(art, { autoAlpha: 1, duration: 0.7, ease: 'sine.inOut' }, B);
+      tx.to(stats, { autoAlpha: 0, duration: 0.2 }, B + 0.7);
     } else {
-      hardReveal(tx, mode as Exclude<TxMode, 'soft'>, art, B, 0.6);
-      tx.to(stats, { autoAlpha: 0, duration: 0.05 }, B + 0.65);
-      wordsAt = B + 0.5;
-      subAt = B + 0.8;
+      hardReveal(tx, hard!, art, B, 0.55);
+      tx.to(stats, { autoAlpha: 0, duration: 0.05 }, B + 0.55);
+      wordsAt = B + 0.45;
+      subAt = B + 0.7;
     }
     if (orb) {
       gsap.set(orb, { scale: 0.94, transformOrigin: '50% 50%' });
-      tx.to(orb, { scale: 1, duration: 1.0, ease: 'sine.out' }, B + 0.15);
+      tx.to(orb, { scale: 1, duration: 0.9, ease: 'sine.out' }, B + 0.1);
     }
     gsap.set([title, sub], { autoAlpha: 1 });
-    gsap.set(this.words, { autoAlpha: 0, y: 28 });
-    gsap.set(sub, { autoAlpha: 0, y: 20 });
-    tx.to(this.words, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.1, ease: 'power2.out' }, wordsAt);
+    gsap.set(this.words, { autoAlpha: 0, y: 26 });
+    gsap.set(sub, { autoAlpha: 0, y: 18 });
+    tx.to(this.words, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.09, ease: 'power2.out' }, wordsAt);
     tx.to(sub, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, subAt);
   }
 

@@ -6,6 +6,7 @@
  *
  *   soft    the current slow parallax crossfade (built inline by each component)
  *   wipe    a hard-edged sheet slides up and replaces the old background (cyan hairline on its edge)
+ *   pan    (Manage → stats → Limitless only) the old layer slides out to the left as the new one arrives from the right
  *   cut     an instant replace (one quick beat), no in-between
  *
  * Every hard style is a scrubbed tween on the INCOMING layer, so it follows the scroll
@@ -13,9 +14,9 @@
  */
 import gsap from 'gsap';
 
-export type TxMode = 'soft' | 'wipe' | 'cut';
+export type TxMode = 'soft' | 'wipe' | 'cut' | 'pan';
 
-const MODES: TxMode[] = ['soft', 'wipe', 'cut'];
+const MODES: TxMode[] = ['soft', 'wipe', 'cut', 'pan'];
 
 /** `key` is 'tx' for dark → light (Welcome) and 'txo' for light → dark (Limitless AI). */
 export function readTx(key: 'tx' | 'txo' = 'tx'): TxMode {
@@ -32,7 +33,7 @@ export function resetReveal(el: HTMLElement): void {
 }
 
 /** Adds a hard reveal of `el` (the incoming layer) to `tl`, starting at `at`, lasting `dur`. */
-export function hardReveal(tl: gsap.core.Timeline, mode: Exclude<TxMode, 'soft'>, el: HTMLElement, at: number, dur: number): void {
+export function hardReveal(tl: gsap.core.Timeline, mode: Exclude<TxMode, 'soft' | 'pan'>, el: HTMLElement, at: number, dur: number): void {
   resetReveal(el);
   gsap.set(el, { autoAlpha: 1 });
 

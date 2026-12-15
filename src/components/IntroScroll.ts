@@ -20,6 +20,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
+import { motion, splitIntoWords } from './Motion';
 
 export type Dir = 'down' | 'side';
 
@@ -234,7 +235,8 @@ export class IntroScroll {
   }
 
   /** (Re)builds the dark → light slide for a style. Safe to call again when the style changes. */
-  private buildWelcome(mode: TxMode): void {
+  private buildWelcome(requested: TxMode): void {
+    const mode: TxMode = requested === 'pan' ? 'soft' : requested; // 'pan' only applies to the end of the page
     const intro = this.root;
     const tl = this.mainTl;
     const n = this.scenes.length;
@@ -280,7 +282,7 @@ export class IntroScroll {
         w.fromTo(lightInner, { yPercent: reduced ? 0 : 9 }, { yPercent: 0, duration: 1.6, ease: 'sine.out' }, 0);
       } else {
         w.to(darkBg, { yPercent: reduced ? 0 : -5, duration: 0.9, ease: 'power1.inOut' }, 0.05);
-        hardReveal(w, mode as Exclude<TxMode, 'soft'>, light, 0.05, 0.75);
+        hardReveal(w, mode as Exclude<TxMode, 'soft' | 'pan'>, light, 0.05, 0.75);
       }
     }
     w.fromTo(this.railEls, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4, immediateRender: false }, soft ? 0.15 : 0.05);
@@ -311,23 +313,12 @@ export class IntroScroll {
     const navInner = document.querySelector<HTMLElement>('.nav-bar-inner');
     if (!title) return;
 
-    const text = (title.textContent ?? '').trim();
-    title.setAttribute('aria-label', text);
-    title.textContent = '';
-    const words: HTMLElement[] = [];
-    text.split(' ').forEach((w, i, arr) => {
-      const s = document.createElement('span');
-      s.className = 'hero-word';
-      s.setAttribute('aria-hidden', 'true');
-      s.textContent = w;
-      title.appendChild(s);
-      words.push(s);
-      if (i < arr.length - 1) title.appendChild(document.createTextNode(' '));
-    });
+    const m = motion();
+    const words = splitIntoWords(title);
 
     const tl = gsap.timeline({ delay: 0.15, defaults: { ease: 'power3.out' } });
     if (art) tl.from(art, { opacity: 0, duration: 1.8, ease: 'power1.out' }, 0);
-    tl.from(words, { autoAlpha: 0, y: 30, filter: 'blur(10px)', duration: 1.3, stagger: 0.085 }, 0.35);
+    tl.from(words, { autoAlpha: 0, y: m.words.y, filter: m.words.blur ? `blur(${m.words.blur}px)` : 'none', duration: m.words.dur, stagger: m.words.stagger, ease: m.ease }, 0.35);
     if (logos) tl.from(logos, { autoAlpha: 0, duration: 1.2, ease: 'power1.out' }, 1.15);
     if (navInner) tl.from(navInner, { autoAlpha: 0, y: -18, duration: 1.1 }, 0.7);
   }

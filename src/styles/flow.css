@@ -355,14 +355,6 @@
 
 /* ---- 5 · Industries ---- */
 .industry-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.industry-arrows { display: flex; gap: 6px; }
-.arrow-btn { width: 28px; height: 28px; display: grid; place-items: center; background: none; border: none; cursor: pointer; opacity: 0.55; transition: opacity 0.3s, transform 0.4s var(--ease-out); }
-.arrow-btn:first-child img { transform: rotate(180deg); }
-.arrow-btn img { width: 13px; height: 13px; }
-.arrow-btn:hover:not(:disabled) { opacity: 1; }
-.arrow-btn:first-child:hover:not(:disabled) { transform: translateX(-3px); }
-.arrow-btn:last-child:hover:not(:disabled) { transform: translateX(3px); }
-.arrow-btn:disabled { opacity: 0.25; cursor: default; }
 
 .industry-track { display: flex; gap: clamp(14px, 2.2vw, 35px); margin-top: clamp(24px, 4vh, 48px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .industry-track::-webkit-scrollbar { display: none; }
@@ -638,12 +630,12 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    Then the three link blocks scroll in on the same art.
    Type: Thin 119/130.9 +1 · Regular 39/46.8 +1 · Medium 16 +2 caps · Regular 20/30 +0.8
    ==================================================================== */
-.limit { --u: calc(100vw / 1600); position: relative; z-index: 1; color: #fff; background: #0b1028; }
-.limit__pin { height: calc(100vh + 540vh); }   /* stats + Limitless AI: one pinned frame, ~96vh per beat */
+.limit { --u: calc(100vw / 1600); --f-ink: #1e252f; --f-purple: #7b27ff; --f-cyan: #00ddf4; position: relative; z-index: 1; color: #fff; background: #0b1028; }
+.limit__pin { height: calc(100vh + 400vh); }   /* stats + Limitless AI: one pinned frame, ~91vh per beat */
 .limit__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
 .limit__light { position: absolute; inset: 0 0 -10vh 0; background: #fff; }   /* taller than the frame: drifting up never shows a gap */
 .limit__light .flow__swoosh--bottom { bottom: calc(-6vw + 10vh); }
-.limit__art { position: absolute; inset: 0; opacity: 0; background: #0b1028; }
+.limit__art { position: absolute; inset: 0; opacity: 0; background: #0b1028; overflow: hidden; }
 .limit__bg { position: absolute; max-width: none; height: auto; display: block; }
 .limit__bg1 { left: calc(var(--u) * -22); top: calc(var(--u) * -42); width: calc(var(--u) * 2516); }
 .limit__bg2 { left: calc(var(--u) * -119); top: calc(var(--u) * -28); width: calc(var(--u) * 2341); filter: saturate(0.85); }
@@ -717,34 +709,33 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    Left: copy scrolls. Right: the console UI is pinned and swaps; rail + 01/03 under it.
    Each step is one screen tall; the pinned column sits where the Figma puts it (panel top 267 / 930).
    ==================================================================== */
-.console { --u: calc(100vw / 1600); position: relative; z-index: 2; display: grid; height: 300vh; overflow-x: clip; }
-.console__steps { grid-area: 1 / 1; position: relative; z-index: 1; }
-.console__step { height: 100vh; box-sizing: border-box; padding: 41.4vh 0 0 calc(var(--u) * 191); opacity: 0.28; transition: opacity 0.7s var(--ease-out); }
-.console__step.is-active { opacity: 1; }
+.console { --u: calc(100vw / 1600); position: relative; z-index: 2; display: grid; height: calc(100vh + 260vh); overflow-x: clip; }
+.console__steps { grid-area: 1 / 1; position: sticky; top: 0; height: 100vh; align-self: start; z-index: 1; }
+.console__step { position: absolute; inset: 0; box-sizing: border-box; padding: 41.4vh 0 0 calc(var(--u) * 191); opacity: 0; visibility: hidden; }
 /* Regular 49 / 53.9, +1px  ·  Regular 20 / 30, +0.8px */
 .console__title { margin: 0; max-width: calc(var(--u) * 740); font-weight: 400; font-size: calc(var(--u) * 49); line-height: calc(var(--u) * 53.9); letter-spacing: calc(var(--u) * 1); }
 .console__body { margin: calc(var(--u) * 13) 0 0; max-width: calc(var(--u) * 555); font-weight: 400; font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); letter-spacing: calc(var(--u) * 0.8); }
 
 .console__pin { grid-area: 1 / 1; position: sticky; top: 0; height: 100vh; align-self: start; z-index: 2; pointer-events: none; }
 .console__panel { position: absolute; left: calc(var(--u) * 986); top: 28.7vh; width: calc(var(--u) * 632); height: calc(var(--u) * 457); border-radius: calc(var(--u) * 8.66); background: #f3f5f8; }
-.console__slide { position: absolute; left: calc(var(--u) * 13); top: calc(var(--u) * 13); width: calc(var(--u) * 606.5); height: auto; opacity: 0; transform: translateY(calc(var(--u) * 18)) scale(0.985); transform-origin: 50% 60%; transition: opacity 0.7s var(--ease-out), transform 1s var(--ease-out); }
+.console__slide { position: absolute; left: calc(var(--u) * 13); top: calc(var(--u) * 13); width: calc(var(--u) * 606.5); height: auto; opacity: 0; visibility: hidden; transform-origin: 50% 60%; will-change: transform, opacity; }
 .console__slide--ransom { left: calc(var(--u) * 6.5); top: calc(var(--u) * 6.3); width: calc(var(--u) * 612.5); }   /* export includes its soft shadow */
-.console__slide.is-on { opacity: 1; transform: none; }
 
 /* Progress: 211px rail (2px, 5% black), purple fill 1/3 → full, counter under the right end */
 .console__progress { position: absolute; left: 0; top: 28.7vh; width: 100%; }
 .console__rail { position: absolute; left: calc(var(--u) * 1337); top: calc(var(--u) * 485); width: calc(var(--u) * 211); height: 2px; border-radius: 100px; background: rgba(0, 0, 0, 0.05); overflow: hidden; }
-.console__rail i { display: block; width: 100%; height: 100%; border-radius: 100px; background: var(--f-purple); transform: scaleX(0.3333); transform-origin: left center; transition: transform 0.5s var(--ease-out); }
+.console__rail i { display: block; width: 100%; height: 100%; border-radius: 100px; background: var(--f-purple); transform: scaleX(0.3333); transform-origin: left center; }
 .console__count { position: absolute; left: calc(var(--u) * 1503); top: calc(var(--u) * 498); font-weight: 400; font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 20.8); letter-spacing: calc(var(--u) * 1); color: rgba(30, 37, 47, 0.6); font-variant-numeric: tabular-nums; }
 
 @media (max-width: 900px) {
   .console { display: block; height: auto; }
-  .console__step { height: auto; padding: 56px 24px; opacity: 1; }
+  .console__steps { position: static; height: auto; }
+  .console__step { position: relative; inset: auto; padding: 56px 24px; opacity: 1; visibility: visible; }
   .console__title { font-size: 32px; line-height: 1.15; max-width: none; }
   .console__body { font-size: 17px; line-height: 1.5; max-width: none; margin-top: 14px; }
   .console__pin { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .console__slide, .console__rail i, .console__step { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .console__rail i { transition: none; } }
 
 /* ====================================================================
    Stats (Figma 401:15755): a 1600×930 board, centred and scaled to fit (--fit), on a full-bleed gradient.
@@ -773,3 +764,17 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 
 @media (max-width: 900px) { .stats__board { transform: translate(-50%, -50%) scale(0.5); } }
 @media (prefers-reduced-motion: reduce) { .stat { opacity: 1; visibility: visible; } }
+
+/* ---- Industry carousel arrows: Figma 394:14001 — two 36px round buttons (#E9EDF2 @ 53%), 13px apart, 15px arrows;
+   the previous arrow reads at 40% until there is somewhere to go back to ---- */
+.industry-arrows { display: flex; gap: 13px; margin-bottom: 4px; }
+.arrow-btn { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: none; border-radius: 50%; background: rgba(233, 237, 242, 0.53); cursor: pointer; transition: background 0.4s var(--ease-out); }
+.arrow-btn img { width: 15px; height: 15px; display: block; transition: transform 0.5s var(--ease-out), opacity 0.3s; }
+.arrow-btn:first-child img { transform: rotate(180deg); }
+.arrow-btn:disabled { cursor: default; }
+.arrow-btn:disabled img { opacity: 0.4; }
+@media (hover: hover) {
+  .arrow-btn:hover:not(:disabled) { background: rgba(233, 237, 242, 0.95); }
+  .arrow-btn:first-child:hover:not(:disabled) img { transform: rotate(180deg) translateX(3px); }
+  .arrow-btn:last-child:hover:not(:disabled) img { transform: translateX(3px); }
+}

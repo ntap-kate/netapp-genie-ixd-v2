@@ -1,15 +1,18 @@
 /**
  * Console
  * ---------------------------------------------------------------------------
- * "NetApp Console" section (Figma 398:14749), same idea as rivian.com/technology:
- * the copy on the left scrolls, the console UI on the right stays pinned and swaps
- * as each step reaches the middle of the screen.
+ * "NetApp Console" section (Figma 398:14749). One pinned frame: the copy on the left and the console UI on the
+ * right both SWAP in place as you scroll (nothing scrolls past), like a slideshow driven by the scroll bar.
  *
- * The progress rail + counter work like the earlier ones on this page: one line that
- * fills across the steps, with a 01/03 counter. Here the fill runs 1/3 → 2/3 → 3/3 as
- * each step is reached (Figma: 70px, 140px, full of a 211px rail).
+ * Each swap is one scrubbed timeline, so it is as smooth as the scroll itself (and plays backwards):
+ *   - the outgoing copy lifts and fades while the incoming copy settles up into place
+ *   - the outgoing UI eases up and fades while the incoming UI rises in with a slight scale — they overlap, so there
+ *     is never an empty moment
+ * The progress rail + counter work like the earlier ones: one line, 1/3 → full, with 01/03 → 03/03.
  */
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import gsap from 'gsap';
+
+const T = 3; // timeline length; the swaps happen around 1.0 and 2.0
 
 export class Console {
   mount(): void {
@@ -19,35 +22,48 @@ export class Console {
     const slides = Array.from(root.querySelectorAll<HTMLElement>('.console__slide'));
     const fill = root.querySelector<HTMLElement>('.console__rail i');
     const count = root.querySelector<HTMLElement>('.console__count');
-    if (!steps.length || !slides.length || !fill || !count) return;
+    if (!steps.length || steps.length !== slides.length || !fill || !count) return;
 
     const n = steps.length;
-    let current = -1;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wide = window.matchMedia('(min-width: 901px)');
 
-    const apply = (idx: number): void => {
-      if (idx === current) return;
-      current = idx;
-      steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
-      slides.forEach((s, i) => s.classList.toggle('is-on', i === idx));
-      count.textContent = `${String(idx + 1).padStart(2, '0')}/${String(n).padStart(2, '0')}`;
-    };
-    apply(0);
+    // Start state: first step + UI showing.
+    gsap.set(steps, { autoAlpha: 0, y: 0 });
+    gsap.set(slides, { autoAlpha: 0, y: 16, scale: 0.985 });
+    gsap.set(steps[0], { autoAlpha: 1 });
+    gsap.set(slides[0], { autoAlpha: 1, y: 0, scale: 1 });
+    if (reduced || !wide.matches) {
+      gsap.set(steps, { clearProps: 'all' });
+      return;
+    }
 
-    ScrollTrigger.create({
-      trigger: root,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => {
-        const t = self.progress; // 0 → 1 across the steps
-        const idx = Math.min(n - 1, Math.max(0, Math.round(t * (n - 1))));
-        apply(idx);
-        // 1/3 at the first step, full at the last; continuous in between.
-        fill.style.transform = `scaleX(${((1 + t * (n - 1)) / n).toFixed(4)})`;
-      },
-      onLeaveBack: () => {
-        apply(0);
-        fill.style.transform = `scaleX(${(1 / n).toFixed(4)})`;
-      },
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 1.2, invalidateOnRefresh: true },
     });
+
+    for (let i = 0; i < n - 1; i++) {
+      const at = 1 + i; // centre of this swap
+      // copy: out/in with a short overlap
+      tl.to(steps[i], { autoAlpha: 0, y: -16, duration: 0.4, ease: 'power1.in' }, at - 0.4);
+      tl.fromTo(steps[i + 1], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, at - 0.02);
+      // UI: the old card is almost gone before the new one is really there (a small overlap only), so two dashboards
+      // never show through each other; the new card then rises and settles
+      tl.to(slides[i], { autoAlpha: 0, y: -12, scale: 0.992, duration: 0.45, ease: 'power1.in' }, at - 0.45);
+      tl.fromTo(slides[i + 1], { autoAlpha: 0, y: 16, scale: 0.985 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.65, ease: 'power2.out' }, at - 0.12);
+    }
+    tl.set({}, {}, T);
+
+    // Rail: 1/3 → full, continuous; counter follows the step in focus.
+    gsap.set(fill, { scaleX: 1 / n });
+    tl.fromTo(fill, { scaleX: 1 / n }, { scaleX: 1, duration: n - 1, ease: 'none' }, 0.5);
+    const idx = { v: 0 };
+    tl.to(idx, {
+      v: n - 1,
+      duration: n - 1,
+      ease: 'none',
+      onUpdate: () => (count.textContent = `${String(Math.round(idx.v) + 1).padStart(2, '0')}/${String(n).padStart(2, '0')}`),
+    }, 0.5);
   }
 }

@@ -6,13 +6,24 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'dir' | 'tx' | 'txo';
+  key: 'motion' | 'dir' | 'tx' | 'txo';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
 }
 
 const GROUPS: Group[] = [
+  {
+    key: 'motion',
+    label: 'Page motion theme (reloads)',
+    fallback: 'calm',
+    options: [
+      { value: 'calm', label: 'Calm' },
+      { value: 'float', label: 'Float' },
+      { value: 'crisp', label: 'Crisp' },
+      { value: 'cascade', label: 'Cascade' },
+    ],
+  },
   {
     key: 'dir',
     label: 'Intro scroll direction',
@@ -34,12 +45,13 @@ const GROUPS: Group[] = [
   },
   {
     key: 'txo',
-    label: 'Light → dark (Limitless AI)',
+    label: 'Manage → stats → Limitless AI',
     fallback: 'soft',
     options: [
       { value: 'soft', label: 'Soft fade' },
       { value: 'wipe', label: 'Hard wipe' },
       { value: 'cut', label: 'Cut' },
+      { value: 'pan', label: 'Slide right →' },
     ],
   },
 ];
@@ -82,6 +94,13 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
+    // Motion themes are read once as the page builds, so changing one re-loads it (the choice is remembered).
+    if (persist && g.key === 'motion') {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('motion');
+      window.location.replace(url.toString());
+      return;
+    }
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))
