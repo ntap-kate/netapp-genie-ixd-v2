@@ -21,7 +21,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconUrl } from '../utils/assets';
-import { PlaceholderAnimator, type PhStyle } from './PlaceholderAnimator';
+import { PlaceholderAnimator } from './PlaceholderAnimator';
 
 type SizeState = 'huge' | 'large' | 'small';
 
@@ -85,9 +85,6 @@ export class AIPrompt {
       this.textarea.addEventListener('input', () => {
         this.el.classList.toggle('has-text', this.textarea.value.length > 0);
       });
-      window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-        if (e.detail.key === 'ph') this.animator?.setStyle(e.detail.value as PhStyle);
-      }) as EventListener);
     }
 
     // Focus outline.

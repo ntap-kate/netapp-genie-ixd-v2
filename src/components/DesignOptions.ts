@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'ph' | 'tx' | 'txo' | 'link';
+  key: 'tx' | 'txo' | 'link';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -31,15 +31,6 @@ const GROUPS: Group[] = [
       { value: 'soft', label: 'Soft fade' },
       { value: 'wipe', label: 'Hard wipe' },
       { value: 'cut', label: 'Cut' },
-    ],
-  },
-  {
-    key: 'ph',
-    label: 'Prompt question animation',
-    fallback: 'type',
-    options: [
-      { value: 'type', label: 'Typewriter' },
-      { value: 'words', label: 'Word rise' },
     ],
   },
   {

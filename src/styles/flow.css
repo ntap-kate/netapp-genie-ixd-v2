@@ -700,3 +700,11 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 /* The grain inside the Limitless frame carries on exactly where the page's grain ends — no top mask here, or the
    page above has grain and the frame below doesn't (that was the faint line). */
 .limit__light .flow__grain { -webkit-mask-image: none; mask-image: none; }
+
+/* Black button: a slightly deeper shadow so the lift reads on white */
+.btn-pill--dark:hover { box-shadow: 0 8px 26px rgba(30, 37, 47, 0.3); }
+
+/* Buttons inside cards (Assessment, Connect) don't rise or glow on their own — they ride up with the card,
+   so the two never move at different paces. Only the arrow swap plays. */
+.intro-card .intro-card__btn, .intro-card:hover .intro-card__btn, .intro-card .intro-card__btn:hover { transform: none; box-shadow: none; }
+.welcome-side .btn-pill, .welcome-side:hover .btn-pill, .welcome-side .btn-pill:hover { transform: none; box-shadow: 0 6px 20px rgba(30, 37, 47, 0.1); }

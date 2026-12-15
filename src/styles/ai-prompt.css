@@ -328,16 +328,3 @@
   white-space: pre;
 }
 
-.page-ai .ph-caret {
-  display: inline-block;
-  width: 1.5px;
-  height: 22px;
-  margin-left: 2px;
-  vertical-align: middle;
-  background: #000;
-  animation: ph-blink 1s steps(1) infinite;
-}
-
-@keyframes ph-blink {
-  50% { opacity: 0; }
-}
