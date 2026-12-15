@@ -21,6 +21,13 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
 
+export type Dir = 'down' | 'side';
+
+export function readDir(): Dir {
+  const v = new URLSearchParams(window.location.search).get('dir') ?? localStorage.getItem('opt-dir') ?? 'down';
+  return v === 'side' ? 'side' : 'down';
+}
+
 /** Opacity of a word before it is "read". */
 const DIM = 0.22;
 /** Scroll units for the opening screen before statement 1 (each statement = 1). */
@@ -41,6 +48,8 @@ export class IntroScroll {
   private navEl: HTMLElement | null = null;
   private mainTl!: gsap.core.Timeline;
   private wTl: gsap.core.Timeline | null = null;
+  private sTl: gsap.core.Timeline | null = null;
+  private dir: Dir = 'down';
   private W0 = 0;
   private reducedMotion = false;
   private navT = 0.65 + 2.9; // when the nav flips to its light theme (in statement units)
@@ -63,7 +72,7 @@ export class IntroScroll {
     if (!this.scenes.length || !this.countEl || !this.fillEl) return;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wordsByScene = this.scenes.map((s) => this.splitWords(s));
+    this.scenes.forEach((s) => this.splitWords(s));
     if (this.welcome) this.splitWords(this.welcome);
 
     const tl = gsap.timeline({
@@ -84,65 +93,22 @@ export class IntroScroll {
     // The progress line + counter arrive with statement 1.
     tl.fromTo(this.railEls, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, HERO - 0.05);
 
-    this.scenes.forEach((scene, i) => {
-      const words = wordsByScene[i];
-      const last = i === n - 1;
-      const at = HERO + i; // this statement's start on the timeline
-
-      // Enter.
-      tl.fromTo(
-        scene,
-        { autoAlpha: 0, y: reduced ? 0 : 20 },
-        { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power1.out' },
-        i === 0 ? HERO : at
-      );
-      // Exit.
-      tl.to(
-        scene,
-        { autoAlpha: 0, y: reduced ? 0 : -20, duration: last ? 0.3 : 0.2, ease: 'power1.in' },
-        last ? at + 0.75 : at + 0.8
-      );
-
-      // Word-by-word reveal.
-      if (words.length) {
-        if (reduced) {
-          gsap.set(words, { opacity: 1 });
-        } else {
-          tl.fromTo(
-            words,
-            { opacity: DIM },
-            { opacity: 1, duration: 0.2, stagger: { each: 0.5 / words.length, ease: 'none' } },
-            at + 0.2
-          );
-        }
+    // Statement slides are built by buildScenes() so the scroll direction can be switched live
+    // (content travels DOWN the page, or SIDEWAYS like moving right along it).
+    this.mainTl = tl;
+    this.reducedMotion = reduced;
+    this.buildScenes(readDir());
+    window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
+      if (e.detail.key === 'dir') {
+        this.buildScenes(e.detail.value as Dir);
+        this.buildWelcome(readTx('tx'));
+        this.syncExit();
+        ScrollTrigger.refresh();
       }
-
-      // Side content rises in with its statement.
-      const side = scene.querySelectorAll<HTMLElement>('[data-intro-side]');
-      if (side.length) {
-        tl.fromTo(
-          side,
-          { autoAlpha: 0, y: reduced ? 0 : 20 },
-          { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.1, ease: 'power1.out' },
-          at + 0.3
-        );
-      }
-      // Staggered items (checklist, workload rows) land after the copy.
-      const items = scene.querySelectorAll<HTMLElement>('[data-intro-item]');
-      if (items.length) {
-        tl.fromTo(
-          items,
-          { autoAlpha: 0, y: reduced ? 0 : 16 },
-          { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.14, ease: 'power1.out' },
-          at + (last ? 0.3 : 0.62)
-        );
-      }
-    });
+    }) as EventListener);
 
     // ---- Welcome slide: background goes dark → light, content replaces the text ----
     // Built by buildWelcome() so the style can be switched live (soft crossfade or one of the hard reveals).
-    this.mainTl = tl;
-    this.reducedMotion = reduced;
     this.W0 = HERO + n - 0.1;
     this.buildWelcome(readTx('tx'));
     window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
@@ -190,6 +156,81 @@ export class IntroScroll {
 
     this.sync(0);
     if (!reduced && window.scrollY < 80) this.playHeroIn(intro);
+  }
+
+  /** (Re)builds the three statement slides. `down`: fade + rise like before. `side`: each slide travels in from the
+   *  right and leaves to the left, as if you were moving right along one long page (background stays pinned). */
+  private buildScenes(dir: Dir): void {
+    const tl = this.mainTl;
+    const n = this.scenes.length;
+    const reduced = this.reducedMotion;
+    this.dir = dir;
+
+    if (this.sTl) {
+      tl.remove(this.sTl);
+      this.sTl.kill();
+    }
+    const all = this.scenes.flatMap((s) => [
+      s,
+      ...Array.from(s.querySelectorAll<HTMLElement>('.intro-word, [data-intro-side], [data-intro-item]')),
+    ]);
+    gsap.set(all, { clearProps: 'opacity,visibility,transform,filter' });
+
+    const s = gsap.timeline({ defaults: { ease: 'none' } });
+    this.sTl = s;
+    tl.add(s, 0);
+    const side = dir === 'side' && !reduced;
+
+    this.scenes.forEach((scene, i) => {
+      const words = Array.from(scene.querySelectorAll<HTMLElement>('.intro-word'));
+      const last = i === n - 1;
+      const at = HERO + i; // this statement's start on the timeline
+
+      if (side) {
+        // Travel: in from the right, out to the left. Neighbouring slides overlap while they pass.
+        s.fromTo(scene, { autoAlpha: 1, xPercent: 110 }, { xPercent: 0, duration: 0.5, ease: 'power2.inOut' }, (i === 0 ? HERO : at) - 0.1);
+        s.to(scene, { xPercent: -110, duration: 0.5, ease: 'power2.inOut' }, at + 0.72);
+      } else {
+        s.fromTo(
+          scene,
+          { autoAlpha: 0, y: reduced ? 0 : 20 },
+          { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power1.out' },
+          i === 0 ? HERO : at
+        );
+        s.to(
+          scene,
+          { autoAlpha: 0, y: reduced ? 0 : -20, duration: last ? 0.3 : 0.2, ease: 'power1.in' },
+          last ? at + 0.75 : at + 0.8
+        );
+      }
+
+      // Word-by-word reveal.
+      if (words.length) {
+        if (reduced) gsap.set(words, { opacity: 1 });
+        else s.fromTo(words, { opacity: DIM }, { opacity: 1, duration: 0.2, stagger: { each: 0.5 / words.length, ease: 'none' } }, at + 0.2);
+      }
+
+      // Side content rises in with its statement.
+      const sideEls = scene.querySelectorAll<HTMLElement>('[data-intro-side]');
+      if (sideEls.length) {
+        s.fromTo(
+          sideEls,
+          { autoAlpha: 0, y: reduced ? 0 : 20 },
+          { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.1, ease: 'power1.out' },
+          at + 0.3
+        );
+      }
+      // Staggered items (checklist, workload rows) land after the copy.
+      const items = scene.querySelectorAll<HTMLElement>('[data-intro-item]');
+      if (items.length) {
+        s.fromTo(
+          items,
+          { autoAlpha: 0, y: reduced ? 0 : 16 },
+          { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.14, ease: 'power1.out' },
+          at + (last ? 0.3 : 0.62)
+        );
+      }
+    });
   }
 
   /** (Re)builds the dark → light slide for a style. Safe to call again when the style changes. */
@@ -244,7 +285,11 @@ export class IntroScroll {
     }
     w.fromTo(this.railEls, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.4, immediateRender: false }, soft ? 0.15 : 0.05);
 
-    w.fromTo(welcome, { autoAlpha: 0, y: reduced ? 0 : 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power1.out' }, at.c);
+    if (this.dir === 'side' && !reduced) {
+      w.fromTo(welcome, { autoAlpha: 1, xPercent: 110 }, { xPercent: 0, duration: 0.55, ease: 'power2.inOut' }, 0.05);
+    } else {
+      w.fromTo(welcome, { autoAlpha: 0, y: reduced ? 0 : 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power1.out' }, at.c);
+    }
     if (words.length) {
       if (reduced) gsap.set(words, { opacity: 1 });
       else w.fromTo(words, { opacity: DIM }, { opacity: 1, duration: 0.2, stagger: { each: 0.35 / words.length, ease: 'none' } }, at.w);
@@ -344,6 +389,13 @@ export class IntroScroll {
     const k = (vh * 0.72) / dist; // how much faster than the page it travels
     const m = Math.min(y, dist);
 
+    if (this.dir === 'side') {
+      const p = Math.min(1, y / dist);
+      this.heroEl.style.transform = `translate3d(${-p * 1.1 * window.innerWidth}px, 0, 0)`;
+      this.heroEl.style.visibility = y >= dist ? 'hidden' : '';
+      if (this.navEl) this.navEl.style.transform = '';
+      return;
+    }
     this.heroEl.style.transform = `translateY(${-k * m}px)`;
     this.heroEl.style.visibility = y >= dist ? 'hidden' : '';
 
