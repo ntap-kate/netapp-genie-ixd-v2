@@ -639,7 +639,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    Type: Thin 119/130.9 +1 · Regular 39/46.8 +1 · Medium 16 +2 caps · Regular 20/30 +0.8
    ==================================================================== */
 .limit { --u: calc(100vw / 1600); position: relative; z-index: 1; color: #fff; background: #0b1028; }
-.limit__pin { height: calc(100vh + 140vh); }
+.limit__pin { height: calc(100vh + 540vh); }   /* stats + Limitless AI: one pinned frame, ~96vh per beat */
 .limit__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
 .limit__light { position: absolute; inset: 0 0 -10vh 0; background: #fff; }   /* taller than the frame: drifting up never shows a gap */
 .limit__light .flow__swoosh--bottom { bottom: calc(-6vw + 10vh); }
@@ -745,3 +745,31 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
   .console__pin { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .console__slide, .console__rail i, .console__step { transition: none; } }
+
+/* ====================================================================
+   Stats (Figma 401:15755): a 1600×930 board, centred and scaled to fit (--fit), on a full-bleed gradient.
+   Number: Thin 180 + suffix Thin 90 (+1.4px). Eyebrow: Medium 16 +2 caps. Statement: Thin 44/57.2.
+   ==================================================================== */
+.limit__stats { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #3a0c2b; }
+.stats__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stats__board { position: absolute; left: 50%; top: 50%; width: 1600px; height: 930px; transform: translate(-50%, -50%) scale(var(--fit, 0.9)); transform-origin: 50% 50%; }
+
+.stats__rail { position: absolute; left: 191px; top: 145px; width: 1219px; height: 40px; opacity: 0; }
+.stats__track { position: absolute; left: 0; top: 0; width: 100%; height: 2px; background: rgba(255, 255, 255, 0.19); overflow: hidden; }
+.stats__track i { display: block; width: 100%; height: 100%; background: #fff; transform: scaleX(0.3333); transform-origin: left center; }
+.stats__count { position: absolute; right: 0; top: 19px; font-weight: 400; font-size: 14px; line-height: 19.6px; letter-spacing: 2px; text-transform: uppercase; color: #fff; font-variant-numeric: tabular-nums; }
+
+.stat { position: absolute; inset: 0; opacity: 0; visibility: hidden; color: #fff; }
+.stat__ring { position: absolute; left: 149px; top: 257.5px; width: 520px; height: 520px; }
+.stat__ring svg { display: block; overflow: visible; }
+.stat__ring .tick { stroke-linecap: butt; }
+.stat__num { position: absolute; left: 259px; top: 423px; width: 300px; margin: 0; text-align: center; white-space: nowrap; font-weight: 100; font-size: 180px; line-height: 180px; letter-spacing: 1.4px; }
+.stat__num b { font-weight: 100; font-variant-numeric: tabular-nums; }
+.stat__num span { font-size: 90px; line-height: 99px; }
+.stat__copy { position: absolute; left: 721px; top: 369px; width: 560px; }
+.stat__tag { margin: 0; font-weight: 500; font-size: 16px; line-height: 20.8px; letter-spacing: 2px; text-transform: uppercase; }
+.stat__text { margin: 13px 0 0; width: 549px; font-weight: 100; font-size: 44px; line-height: 57.2px; letter-spacing: 0; }
+.stat__copy .btn-pill { margin-top: 28px; font-size: 20px; pointer-events: auto; }
+
+@media (max-width: 900px) { .stats__board { transform: translate(-50%, -50%) scale(0.5); } }
+@media (prefers-reduced-motion: reduce) { .stat { opacity: 1; visibility: visible; } }
