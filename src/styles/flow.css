@@ -14,8 +14,7 @@
   --f-purple: #7b27ff;
   --f-cyan: #00ddf4;
 
-  position: relative;
-  z-index: 1;
+  position: relative;   /* no z-index: its parts join the page's stacking order so the grain layer can sit between them */
   color: var(--f-ink);
 }
 
@@ -642,8 +641,8 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    Then the three link blocks scroll in on the same art.
    Type: Thin 119/130.9 +1 · Regular 39/46.8 +1 · Medium 16 +2 caps · Regular 20/30 +0.8
    ==================================================================== */
-.limit { --u: calc(100vw / 1600); position: relative; z-index: 2; color: #fff; background: #0b1028; }
-.limit__pin { height: calc(100vh + 100vh); }
+.limit { --u: calc(100vw / 1600); position: relative; z-index: 1; color: #fff; background: #0b1028; }
+.limit__pin { height: calc(100vh + 140vh); }
 .limit__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
 .limit__light { position: absolute; inset: 0 0 -10vh 0; background: #fff; }   /* taller than the frame: drifting up never shows a gap */
 .limit__light .flow__swoosh--bottom { bottom: calc(-6vw + 10vh); }
@@ -690,10 +689,14 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
 
 /* The still backgrounds live in one fixed layer. Flow.ts eases its opacity in as the light page arrives and out as
    it leaves; there is no clip or mask on it, so nothing repaints or shifts while you scroll. */
-.flow__ambient { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3; pointer-events: none; opacity: 0; mix-blend-mode: multiply; }
+.flow__ambient { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; opacity: 0; mix-blend-mode: multiply; }   /* above the page background and the Limitless frame, below every section (z 2) */
 
 
 
 /* ---- Dark ↔ light transition styles (see transitions.ts) ---- */
 /* wipe: a cyan hairline rides the leading edge of the sheet */
 .tx-edge::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 6; background: #00ddf4; box-shadow: 0 0 18px rgba(0, 221, 244, 0.55); }
+
+/* The grain inside the Limitless frame carries on exactly where the page's grain ends — no top mask here, or the
+   page above has grain and the frame below doesn't (that was the faint line). */
+.limit__light .flow__grain { -webkit-mask-image: none; mask-image: none; }

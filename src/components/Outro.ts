@@ -4,7 +4,7 @@
  * The mirror of the Welcome slide: a pinned frame at the end of the light page.
  * The dark art replaces the light page, then "Limitless AI" and the three lines
  * rise in. Same logic as dark → light: the background changes first, the text
- * follows once it has mostly landed, and the whole thing is compact (~160vh of
+ * follows once it has mostly landed, and the whole thing is compact (~140vh of
  * scroll) so it never feels drawn out.
  *
  * The background change can be soft (parallax crossfade) or one of the hard
@@ -51,7 +51,7 @@ export class Outro {
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: pin,
-        start: 'top 60%', // begins as the frame slides in, like the other slides overlap their neighbours
+        start: 'top top', // starts once the frame is pinned: it arrives as plain white, so its top edge never shows
         end: 'bottom bottom',
         scrub: 1.4,
         onUpdate: (self) => {
