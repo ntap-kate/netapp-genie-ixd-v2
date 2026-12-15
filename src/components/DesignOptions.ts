@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'tx' | 'txo' | 'link';
+  key: 'tx' | 'txo';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -29,15 +29,6 @@ const GROUPS: Group[] = [
     options: [
       { value: 'soft', label: 'Soft fade' },
       { value: 'cut', label: 'Cut' },
-    ],
-  },
-  {
-    key: 'link',
-    label: 'Welcome link hover (purple rule)',
-    fallback: 'nudge',
-    options: [
-      { value: 'nudge', label: 'Text moves right' },
-      { value: 'rise', label: 'Rises up' },
     ],
   },
 ];
@@ -80,7 +71,6 @@ export class DesignOptions {
       c.classList.toggle('is-on', c.dataset.value === value);
     });
     if (persist) localStorage.setItem(`opt-${g.key}`, value);
-    if (g.key === 'link') document.body.dataset[g.key] = value;
     // Defer so listeners (mounted after this panel) are ready on first run.
     queueMicrotask(() =>
       window.dispatchEvent(new CustomEvent('design-option', { detail: { key: g.key, value } }))

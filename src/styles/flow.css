@@ -596,11 +596,8 @@ a.welcome-card, a.welcome-card:hover { color: #fff; text-decoration: none; }   /
 .welcome-link .tag { display: block; transition: transform 0.5s var(--ease-out); }
 .welcome-link:hover { border-color: var(--f-purple); }
 @media (hover: hover) {
-  /* nudge: tag and text both ease to the right */
-  body[data-link='nudge'] .welcome-link:hover .tag,
-  body[data-link='nudge'] .welcome-link:hover .welcome-link__text { transform: translateX(6px); }
   /* rise: the link lifts a few px, like the cards */
-  body[data-link='rise'] .welcome-link:hover { top: -3px; }
+  body[data-link='rise'] .welcome-link:hover { top: -3px; }   /* final: the link rises like the cards */
 }
 
 /* ---- Manage links: purple option = text + arrow turn purple (pairs with the purple rule above) ---- */
