@@ -18,10 +18,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
 import { motion } from './Motion';
 
-const T = 5.3; // timeline length in units (1 unit ≈ 88vh of scroll)
-const STAT_AT = [0.3, 1.45, 2.6]; // when each stat starts arriving
+const T = 5.7; // timeline length in units (1 unit ≈ 88vh of scroll)
+const STAT_AT = [0.7, 1.85, 3.0]; // when each stat starts arriving
 const STAT_EXIT = 0.85; // …and when it starts leaving, relative to its arrival
 const NS = 'http://www.w3.org/2000/svg';
+/** Length of the light → stats handover (soft fade); Flow.ts fades its grain layer out over the same stretch. */
+export const LBLUE = 0.7;
 
 /** How far into the Limitless frame we are (in timeline units); Flow.ts reads it to fade the grain layer out in step. */
 export const outroState = { t: 0 };
@@ -196,7 +198,7 @@ export class Outro {
 
     // The frame's own blue (same colour + swoosh as the page's end state) comes up as the fixed grain layer above it fades
     // out, so the page never goes white between the light blue and the hot pink.
-    tx.fromTo(lblue, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'none' }, 0);
+    tx.fromTo(lblue, { opacity: 0 }, { opacity: 1, duration: LBLUE, ease: 'sine.inOut' }, 0);
 
     // ---- 1 · light page → stats ------------------------------------------------------------------------------------
     if (pan) {
@@ -205,9 +207,9 @@ export class Outro {
       tx.fromTo(stats, { autoAlpha: 1, xPercent: 100 }, { xPercent: 0, duration: 0.95, ease: 'power2.inOut' }, 0.03);
       this.navAt = 0.45;
     } else if (soft) {
-      tx.fromTo(light, { yPercent: 0 }, { yPercent: -6, duration: 1.0, ease: 'sine.inOut' }, 0);
-      tx.fromTo(stats, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: 'sine.inOut' }, 0.02);
-      this.navAt = 0.38;
+      tx.fromTo(light, { yPercent: 0 }, { yPercent: -4, duration: 1.4, ease: 'sine.inOut' }, 0);
+      tx.fromTo(stats, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'sine.inOut' }, 0.15);
+      this.navAt = 0.6;
     } else {
       tx.fromTo(light, { yPercent: 0 }, { yPercent: -4, duration: 0.8, ease: 'power1.inOut' }, 0.05);
       hardReveal(tx, hard!, stats, 0.05, 0.65);

@@ -161,9 +161,12 @@ export class AIPrompt {
     ScrollTrigger.create({
       trigger: intro ?? '#moment-1',
       start: intro ? () => `top -${Math.round(window.innerHeight * 0.4)}px` : 'bottom 70%',
-      once: true,
       onEnter: () => {
         if (this.sizeState === 'huge') this.transitionTo('large');
+      },
+      // Back on the opening screen: fully expanded again.
+      onLeaveBack: () => {
+        if (this.sizeState !== 'huge') this.transitionTo('huge');
       },
     });
   }
@@ -201,7 +204,7 @@ export class AIPrompt {
   setPlaceholder(text: string): void {
     this.textarea.placeholder = text;
     // AI page: the animated questions only run for the default placeholder.
-    this.el.classList.toggle('ph-static', this.animator !== null && text !== this.defaultPlaceholder);
+    this.syncPlaceholder();
   }
 
   /** Bounding rect of the prompt box — used by the chat modal to expand from. */
@@ -246,6 +249,16 @@ export class AIPrompt {
     });
 
     this.updateToggleIcon(state);
+    this.syncPlaceholder();
+  }
+
+  /** The suggested questions only animate while the box is fully expanded; collapsed, it shows one still line. */
+  private syncPlaceholder(): void {
+    if (!this.animator) return;
+    const animate = this.sizeState === 'huge' && this.textarea.placeholder === this.defaultPlaceholder;
+    this.el.classList.toggle('ph-static', !animate);
+    if (animate) this.animator.start();
+    else this.animator.stop();
   }
 
   private updateToggleIcon(state: SizeState): void {

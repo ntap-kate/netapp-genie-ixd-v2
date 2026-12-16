@@ -25,8 +25,7 @@ import { motion, splitIntoWords } from './Motion';
 export type Dir = 'down' | 'side';
 
 export function readDir(): Dir {
-  const v = new URLSearchParams(window.location.search).get('dir') ?? localStorage.getItem('opt-dir') ?? 'down';
-  return v === 'side' ? 'side' : 'down';
+  return 'down'; // locked: the intro scrolls down the page (the sideways option was removed)
 }
 
 /** Opacity of a word before it is "read". */

@@ -16,7 +16,7 @@ import gsap from 'gsap';
 
 export type TxMode = 'soft' | 'wipe' | 'cut' | 'pan';
 
-const MODES: TxMode[] = ['soft', 'wipe', 'cut', 'pan'];
+const MODES: TxMode[] = ['soft', 'wipe', 'cut'];
 
 /** `key` is 'tx' for dark → light (Welcome) and 'txo' for light → dark (Limitless AI). */
 export function readTx(key: 'tx' | 'txo' = 'tx'): TxMode {

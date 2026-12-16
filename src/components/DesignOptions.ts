@@ -6,22 +6,13 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'dir' | 'tx' | 'txo';
+  key: 'tx' | 'txo';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
 }
 
 const GROUPS: Group[] = [
-  {
-    key: 'dir',
-    label: 'Intro scroll direction',
-    fallback: 'down',
-    options: [
-      { value: 'down', label: 'Down (current)' },
-      { value: 'side', label: 'Sideways →' },
-    ],
-  },
   {
     key: 'tx',
     label: 'Dark → light (Welcome slide)',
@@ -40,7 +31,6 @@ const GROUPS: Group[] = [
       { value: 'soft', label: 'Soft fade' },
       { value: 'wipe', label: 'Hard wipe' },
       { value: 'cut', label: 'Cut' },
-      { value: 'pan', label: 'Slide right →' },
     ],
   },
 ];

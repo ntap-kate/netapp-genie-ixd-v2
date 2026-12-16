@@ -13,7 +13,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { iconUrl } from '../utils/assets';
 import { motion } from './Motion';
-import { outroState } from './Outro';
+import { outroState, LBLUE } from './Outro';
 
 const clamp = (v: number, a: number, b: number): number => Math.min(b, Math.max(a, v));
 
@@ -132,7 +132,8 @@ export class Flow {
       return t * t * (3 - 2 * t);
     };
 
-    let sp = -1; // eased progress
+    let sy: number | null = null; // eased scroll position
+    const consoleEl = q<HTMLElement>('#console');
     const tick = (): void => {
       requestAnimationFrame(tick);
       if (!ambient) return;
@@ -141,22 +142,26 @@ export class Flow {
 
       // The layer fades in as the light page arrives; it stays through the handover to the pink stats and fades out in
       // step with the Limitless frame's own blue (see Outro.ts), so there is never a white moment in between.
-      const vis = clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1) * (1 - clamp(outroState.t / 0.35, 0, 1));
+      const vis = clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1) * (1 - clamp(outroState.t / LBLUE, 0, 1));
       ambient.style.opacity = vis.toFixed(3);
       if (vis <= 0.001) return;
 
-      const target = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-      sp = sp < 0 ? target : sp + (target - sp) * 0.08;
-      const p = sp;
-      // Still fade: the textured blue fades to clean white by the middle of the light area, then the SAME blue (the swoosh
-      // + a blue wash, matching "One platform") comes back and holds through "Manage and optimize".
+      // Anchored to the NetApp Console section (the pinned one with the copy on the left): the textured blue holds from
+      // the top of the page, melts to clean white as the Console frame sticks, stays white behind it, then comes back
+      // quickly as "Innovation" arrives and holds through "Manage and optimize" into the stats.
+      const y = window.scrollY;
+      const ct = consoleEl ? consoleEl.getBoundingClientRect().top + y : Infinity;
+      const cb = consoleEl ? ct + consoleEl.offsetHeight : Infinity;
+      sy = sy === null ? y : sy + (y - sy) * 0.1;
+      const toWhite = ss(ct - 0.5 * vh, ct + 0.5 * vh, sy);
+      const back = ss(cb - 1.15 * vh, cb - 0.55 * vh, sy);
+      const w = toWhite * (1 - back); // 1 = clean white
+      const B = 1 - w;
       let grainStrength = 1;
       if (stTop && stBlue) {
-        const a = 1 - ss(0, 0.5, p);
-        const r2 = ss(0.52, 0.78, p);
-        stTop.style.opacity = Math.max(a, 0.85 * r2).toFixed(3);
-        stBlue.style.opacity = r2.toFixed(3);
-        grainStrength = Math.max(a, r2);
+        stTop.style.opacity = (0.85 * B).toFixed(3);
+        stBlue.style.opacity = B.toFixed(3);
+        grainStrength = B;
       }
       if (grain) grain.style.opacity = (0.16 * grainStrength).toFixed(3);
     };
