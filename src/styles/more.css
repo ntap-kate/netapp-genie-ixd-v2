@@ -58,7 +58,7 @@
 /* ====================================================================
    Test drive: tags + form
    ==================================================================== */
-.td { display: flex; align-items: flex-start; gap: calc(var(--u) * 53); padding-top: calc(var(--u) * 40); padding-bottom: calc(var(--u) * 220); }
+.td { display: flex; align-items: flex-start; gap: calc(var(--u) * 53); padding-top: calc(var(--u) * 40); padding-bottom: calc(var(--u) * 40); }
 .td__side { flex: 0 0 calc(var(--u) * 317); }
 .td__label { margin: 0; font-weight: 500; font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 20.8); letter-spacing: calc(var(--u) * 2); text-transform: uppercase; color: #000; }
 .td__tags { margin: calc(var(--u) * 24) 0 calc(var(--u) * 40); display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8); }
@@ -105,13 +105,13 @@
 /* ====================================================================
    Next steps + FAQ (Figma 413:27752) — dark photo background with grain
    ==================================================================== */
-.next { position: relative; z-index: 2; color: #fff; background: transparent; }
+.next { position: relative; z-index: 2; margin-top: -10vh; color: #fff; background: transparent; }
 /* The photo background is a viewport-fixed layer that FADES IN over whatever is on screen while the Next steps content slides up, so no edge or line ever shows above it. The footer (later in the page) sits above it. */
 .next__layers { position: fixed; inset: 0; z-index: 0; opacity: 0; overflow: hidden; pointer-events: none; }
 .next__tint { position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.2); }
 .next__bg { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%) scale(1.15); max-width: none; }
 .next__grain { z-index: 1; opacity: 0.22; -webkit-mask-image: none; mask-image: none; }
-.next__inner { position: relative; z-index: 1; padding: calc(var(--u) * 212 + 12vh) calc(var(--u) * 191) calc(var(--u) * 260); }
+.next__inner { position: relative; z-index: 1; padding: calc(var(--u) * 120 + 4vh) calc(var(--u) * 191) calc(var(--u) * 260); }
 .next__title { margin: 0; font-weight: 100; font-size: calc(var(--u) * 95); line-height: calc(var(--u) * 104.5); letter-spacing: calc(var(--u) * 1); }
 .next__row { display: flex; gap: calc(var(--u) * 53); margin-top: calc(var(--u) * 47); }
 .next__cardwrap { flex: 0 0 calc(var(--u) * 739); height: calc(var(--u) * 406); }

@@ -62,7 +62,7 @@
    NetApp INSIGHT — the cut-out video
    ==================================================================== */
 .insight { position: relative; color: #fff; }   /* no z-index: the stage (z 2) sits above the fixed texture layer, the light base below it, so the stage can turn transparent onto the texture */
-.insight__pin { position: relative; height: 500vh; background: #fff; }   /* set by Insight.ts */
+.insight__pin { position: relative; height: 500vh; margin-top: -100vh; background: #fff; }   /* overlaps the last screen of Greater speed (which ends on white): the letters start fading in right there — no empty white scroll */   /* set by Insight.ts */
 .insight__stage { position: sticky; top: 0; z-index: 3; height: 100vh; overflow: hidden; background: #fff; }
 
 /* The video is shown through the letters of "INSIGHT" (an SVG mask) plus a rectangle that grows from the centre. */
