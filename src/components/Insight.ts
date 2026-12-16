@@ -119,11 +119,11 @@ export class Insight {
     }
 
     // ---- timeline layout (units) ----
-    const EX = 0.75; // the video starts to open
+    const EX = 0.5; // the video starts to open
     const EXD = 1.7; // …over this long
     const TXT = EX + EXD - 0.35; // copy arrives as it finishes
     const OUT = TXT + 1.7; // dissolve into the page's textured blue
-    const T = OUT + 1.5; // the Resources section sits under this last stretch and is revealed as the frame dissolves
+    const T = OUT + 1.0; // the Resources section sits under this last stretch and is revealed as the frame dissolves
     this.pin.style.height = `${vh + T * U}px`;
 
     const k = { v: 0 };
@@ -176,10 +176,7 @@ export class Insight {
     tl.to(copy, { opacity: 1, y: 0, duration: 0.7, ease: 'sine.out' }, TXT + 0.85);
     tl.to(cta, { opacity: 1, y: 0, duration: 0.7, ease: 'sine.out' }, TXT + 1.0);
 
-    // dissolve: copy and picture give way to the textured blue the next sections sit on
-    tl.to(board, { opacity: 0, duration: 0.7, ease: 'sine.inOut' }, OUT);
-    tl.to(shade, { opacity: 0, duration: 0.9, ease: 'sine.inOut' }, OUT + 0.1);
-    tl.to(video, { opacity: 0, duration: 1.3, ease: 'sine.inOut' }, OUT + 0.15);
-    tl.to(stage, { backgroundColor: 'rgba(255,255,255,0)', duration: 1.2, ease: 'sine.inOut' }, OUT + 0.2);
+    // hard wipe: the frame is cut away from the bottom up, uncovering Resources (already in place underneath)
+    tl.fromTo(stage, { clipPath: 'inset(0% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9, ease: 'power2.inOut' }, OUT);
   }
 }

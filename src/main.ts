@@ -45,7 +45,6 @@ import { More } from './components/More';
 import { Extras } from './components/Extras';
 import { Outro } from './components/Outro';
 import { Console } from './components/Console';
-import { DesignOptions } from './components/DesignOptions';
 import type { PersonaChangeDetail } from './state/persona';
 import { fontUrl, iconUrl, mediaUrl } from './utils/assets';
 
@@ -164,7 +163,7 @@ async function init(): Promise<void> {
   new Insight().mount(); // no-op without #insight
   new More().mount(); // no-op without #more
   new Extras().mount(); // optional motion toggles (AI page only)
-  if (document.body.classList.contains('page-ai')) new DesignOptions().mount();
+  // (Design options panel removed for the presentation — every choice is locked in.)
 
   // --- Scroll lock while any modal is open --------------------------------
   // Keeps the page (and the in-flow nav bar) from scrolling away behind a

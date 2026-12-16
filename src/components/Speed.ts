@@ -115,9 +115,9 @@ export class Speed {
     const TS = 1.75; // board starts to travel
     const L = Math.max(0.9, (D / U) * 1.6); // …for this long
     const SA = TS + L * 0.4; // stats start drawing
-    const STATS_END = SA + 0.5 + 1.2;
-    const OUT = Math.max(TS + L, STATS_END) + 0.3; // dissolve to white (kept short: no long white scroll before INSIGHT)
-    const T = OUT + 0.4;
+    const STATS_END = SA + 0.3 + 0.9; // the counts themselves run in time
+    const OUT = Math.max(TS + L, STATS_END) + 0.15; // dissolve to white (kept short: no long white scroll before INSIGHT)
+    const T = OUT + 0.3;
     this.pin.style.height = `${vh + T * U}px`;
 
     const tl = gsap.timeline({
@@ -171,25 +171,21 @@ export class Speed {
       if (ticks.length) gsap.set(ticks, { strokeDashoffset: 23, opacity: 0 });
       if (circles.length) gsap.set(circles, { strokeDashoffset: 1 });
 
-      // the ring draws outward, clockwise from the top
-      if (ticks.length) {
-        tl.to(
-          ticks,
-          { strokeDashoffset: 0, opacity: 0.55, duration: 0.3, stagger: { each: 0.014 }, ease: 'power1.out' },
-          at
-        );
-      }
-      // the two circles trace themselves, one after the other
-      if (circles.length) {
-        tl.to(circles, { strokeDashoffset: 0, duration: 0.9, stagger: 0.18, ease: 'power2.inOut' }, at);
-      }
-      // the number counts up (ease-out), then settles
-      tl.to(num, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, at + 0.15);
-      counters.forEach((c) => {
-        const target = Number(c.dataset.count ?? '0');
-        const o = { v: 0 };
-        tl.to(o, { v: target, duration: 0.95, ease: 'power2.out', onUpdate: () => (c.textContent = String(Math.round(o.v))) }, at + 0.2);
-      });
+      // once reached, rings/circles draw and numbers count all the way up on their own (not tied to the scroll)
+      let played = false;
+      const play = (): void => {
+        if (played) return;
+        played = true;
+        if (ticks.length) gsap.to(ticks, { strokeDashoffset: 0, opacity: 0.55, duration: 0.7, stagger: { each: 0.025 }, ease: 'power1.out' });
+        if (circles.length) gsap.to(circles, { strokeDashoffset: 0, duration: 1.4, stagger: 0.25, ease: 'power2.inOut' });
+        counters.forEach((c) => {
+          const target = Number(c.dataset.count ?? '0');
+          const o = { v: 0 };
+          gsap.to(o, { v: target, duration: 1.6, ease: 'power2.out', onUpdate: () => (c.textContent = String(Math.round(o.v))) });
+        });
+      };
+      tl.call(play, [], at);
+      tl.to(num, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' }, at + 0.1);
       tl.to(cap, { autoAlpha: 1, y: 0, duration: 0.55, ease: 'power2.out' }, at + 0.55);
     });
 

@@ -237,18 +237,20 @@ export class Outro {
       }
 
       // the number counts up (ease-out), then settles
+      // Once a stat is reached, its number counts all the way up and its ring draws in on their own (in time, not tied
+      // to the scroll), so they never stop halfway when you stop scrolling. They then stay complete.
       num.textContent = '0';
-      const o = { v: 0 };
-      tx.to(o, { v: target, duration: 0.7, ease: 'power2.out', onUpdate: () => (num.textContent = String(Math.round(o.v))) }, at + 0.3);
+      gsap.set(ticks, { strokeDashoffset: 30, opacity: 0 });
+      let played = false;
+      const play = (): void => {
+        if (played) return;
+        played = true;
+        const o = { v: 0 };
+        gsap.to(o, { v: target, duration: 1.6, ease: 'power2.out', onUpdate: () => (num.textContent = String(Math.round(o.v))) });
+        gsap.to(ticks, { strokeDashoffset: 0, opacity: (_i: number, el: Element) => Number((el as SVGLineElement).dataset.o), duration: 0.7, stagger: { each: 0.03 }, ease: 'power1.out' });
+      };
+      tx.call(play, [], at + 0.2);
       tx.fromTo(numWrap, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out' }, at + 0.25);
-
-      // the ring: ticks draw outward, clockwise from the top
-      tx.fromTo(
-        ticks,
-        { strokeDashoffset: 30, opacity: 0 },
-        { strokeDashoffset: 0, opacity: (_i: number, el: Element) => Number((el as SVGLineElement).dataset.o), duration: 0.25, stagger: { each: 0.014 }, ease: 'power1.out' },
-        at + 0.2
-      );
 
       // copy rises in once the number is up
       tx.fromTo(copy, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.35, stagger: 0.09, ease: 'power2.out' }, at + 0.45);

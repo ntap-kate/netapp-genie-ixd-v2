@@ -22,13 +22,12 @@ export class More {
     this.tabs();
     this.faq();
 
-    // how Next steps arrives from the form section (Design options panel: soft fade / hard wipe)
-    const next = root.querySelector<HTMLElement>('#next');
-    if (next) {
-      next.dataset.nx = new URLSearchParams(window.location.search).get('nx') ?? localStorage.getItem('opt-nx') ?? 'soft';
-      window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-        if (e.detail.key === 'nx') next.dataset.nx = e.detail.value;
-      }) as EventListener);
+    // Next steps arrives with a soft fade: its photo background fades in over the white form section as you scroll
+    const layers = root.querySelector<HTMLElement>('.next__layers');
+    if (layers) {
+      if (this.reduced) gsap.set(layers, { opacity: 1 });
+      else
+        gsap.fromTo(layers, { opacity: 0 }, { opacity: 1, ease: 'sine.inOut', scrollTrigger: { trigger: '#next', start: 'top 95%', end: 'top 15%', scrub: 1.2 } });
     }
   }
 

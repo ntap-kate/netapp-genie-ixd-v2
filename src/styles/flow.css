@@ -712,7 +712,7 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
    ==================================================================== */
 .console { --u: calc(100vw / 1600); position: relative; z-index: 2; display: grid; height: calc(100vh + 260vh); overflow-x: clip; }
 .console__steps { grid-area: 1 / 1; position: sticky; top: 0; height: 100vh; align-self: start; z-index: 1; }
-.console__step { position: absolute; inset: 0; box-sizing: border-box; padding: 41.4vh 0 0 calc(var(--u) * 191); opacity: 0; visibility: hidden; }
+.console__step { position: absolute; inset: 0; box-sizing: border-box; padding: 41.4vh 0 0 max(24px, calc((100vw - 1219px) / 2));   /* same left edge as every other section */ opacity: 0; visibility: hidden; }
 /* Regular 49 / 53.9, +1px  ·  Regular 20 / 30, +0.8px */
 .console__title { margin: 0; max-width: calc(var(--u) * 740); font-weight: 400; font-size: calc(var(--u) * 49); line-height: calc(var(--u) * 53.9); letter-spacing: calc(var(--u) * 1); }
 .console__body { margin: calc(var(--u) * 13) 0 0; max-width: calc(var(--u) * 555); font-weight: 400; font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); letter-spacing: calc(var(--u) * 0.8); }
