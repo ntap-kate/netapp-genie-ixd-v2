@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'tx' | 'txo' | 'spx';
+  key: 'tx' | 'txo' | 'ins' | 'tabh' | 'formh';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -14,14 +14,32 @@ interface Group {
 
 const GROUPS: Group[] = [
   {
-    key: 'spx',
-    label: 'Into Greater speed',
-    fallback: 'streak',
+    key: 'ins',
+    label: 'INSIGHT opening',
+    fallback: 'grow',
     options: [
-      { value: 'streak', label: 'Speed streak' },
-      { value: 'iris', label: 'Iris' },
-      { value: 'shutters', label: 'Shutters' },
-      { value: 'zoom', label: 'Zoom in' },
+      { value: 'grow', label: 'Letters grow' },
+      { value: 'box', label: 'Box opens' },
+    ],
+  },
+  {
+    key: 'tabh',
+    label: 'Tabs hover',
+    fallback: 'glide',
+    options: [
+      { value: 'glide', label: 'Pill glides' },
+      { value: 'fill', label: 'Soft fill' },
+      { value: 'lift', label: 'Lift' },
+    ],
+  },
+  {
+    key: 'formh',
+    label: 'Form field hover',
+    fallback: 'draw',
+    options: [
+      { value: 'draw', label: 'Line draws' },
+      { value: 'border', label: 'Border + ring' },
+      { value: 'lift', label: 'Lift' },
     ],
   },
   {

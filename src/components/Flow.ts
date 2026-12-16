@@ -134,6 +134,7 @@ export class Flow {
 
     let sy: number | null = null; // eased scroll position
     const consoleEl = q<HTMLElement>('#console');
+    const insightEl = q<HTMLElement>('#insight');
     const tick = (): void => {
       requestAnimationFrame(tick);
       if (!ambient) return;
@@ -142,7 +143,9 @@ export class Flow {
 
       // The layer fades in as the light page arrives; it stays through the handover to the pink stats and fades out in
       // step with the Limitless frame's own blue (see Outro.ts), so there is never a white moment in between.
-      const vis = clamp((vh * 1.4 - r.top) / (vh * 0.2), 0, 1) * (1 - clamp(outroState.t / LBLUE, 0, 1));
+      // …and it returns once the INSIGHT frame is pinned (its end dissolves into this same blue; it hides the layer until then).
+      const ins = insightEl ? insightEl.getBoundingClientRect().top : Infinity;
+      const vis = Math.max(clamp((vh * 1.4 - r.top) / (vh * 0.2), 0, 1) * (1 - clamp(outroState.t / LBLUE, 0, 1)), ins <= 0 ? 1 : 0);
       ambient.style.opacity = vis.toFixed(3);
       if (vis <= 0.001) return;
 

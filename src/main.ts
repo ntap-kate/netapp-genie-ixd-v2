@@ -19,6 +19,7 @@ import './styles/page.css';
 import './styles/intro.css';
 import './styles/flow.css';
 import './styles/speed.css';
+import './styles/more.css';
 import './styles/nav.css';
 import './styles/modals.css';
 import './styles/ai-prompt.css';
@@ -40,6 +41,7 @@ import { IntroScroll } from './components/IntroScroll';
 import { Flow } from './components/Flow';
 import { Speed } from './components/Speed';
 import { Insight } from './components/Insight';
+import { More } from './components/More';
 import { Outro } from './components/Outro';
 import { Console } from './components/Console';
 import { DesignOptions } from './components/DesignOptions';
@@ -159,6 +161,7 @@ async function init(): Promise<void> {
   new Console().mount(); // no-op without #console
   new Speed().mount(); // no-op without #speed
   new Insight().mount(); // no-op without #insight
+  new More().mount(); // no-op without #more
   if (document.body.classList.contains('page-ai')) new DesignOptions().mount();
 
   // --- Scroll lock while any modal is open --------------------------------

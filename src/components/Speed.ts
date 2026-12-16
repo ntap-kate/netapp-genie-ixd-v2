@@ -2,12 +2,7 @@
  * Speed — "Greater speed from faster data" (Figma 413:25701)
  * ---------------------------------------------------------------------------
  * One pinned frame at the end of the AI page. It overlaps the last screen of the page, so the way IN is a scroll-driven
- * transition played over it. Style (panel: "Into Greater speed"):
- *
- *   streak    a cyan speed line sweeps across and the car is revealed behind it, on a slant
- *   iris      the car opens from the centre like a lens
- *   shutters  black blinds slam up one after another, then the car fades in
- *   zoom      the page falls into black and the car pulls into focus from a close-up
+ * transition played over it: the page falls into black and the car pulls into focus from a close-up ("Zoom in" — chosen).
  *
  * Then: title + copy + buttons rise in, the board scrolls up inside the frame, and each stat draws its ring of tick marks
  * (or circles) while the number counts up. At the end the frame dissolves to white, where the INSIGHT section begins.
@@ -16,25 +11,15 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export type SpeedTx = 'streak' | 'iris' | 'shutters' | 'zoom';
-const MODES: SpeedTx[] = ['streak', 'iris', 'shutters', 'zoom'];
-
-export function readSpx(): SpeedTx {
-  const v = new URLSearchParams(window.location.search).get('spx') ?? localStorage.getItem('opt-spx') ?? 'streak';
-  return (MODES as string[]).includes(v) ? (v as SpeedTx) : 'streak';
-}
-
 const UNIT = 0.88; // 1 timeline unit ≈ 88vh of scroll (same as the stats frame)
 const BOARD_H = 1496;
 const NS = 'http://www.w3.org/2000/svg';
-const COLS = 10;
 
 export class Speed {
   private root!: HTMLElement;
   private stage!: HTMLElement;
   private pin!: HTMLElement;
   private tl: gsap.core.Timeline | null = null;
-  private mode: SpeedTx = 'streak';
   private reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   private resizeT = 0;
 
@@ -44,19 +29,9 @@ export class Speed {
     this.root = root;
     this.pin = root.querySelector<HTMLElement>('.speed__pin')!;
     this.stage = root.querySelector<HTMLElement>('.speed__stage')!;
-    this.mode = readSpx();
 
     root.querySelectorAll<HTMLElement>('[data-ticks]').forEach((h) => this.buildTicks(h));
-    const cols = root.querySelector<HTMLElement>('.speed__cols')!;
-    for (let i = 0; i < COLS; i++) cols.appendChild(document.createElement('i'));
-
     this.build();
-    window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-      if (e.detail.key !== 'spx') return;
-      this.mode = e.detail.value as SpeedTx;
-      this.build();
-      ScrollTrigger.refresh();
-    }) as EventListener);
     window.addEventListener('resize', () => {
       window.clearTimeout(this.resizeT);
       this.resizeT = window.setTimeout(() => {
@@ -102,8 +77,6 @@ export class Speed {
     const zoom = q('.speed__zoom');
     const board = q('.speed__board');
     const veil = q('.speed__veil');
-    const cols = qa('.speed__cols i');
-    const streak = q('.speed__streak');
     const out = q('.speed__out');
     const lines = qa('.speed__line');
     const lead = q('.speed__lead');
@@ -115,7 +88,7 @@ export class Speed {
       this.tl.kill();
       this.tl = null;
     }
-    const all = [reveal, zoom, board, veil, streak, out, ...cols, ...lines, lead, ...ctas];
+    const all = [reveal, zoom, board, veil, out, ...lines, lead, ...ctas];
     gsap.set(all, { clearProps: 'all' });
     reveal.style.clipPath = '';
     stats.forEach((s) => gsap.set(s.querySelectorAll('*'), { clearProps: 'transform,opacity,visibility,strokeDashoffset' }));
@@ -164,47 +137,14 @@ export class Speed {
 
     // ---- 1 · the way in -------------------------------------------------------------------------------------------
     gsap.set(reveal, { autoAlpha: 0 });
-    const mode = this.mode;
-    if (mode === 'streak') {
-      const sk = Math.min(0.2 * vw, 0.45 * vh * 1.6);
-      const ang = (Math.atan(sk / vh) * 180) / Math.PI;
-      const len = Math.hypot(sk, vh);
-      gsap.set(streak, { height: len, rotation: ang });
-      const o = { a: 0 };
-      const apply = (): void => {
-        const e = o.a * (vw + sk);
-        reveal.style.clipPath = `polygon(0px 0px, ${e}px 0px, ${e - sk}px ${vh}px, 0px ${vh}px)`;
-        gsap.set(streak, { x: e, opacity: o.a > 0.003 && o.a < 0.997 ? 1 : 0 });
-      };
-      apply();
-      tl.set(reveal, { autoAlpha: 1 }, 0.001);
-      tl.to(o, { a: 1, duration: TXD * 0.8, ease: 'power2.inOut', onUpdate: apply }, 0);
-      tl.fromTo(zoom, { scale: 1.1, transformOrigin: '50% 50%' }, { scale: 1, duration: TXD * 1.1, ease: 'power2.out' }, 0);
-    } else if (mode === 'iris') {
-      const R = Math.hypot(vw, vh) / 2 + 20;
-      const o = { a: 0 };
-      const apply = (): void => {
-        reveal.style.clipPath = `circle(${o.a * R}px at 50% 50%)`;
-      };
-      apply();
-      tl.set(reveal, { autoAlpha: 1 }, 0.001);
-      tl.to(o, { a: 1, duration: TXD * 0.9, ease: 'power2.inOut', onUpdate: apply }, 0);
-      tl.fromTo(zoom, { scale: 1.22, transformOrigin: '50% 50%' }, { scale: 1, duration: TXD * 1.2, ease: 'power2.out' }, 0);
-    } else if (mode === 'shutters') {
-      tl.to(cols, { scaleY: 1, duration: 0.45, ease: 'power3.in', stagger: { each: 0.05, from: 'edges' } }, 0);
-      tl.set(reveal, { autoAlpha: 0 }, 0);
-      tl.fromTo(reveal, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.45, ease: 'sine.inOut' }, 0.62);
-      tl.fromTo(zoom, { scale: 1.06, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.9, ease: 'power2.out' }, 0.6);
-    } else {
-      tl.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'sine.in' }, 0);
-      tl.fromTo(
-        zoom,
-        { scale: 1.55, transformOrigin: '50% 50%', filter: 'blur(18px)' },
-        { scale: 1, filter: 'blur(0px)', duration: TXD * 1.1, ease: 'power3.out' },
-        0.2
-      );
-      tl.fromTo(reveal, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'sine.inOut' }, 0.2);
-    }
+    tl.fromTo(veil, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: 'sine.in' }, 0);
+    tl.fromTo(
+      zoom,
+      { scale: 1.55, transformOrigin: '50% 50%', filter: 'blur(18px)' },
+      { scale: 1, filter: 'blur(0px)', duration: TXD * 1.1, ease: 'power3.out' },
+      0.2
+    );
+    tl.fromTo(reveal, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.55, ease: 'sine.inOut' }, 0.2);
 
     // ---- 2 · title, copy, buttons rise in ---------------------------------------------------------------------------
     const rise = TXD * 0.55;

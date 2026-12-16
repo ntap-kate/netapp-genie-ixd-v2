@@ -419,7 +419,6 @@
         <div class="speed__pin">
           <div class="speed__stage">
             <div class="speed__veil"></div>
-            <div class="speed__cols" aria-hidden="true"></div>
             <div class="speed__reveal">
               <div class="speed__zoom">
                 <div class="speed__board">
@@ -450,7 +449,6 @@
                 </div>
               </div>
             </div>
-            <i class="speed__streak" aria-hidden="true"></i>
             <div class="speed__out" aria-hidden="true"></div>
           </div>
         </div>
@@ -460,6 +458,7 @@
       <section class="insight" id="insight" data-nav-theme="light" aria-label="NetApp INSIGHT 2026">
         <div class="insight__pin">
           <div class="insight__stage">
+            <svg class="insight__defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><clipPath id="insight-clip" clipPathUnits="userSpaceOnUse"><path transform="translate(669.04 3.45)" d="M29.6458 258.54V48.2608H0V0H111V48.2608H81.3538V258.54H29.6458Z"/><path transform="translate(537.80 3.45)" d="M0 259V0H51.7999V104.29H67.6852V0H119.485V259H67.6852V154.709H51.7999V259H0Z"/><path transform="translate(399.75 0.00)" d="M60.1092 266C24.1819 266 0 242.164 0 209V56.6547C0 23.8364 24.1819 0 60.1092 0C95.6911 0 119.873 23.8364 119.873 56.6547V100.182H67.7092V57.0001C67.7092 51.8183 64.6001 48.3637 60.1092 48.3637C55.2728 48.3637 52.1637 51.8183 52.1637 57.0001V209C52.1637 214.182 55.2728 217.637 60.1092 217.637C64.6001 217.637 67.7092 214.182 67.7092 209V171.691H60.8001V123.327H126.782V171.691H119.873V209C119.873 242.164 95.6911 266 60.1092 266Z"/><path transform="translate(333.38 3.45)" d="M0 259V0H51.7999V259H0Z"/><path transform="translate(203.72 0.00)" d="M57.691 266C23.4909 266 0 246.31 0 208.655V177.909H51.4728V210.382C51.4728 214.873 54.5819 217.291 57.691 217.291C61.1456 217.291 63.9092 214.873 63.9092 210.382V186.2C63.9092 172.037 61.491 166.509 52.1637 158.218L29.0182 138.528C4.14547 117.109 0.34545 103.982 0.34545 82.2183V57.691C0.34545 22.4546 23.4909 0 57.691 0C92.2365 0 115.382 22.4546 115.382 57.691V88.0911H63.5638V55.6183C63.5638 51.4728 61.1456 48.7092 57.691 48.7092C54.5819 48.7092 51.8183 51.4728 51.8183 55.6183V74.6183C51.8183 87.4002 54.2365 92.582 63.5638 100.527L87.7456 120.564C109.164 138.873 115.727 154.418 115.727 175.146V208.655C115.727 246.31 92.2365 266 57.691 266Z"/><path transform="translate(66.71 3.45)" d="M0 259V0H42.1306L78.3905 126.737V0H123.284V259H81.1532L44.8932 131.572V259H0Z"/><path transform="translate(0.00 3.45)" d="M0 259V0H51.7999V259H0Z"/></clipPath></defs></svg>
             <div class="insight__video">
               <img class="insight__media" src="" data-media="insight/poster.jpg" alt="" />
             </div>
@@ -477,6 +476,104 @@
           </div>
         </div>
       </section>
+
+      <!-- More resources + test-drive form (Figma 413:26960): sits on the same still texture as the light sections above -->
+      <div class="more" id="more">
+        <section class="more__sec res" id="resources" data-nav-theme="light" aria-label="Resources">
+          <div class="res__head rv">
+            <h2 class="res__title">Explore resources to support<br />your unique workloads</h2>
+            <div class="res__arrows">
+              <button type="button" class="res__arrow res__arrow--prev" data-res="prev" aria-label="Previous"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
+              <button type="button" class="res__arrow" data-res="next" aria-label="Next"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
+            </div>
+          </div>
+          <div class="res__viewport rv"><div class="res__track" data-res-track>
+              <div class="res-slide">
+                <a href="#" class="res-big" style="--hue:-52deg">
+                  <span class="res-big__bg"><img src="" data-media="more/azure.jpg" alt="" /></span>
+                  <img class="res-big__logo" src="" data-media="more/azure-logo.svg" alt="Microsoft Azure" />
+                  <span class="res-tag res-tag--light">Blog</span>
+                  <span class="res-big__head">Learn how Microsoft Azure helps enterprises build AI-ready data infrastructure and move from pilots to production.</span>
+                  <span class="res-btn">Read the blog<span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></span>
+                </a>
+                <a href="#" class="res-small">
+                  <span class="res-small__img"><img src="" data-media="more/sustain.jpg" alt="" style="" /></span>
+                  <span class="res-small__body">
+                    <span class="res-tag">Sustainability</span>
+                    <span class="res-small__text">See how NetApp helps you use less energy and space with more efficient data storage.</span>
+                    <span class="res-btn">Explore sustainability<span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></span>
+                  </span>
+                </a>
+              </div>
+              <div class="res-slide">
+                <a href="#" class="res-big" style="--hue:-20deg">
+                  <span class="res-big__bg"><img src="" data-media="more/azure.jpg" alt="" /></span>
+                  <img class="res-big__logo" src="" data-media="more/azure-logo.svg" alt="Microsoft Azure" />
+                  <span class="res-tag res-tag--light">Blog</span>
+                  <span class="res-big__head">Placeholder: a second featured story about running enterprise AI workloads in the cloud with NetApp.</span>
+                  <span class="res-btn">Read the blog<span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></span>
+                </a>
+                <a href="#" class="res-small">
+                  <span class="res-small__img"><img src="" data-media="more/sustain.jpg" alt="" style="filter:hue-rotate(60deg)" /></span>
+                  <span class="res-small__body">
+                    <span class="res-tag">Cyber resilience</span>
+                    <span class="res-small__text">Placeholder: protect AI training data from ransomware with built-in detection and recovery.</span>
+                    <span class="res-btn">Explore resilience<span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></span>
+                  </span>
+                </a>
+              </div>
+              <div class="res-slide">
+                <a href="#" class="res-big" style="--hue:-85deg">
+                  <span class="res-big__bg"><img src="" data-media="more/azure.jpg" alt="" /></span>
+                  <img class="res-big__logo" src="" data-media="more/azure-logo.svg" alt="Microsoft Azure" />
+                  <span class="res-tag res-tag--light">Webinar</span>
+                  <span class="res-big__head">Placeholder: a third featured story about simplifying data management across hybrid environments.</span>
+                  <span class="res-btn">Watch the webinar<span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></span>
+                </a>
+                <a href="#" class="res-small">
+                  <span class="res-small__img"><img src="" data-media="more/sustain.jpg" alt="" style="filter:hue-rotate(-50deg)" /></span>
+                  <span class="res-small__body">
+                    <span class="res-tag">Automation</span>
+                    <span class="res-small__text">Placeholder: automate data classification and tiering across every environment.</span>
+                    <span class="res-btn">Explore automation<span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></span>
+                  </span>
+                </a>
+              </div>
+          </div></div>
+          <div class="res__progress rv"><i data-res-bar></i></div>
+        </section>
+
+        <section class="more__sec td" id="testdrive" data-nav-theme="light" aria-label="Request a test drive">
+          <aside class="td__side rv">
+            <p class="td__label">Products</p>
+            <p class="td__tags"><a href="#" class="td-tag">NetApp Console</a><a href="#" class="td-tag">ONTAP</a></p>
+            <p class="td__label">Topics</p>
+            <p class="td__tags"><a href="#" class="td-tag">Automation</a><a href="#" class="td-tag">Data classification</a><a href="#" class="td-tag">Data management</a></p>
+          </aside>
+          <div class="td__main">
+            <h2 class="td__title rv">Data Classification</h2>
+            <p class="td__lead rv">See how NetApp Data Classification uses AI to help you govern data across your organization. Fill out the form to request a test drive.</p>
+            <form class="td-form rv" onsubmit="return false" novalidate>
+              <div class="td-form__top">
+                <h3 class="td-form__title">Request test drive</h3>
+                <div class="td-tabs" role="tablist" data-tabs>
+                  <i class="td-tabs__pill" aria-hidden="true"></i>
+                  <button type="button" role="tab" class="td-tab is-on" aria-selected="true">Register</button>
+                  <button type="button" role="tab" class="td-tab" aria-selected="false">Sign In</button>
+                </div>
+              </div>
+              <label class="td-field"><span>Name</span><input type="text" autocomplete="name" /></label>
+              <label class="td-field"><span>Company</span><input type="text" autocomplete="organization" /></label>
+              <label class="td-field"><span>Email</span><input type="email" autocomplete="email" /></label>
+              <label class="td-field"><span>Phone</span><input type="tel" autocomplete="tel" /></label>
+              <label class="td-field td-field--select"><span>Contact preference</span>
+                <select><option value="" selected>Select</option><option>Email</option><option>Phone</option></select>
+              </label>
+              <button type="submit" class="td-submit"><span>Request test drive</span><span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward-white.svg" /></span></button>
+            </form>
+          </div>
+        </section>
+      </div>
 
       <!-- Still backgrounds: one fixed layer above the page (multiply keeps text dark); Flow.ts fades it in and out. -->
       <div class="flow__ambient" data-ambient="fade" aria-hidden="true">

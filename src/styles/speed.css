@@ -6,11 +6,12 @@
    ==================================================================== */
 
 /* ---- shared button (Figma "Button - card") ---- */
-.speed-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 26px; border-radius: 100px; font-weight: 400; font-size: 18px; line-height: 22.5px; letter-spacing: 0.6px; text-decoration: none; white-space: nowrap; transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+.speed-btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 26px; border-radius: 100px; font-weight: 400; font-size: 18px; line-height: 22.5px; letter-spacing: 0.6px; text-decoration: none; white-space: nowrap; transition: translate 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
 .speed-btn--cyan { background: #00ddf4; color: #1e252f; }
 .speed-btn--ghost { padding-inline: 24px; background: rgba(255, 255, 255, 0.15); border: 1.5px solid #fbfbf9; color: #fff; padding-block: 14.5px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .speed-btn--white { background: #fff; color: #1e252f; }
-.speed-btn:hover, .speed-btn:focus-visible { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+.speed-btn:hover, .speed-btn:focus-visible { translate: 0 -1px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
+.speed-btn--white:hover { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); }
 .speed-btn--cyan:hover { color: #1e252f; }
 .speed-btn--ghost:hover, .speed-btn--white:hover { color: inherit; }
 .speed-btn__icon { position: relative; width: 22px; height: 22px; overflow: hidden; display: inline-block; }
@@ -28,8 +29,6 @@
 .speed__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 
 .speed__veil { position: absolute; inset: 0; background: #000; opacity: 0; }
-.speed__cols { position: absolute; inset: 0; display: flex; pointer-events: none; }
-.speed__cols i { flex: 1 1 0; background: #000; transform: scaleY(0); transform-origin: 50% 100%; margin-right: -1px; }
 .speed__reveal { position: absolute; inset: 0; background: #000; visibility: hidden; pointer-events: auto; }
 .speed__zoom { position: absolute; inset: 0; overflow: hidden; }
 .speed__board { position: absolute; left: 0; top: 0; width: 1600px; height: 1496px; transform-origin: 0 0; }
@@ -57,13 +56,12 @@
 .speed-stat__n em { font-size: 1em; }
 .speed-stat__cap { position: absolute; left: calc(var(--ccx) - var(--cw) / 2); top: var(--ct); width: var(--cw); margin: 0; text-align: center; font-weight: 400; font-size: 20px; line-height: 30px; letter-spacing: 0.8px; }
 
-.speed__streak { position: absolute; left: 0; top: 0; width: 3px; height: 100px; background: #00ddf4; box-shadow: 0 0 22px 4px rgba(0, 221, 244, 0.65), 0 0 90px 18px rgba(0, 221, 244, 0.25); transform-origin: 0 0; opacity: 0; pointer-events: none; }
 .speed__out { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 
 /* ====================================================================
    NetApp INSIGHT — the cut-out video
    ==================================================================== */
-.insight { position: relative; z-index: 2; background: #fff; color: #fff; }
+.insight { position: relative; z-index: 2; color: #fff; }
 .insight__pin { position: relative; height: 500vh; }   /* set by Insight.ts */
 .insight__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
 
@@ -93,3 +91,9 @@
 .insight__play:hover { transform: scale(1.05); }
 
 @media (prefers-reduced-motion: reduce) { .speed-btn, .insight__play { transition: none; } }
+
+/* INSIGHT, "letters grow" option: the video is clipped by the real INSIGHT letter shapes (inline SVG clip-path) which zoom
+   into the second I until it fills the screen — no box. */
+.insight__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.insight__video.is-clip { -webkit-mask-image: none; mask-image: none; }
+

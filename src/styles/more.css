@@ -1,0 +1,121 @@
+/* ====================================================================
+   AI page — resources carousel + test-drive form (Figma 413:26960)
+   Laid out in Figma pixels (1600 frame, content 190 → 1410) with --u = 100vw / 1600.
+   Sits on the fixed texture layer (flow.css .flow__ambient), so it has the same still blue as "One platform".
+   ==================================================================== */
+.design-options { max-height: calc(100vh - 28px); overflow-y: auto; }
+
+.more { --u: calc(100vw / 1600); --ink: #1e252f; --muted: #5a6b73; --purple: #7b27ff; position: relative; background: #f6f8fb; color: var(--ink); }
+.more__sec { position: relative; z-index: 2; margin: 0 auto; padding-left: calc(var(--u) * 190); padding-right: calc(var(--u) * 190); }
+
+/* ---- shared small pieces ---- */
+.res-tag { display: block; font-weight: 500; font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 20.8); letter-spacing: calc(var(--u) * 2); text-transform: uppercase; color: var(--muted); }
+.res-tag--light { color: #a8bcc7; }
+.res-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 16) calc(var(--u) * 26); border-radius: 100px; background: #fff; color: var(--ink); font-weight: 400; font-size: calc(var(--u) * 18); line-height: calc(var(--u) * 22.5); letter-spacing: calc(var(--u) * 0.6); transition: box-shadow 0.5s var(--ease-out); }
+.res-btn .speed-btn__icon { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+
+/* ====================================================================
+   Resources carousel
+   ==================================================================== */
+.res { padding-top: calc(var(--u) * 150); padding-bottom: calc(var(--u) * 150); }
+.res__head { position: relative; width: calc(var(--u) * 1224); }
+.res__title { margin: 0; font-weight: 100; font-size: calc(var(--u) * 61); line-height: calc(var(--u) * 67.1); letter-spacing: calc(var(--u) * 1); color: var(--ink); }
+.res__arrows { position: absolute; right: 0; bottom: calc(var(--u) * 0); display: flex; gap: calc(var(--u) * 18); }
+.res__arrow { width: calc(var(--u) * 24); height: calc(var(--u) * 24); padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; transition: opacity 0.4s var(--ease-out), translate 0.4s var(--ease-out); }
+.res__arrow img { width: calc(var(--u) * 15); height: calc(var(--u) * 15); display: block; }
+.res__arrow--prev img { transform: rotate(180deg); }
+.res__arrow:disabled { opacity: 0.3; cursor: default; }
+.res__arrow:not(:disabled):hover { translate: 3px 0; }
+.res__arrow--prev:not(:disabled):hover { translate: -3px 0; }
+
+.res__viewport { margin-top: calc(var(--u) * 80); width: calc(var(--u) * 1224); overflow: hidden; }
+.res__track { display: flex; transition: transform 0.9s var(--ease-out); will-change: transform; }
+.res-slide { flex: 0 0 calc(var(--u) * 1224); width: calc(var(--u) * 1224); height: calc(var(--u) * 482); position: relative; }
+
+.res-big { position: absolute; left: 0; top: 0; width: calc(var(--u) * 800); height: calc(var(--u) * 482); overflow: hidden; display: block; color: #fff; text-decoration: none; background: #2a2f7a; }
+.res-big__bg { position: absolute; inset: 0; overflow: hidden; }
+.res-big__bg img { width: 100%; height: 100%; object-fit: cover; display: block; filter: hue-rotate(var(--hue, 0deg)); transition: transform 1.1s var(--ease-out); }
+.res-big__logo { position: absolute; left: calc(var(--u) * 60); top: calc(var(--u) * 59); width: calc(var(--u) * 138); height: auto; }
+.res-big .res-tag { position: absolute; left: calc(var(--u) * 60); top: calc(var(--u) * 247); }
+.res-big__head { position: absolute; left: calc(var(--u) * 60); top: calc(var(--u) * 281); width: calc(var(--u) * 690); font-weight: 400; font-size: calc(var(--u) * 25); line-height: calc(var(--u) * 37.5); letter-spacing: calc(var(--u) * 0.8); }
+.res-big .res-btn { position: absolute; left: calc(var(--u) * 60); top: calc(var(--u) * 379); }
+
+.res-small { position: absolute; left: calc(var(--u) * 848); top: 0; width: calc(var(--u) * 376); height: calc(var(--u) * 482); display: block; color: var(--ink); text-decoration: none; background: #eef1f5; overflow: hidden; }
+.res-small__img { position: absolute; left: 0; top: calc(var(--u) * 7); width: 100%; height: calc(var(--u) * 212); overflow: hidden; }
+.res-small__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s var(--ease-out); }
+.res-small__body { position: absolute; left: calc(var(--u) * 36); top: calc(var(--u) * 249); width: calc(var(--u) * 304); display: flex; flex-direction: column; gap: calc(var(--u) * 12); }
+.res-small__text { display: block; font-weight: 400; font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); letter-spacing: calc(var(--u) * 0.8); }
+.res-small .res-btn { margin-top: calc(var(--u) * 8); }
+
+/* cards: photo zoom + a small rise; buttons inside don't move on their own (same as the Industry cards) */
+.res-big, .res-small { transition: translate 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out); }
+@media (hover: hover) {
+  .res-big:hover, .res-small:hover { translate: 0 -3px; box-shadow: 0 14px 40px rgba(30, 37, 47, 0.14); }
+  .res-big:hover .res-big__bg img, .res-small:hover .res-small__img img { transform: scale(1.035); }
+  .res-big:hover .res-btn, .res-small:hover .res-btn { box-shadow: 0 6px 24px rgba(30, 37, 47, 0.12); }
+  .res-big:hover .speed-btn__icon img, .res-small:hover .speed-btn__icon img { transform: translateX(190%); }
+  .res-big:hover .speed-btn__icon::after, .res-small:hover .speed-btn__icon::after { transform: translateX(0); }
+}
+
+.res__progress { position: relative; width: calc(var(--u) * 1224); height: 2px; margin-top: calc(var(--u) * 80); background: #d9d9d9; }
+.res__progress i { position: absolute; left: 0; top: 0; height: 100%; width: 33.333%; background: var(--purple); transition: transform 0.9s var(--ease-out); }
+
+/* ====================================================================
+   Test drive: tags + form
+   ==================================================================== */
+.td { display: flex; align-items: flex-start; gap: calc(var(--u) * 53); padding-top: calc(var(--u) * 40); padding-bottom: calc(var(--u) * 220); }
+.td__side { flex: 0 0 calc(var(--u) * 317); }
+.td__label { margin: 0; font-weight: 500; font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 20.8); letter-spacing: calc(var(--u) * 2); text-transform: uppercase; color: #000; }
+.td__tags { margin: calc(var(--u) * 24) 0 calc(var(--u) * 40); display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8); }
+.td-tag { display: inline-block; padding: calc(var(--u) * 6) calc(var(--u) * 12); background: #e9edf2; color: var(--ink); font-weight: 500; font-size: calc(var(--u) * 14); line-height: calc(var(--u) * 16.8); letter-spacing: calc(var(--u) * 2); text-transform: uppercase; text-decoration: none; transition: translate 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+.td-tag:hover { color: var(--ink); translate: 0 -1px; box-shadow: 0 4px 14px rgba(30, 37, 47, 0.1); }
+
+.td__main { flex: 0 0 calc(var(--u) * 850); width: calc(var(--u) * 850); }
+.td__title { margin: 0; font-weight: 100; font-size: calc(var(--u) * 76); line-height: calc(var(--u) * 83.6); letter-spacing: calc(var(--u) * 1); color: #000; }
+.td__lead { margin: calc(var(--u) * 12) 0 0; font-weight: 400; font-size: calc(var(--u) * 25); line-height: calc(var(--u) * 37.5); letter-spacing: calc(var(--u) * 0.8); color: var(--muted); }
+
+.td-form { margin-top: calc(var(--u) * 60); padding: calc(var(--u) * 42); background: #f7f8fa; display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
+.td-form__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: calc(var(--u) * 12); }
+.td-form__title { margin: 0; font-weight: 400; font-size: calc(var(--u) * 39); line-height: calc(var(--u) * 46.8); letter-spacing: calc(var(--u) * 1); color: #000; }
+
+/* tabs (Figma "tabs": white pill, 8px padding; active tab #e9edf1) */
+.td-tabs { position: relative; display: flex; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8); background: #fff; border-radius: calc(var(--u) * 32); }
+.td-tabs__pill { position: absolute; top: calc(var(--u) * 8); left: 0; height: calc(var(--u) * 55); width: calc(var(--u) * 167.5); border-radius: 100px; background: #e9edf1; transition: transform 0.55s var(--ease-out), width 0.55s var(--ease-out); pointer-events: none; }
+.td-tab { position: relative; z-index: 1; width: calc(var(--u) * 167.5); height: calc(var(--u) * 55); padding: 0; border: 0; border-radius: 100px; background: transparent; color: var(--ink); font: inherit; font-weight: 400; font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); letter-spacing: calc(var(--u) * 0.8); cursor: pointer; transition: translate 0.4s var(--ease-out), background-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+
+/* fields (Figma "inputField": label 20/30 + 55px input, 1.7px #cbc6de border) */
+.td-field { position: relative; display: flex; flex-direction: column; gap: calc(var(--u) * 4); }
+.td-field > span { font-weight: 400; font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); letter-spacing: calc(var(--u) * 0.8); color: var(--ink); }
+.td-field input, .td-field select { width: 100%; height: calc(var(--u) * 55); padding: 0 calc(var(--u) * 16); border: 1.7px solid #cbc6de; border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-weight: 400; font-size: calc(var(--u) * 20); letter-spacing: calc(var(--u) * 0.8); outline: none; appearance: none; -webkit-appearance: none; transition: border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), translate 0.4s var(--ease-out); }
+.td-field select { cursor: pointer; padding-right: calc(var(--u) * 52); background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M7 10l5 5 5-5' fill='none' stroke='%231e252f' stroke-width='1.8'/></svg>") right calc(var(--u) * 16) center / 24px no-repeat; }
+.td-field::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--purple); transform: scaleX(0); transform-origin: left center; transition: transform 0.5s var(--ease-out); pointer-events: none; }
+
+.td-submit { align-self: flex-start; margin-top: calc(var(--u) * 16); display: inline-flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 16) calc(var(--u) * 26); border: 0; border-radius: 100px; background: var(--purple); color: #fff; font: inherit; font-weight: 400; font-size: calc(var(--u) * 20); line-height: calc(var(--u) * 30); letter-spacing: calc(var(--u) * 0.8); cursor: pointer; transition: translate 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+.td-submit .speed-btn__icon { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.td-submit .speed-btn__icon::after { background-image: var(--arrow-white); }
+.td-submit:hover { translate: 0 -1px; box-shadow: 0 6px 24px rgba(123, 39, 255, 0.2); }
+.td-submit:hover .speed-btn__icon img { transform: translateX(190%); }
+.td-submit:hover .speed-btn__icon::after { transform: translateX(0); }
+
+/* ---- Hover / focus OPTIONS (Design options panel → data-tabh / data-formh on #testdrive) ---- */
+/* tabs · fill: the inactive tab gets a soft tint */
+#testdrive[data-tabh='fill'] .td-tab:not(.is-on):hover { background-color: rgba(233, 237, 241, 0.6); }
+/* tabs · glide: the grey pill slides to whichever tab you point at, and returns when you leave (Tabs.ts moves it) */
+/* tabs · lift: the tab rises 1px with a soft shadow */
+#testdrive[data-tabh='lift'] .td-tab:not(.is-on):hover { translate: 0 -1px; box-shadow: 0 4px 14px rgba(30, 37, 47, 0.1); background-color: #fff; }
+
+/* fields · border: the border deepens on hover, purple ring on focus */
+#testdrive[data-formh='border'] .td-field input:hover, #testdrive[data-formh='border'] .td-field select:hover { border-color: #9a93c4; }
+#testdrive[data-formh='border'] .td-field input:focus, #testdrive[data-formh='border'] .td-field select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(123, 39, 255, 0.14); }
+/* fields · draw: a purple line draws left → right under the field on hover and stays on focus */
+#testdrive[data-formh='draw'] .td-field:hover::after, #testdrive[data-formh='draw'] .td-field:focus-within::after { transform: scaleX(1); }
+#testdrive[data-formh='draw'] .td-field:hover::after { transform: scaleX(1); }
+#testdrive[data-formh='draw'] .td-field input:focus, #testdrive[data-formh='draw'] .td-field select:focus { border-color: #9a93c4; }
+/* fields · lift: the field rises 1px with a soft shadow; focus adds a purple ring */
+#testdrive[data-formh='lift'] .td-field input:hover, #testdrive[data-formh='lift'] .td-field select:hover { translate: 0 -1px; box-shadow: 0 6px 18px rgba(30, 37, 47, 0.08); }
+#testdrive[data-formh='lift'] .td-field input:focus, #testdrive[data-formh='lift'] .td-field select:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(123, 39, 255, 0.14); }
+
+@media (max-width: 900px) {
+  .td { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .res__track, .res__progress i, .td-tabs__pill { transition: none; } }
