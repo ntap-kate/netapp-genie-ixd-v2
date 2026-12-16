@@ -42,6 +42,7 @@ import { Flow } from './components/Flow';
 import { Speed } from './components/Speed';
 import { Insight } from './components/Insight';
 import { More } from './components/More';
+import { Extras } from './components/Extras';
 import { Outro } from './components/Outro';
 import { Console } from './components/Console';
 import { DesignOptions } from './components/DesignOptions';
@@ -162,6 +163,7 @@ async function init(): Promise<void> {
   new Speed().mount(); // no-op without #speed
   new Insight().mount(); // no-op without #insight
   new More().mount(); // no-op without #more
+  new Extras().mount(); // optional motion toggles (AI page only)
   if (document.body.classList.contains('page-ai')) new DesignOptions().mount();
 
   // --- Scroll lock while any modal is open --------------------------------

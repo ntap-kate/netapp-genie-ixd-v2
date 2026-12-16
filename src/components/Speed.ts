@@ -116,8 +116,8 @@ export class Speed {
     const L = Math.max(0.9, (D / U) * 1.6); // …for this long
     const SA = TS + L * 0.4; // stats start drawing
     const STATS_END = SA + 0.5 + 1.2;
-    const OUT = Math.max(TS + L, STATS_END) + 0.5; // dissolve to white
-    const T = OUT + 0.65;
+    const OUT = Math.max(TS + L, STATS_END) + 0.3; // dissolve to white (kept short: no long white scroll before INSIGHT)
+    const T = OUT + 0.4;
     this.pin.style.height = `${vh + T * U}px`;
 
     const tl = gsap.timeline({
@@ -194,8 +194,8 @@ export class Speed {
     });
 
     // ---- 5 · dissolve to white (where INSIGHT begins) -------------------------------------------------------------
-    tl.to(board, { opacity: 0, duration: 0.4, ease: 'sine.in' }, OUT);
-    tl.to(out, { opacity: 1, duration: 0.55, ease: 'sine.inOut' }, OUT + 0.15);
+    tl.to(board, { opacity: 0, duration: 0.35, ease: 'sine.in' }, OUT);
+    tl.to(out, { opacity: 1, duration: 0.4, ease: 'sine.inOut' }, OUT + 0.05);
   }
 
   /** End state for reduced motion. */

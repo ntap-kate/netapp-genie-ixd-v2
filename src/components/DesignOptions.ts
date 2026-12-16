@@ -6,7 +6,7 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'txo';
+  key: 'nx' | 'hl' | 'glow' | 'mag' | 'lines' | 'drift' | 'live' | 'eb';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
@@ -14,13 +14,76 @@ interface Group {
 
 const GROUPS: Group[] = [
   {
-    key: 'txo',
-    label: 'Manage → stats',
+    key: 'nx',
+    label: 'Form → Next steps',
     fallback: 'soft',
     options: [
       { value: 'soft', label: 'Soft fade' },
       { value: 'wipe', label: 'Hard wipe' },
-      { value: 'cut', label: 'Cut' },
+    ],
+  },
+  {
+    key: 'hl',
+    label: 'NEW · Headline reveal',
+    fallback: 'off',
+    options: [
+      { value: 'off', label: 'Off' },
+      { value: 'rise', label: 'Word rise' },
+      { value: 'mask', label: 'Line mask' },
+    ],
+  },
+  {
+    key: 'glow',
+    label: 'NEW · Light follows cursor',
+    fallback: 'off',
+    options: [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
+    ],
+  },
+  {
+    key: 'mag',
+    label: 'NEW · Magnetic buttons',
+    fallback: 'off',
+    options: [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
+    ],
+  },
+  {
+    key: 'lines',
+    label: 'NEW · Lines draw in',
+    fallback: 'off',
+    options: [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
+    ],
+  },
+  {
+    key: 'drift',
+    label: 'NEW · Photo drift',
+    fallback: 'off',
+    options: [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
+    ],
+  },
+  {
+    key: 'live',
+    label: 'NEW · Living texture',
+    fallback: 'off',
+    options: [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
+    ],
+  },
+  {
+    key: 'eb',
+    label: 'NEW · Eyebrow rule',
+    fallback: 'off',
+    options: [
+      { value: 'off', label: 'Off' },
+      { value: 'on', label: 'On' },
     ],
   },
 ];

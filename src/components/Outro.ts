@@ -15,7 +15,7 @@
  */
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { hardReveal, readTx, resetReveal, type TxMode } from './transitions';
+import { hardReveal, resetReveal, type TxMode } from './transitions';
 import { motion } from './Motion';
 
 const T = 5.7; // timeline length in units (1 unit ≈ 88vh of scroll)
@@ -63,7 +63,7 @@ export class Outro {
       return;
     }
 
-    this.mode = readTx('txo');
+    this.mode = 'wipe'; // locked: hard wipe
     this.sdir = readSDir();
 
     this.tl = gsap.timeline({
@@ -83,8 +83,7 @@ export class Outro {
     this.build();
     window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
       const { key, value } = e.detail;
-      if (key === 'txo') this.mode = value as TxMode;
-      else if (key === 'sdir') this.sdir = value as StatsDir;
+      if (key === 'sdir') this.sdir = value as StatsDir;
       else return;
       this.build();
       ScrollTrigger.refresh();

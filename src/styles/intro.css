@@ -613,4 +613,7 @@ a.welcome-side, a.welcome-side:hover { color: #1e252f; display: block; }
 
 /* Welcome: white divider lines between the three links (like "Next steps") */
 .page-ai .intro-scene--welcome .welcome-link { border-left-color: rgba(255, 255, 255, 0.75); }
-.page-ai .intro-scene--welcome .welcome-link:hover { border-left-color: var(--f-purple); }
+.page-ai .intro-scene--welcome .welcome-link:hover { border-left-color: #7b27ff; }
+/* Eyebrows (Figma): violet on light, cyan on the dark card. (The --f-* colour tokens are defined on .flow, so set them here.) */
+.intro-scene--welcome .tag { color: #7b27ff; }
+.intro-scene--welcome .tag--cyan { color: #00ddf4; }

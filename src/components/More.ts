@@ -21,6 +21,15 @@ export class More {
     this.carousel();
     this.tabs();
     this.faq();
+
+    // how Next steps arrives from the form section (Design options panel: soft fade / hard wipe)
+    const next = root.querySelector<HTMLElement>('#next');
+    if (next) {
+      next.dataset.nx = new URLSearchParams(window.location.search).get('nx') ?? localStorage.getItem('opt-nx') ?? 'soft';
+      window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
+        if (e.detail.key === 'nx') next.dataset.nx = e.detail.value;
+      }) as EventListener);
+    }
   }
 
   private reveals(): void {
