@@ -163,7 +163,7 @@ export class AIPrompt {
       trigger: intro ?? '#moment-1',
       start: intro ? () => `top -${Math.round(window.innerHeight * 0.4)}px` : 'bottom 70%',
       onEnter: () => {
-        if (this.sizeState === 'huge') this.transitionTo('large');
+        if (this.sizeState === 'huge') this.transitionTo('small'); // the single-line box
       },
       // Back on the opening screen: fully expanded again.
       onLeaveBack: () => {
@@ -240,7 +240,7 @@ export class AIPrompt {
     this.el.classList.toggle('is-small', state === 'small');
 
     // Slightly longer for the dramatic scroll-triggered huge→large collapse.
-    const duration = prev === 'huge' && state === 'large' ? 0.5 : 0.25;
+    const duration = prev === 'huge' ? 0.5 : 0.25;
 
     gsap.to(this.textarea, {
       height: this.HEIGHTS[state],
