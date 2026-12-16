@@ -426,7 +426,7 @@
 
 
 /* Three-line display heading (Figma: Innovation. / Reliability. / Performance.) */
-.f-display--stack span { display: block; }
+.f-display--stack > span { display: block; }
 
 
 /* Open row (Figma): rule → title 45px, body 5px under the title, button, 45px to the next rule. */
