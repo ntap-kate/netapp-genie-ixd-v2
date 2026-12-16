@@ -841,3 +841,6 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
   mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
 }
 .page-ai .flow__bg { background: #fff; }   /* flat: the fixed texture layer supplies all the blue, so the top of the page matches the Welcome slide */
+
+/* Manage table spans the full content width (same left and right edges as the heading grid) */
+.manage-table { max-width: none; }

@@ -105,12 +105,13 @@
 /* ====================================================================
    Next steps + FAQ (Figma 413:27752) — dark photo background with grain
    ==================================================================== */
-.next { position: relative; z-index: 2; overflow: hidden; color: #fff; background: #fff; }
-.next__layers { position: absolute; inset: 0; opacity: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.25) 10vh, rgba(0,0,0,0.7) 26vh, #000 44vh); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.25) 10vh, rgba(0,0,0,0.7) 26vh, #000 44vh); }   /* feathered top: the photo melts in from white, there is never an edge */   /* faded in over white by More.ts as the section arrives: no edge, no line */
+.next { position: relative; z-index: 2; color: #fff; background: transparent; }
+/* The photo background is a viewport-fixed layer that FADES IN over whatever is on screen while the Next steps content slides up, so no edge or line ever shows above it. The footer (later in the page) sits above it. */
+.next__layers { position: fixed; inset: 0; z-index: 0; opacity: 0; overflow: hidden; pointer-events: none; }
 .next__tint { position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.2); }
 .next__bg { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%) scale(1.15); max-width: none; }
 .next__grain { z-index: 1; opacity: 0.22; -webkit-mask-image: none; mask-image: none; }
-.next__inner { position: relative; z-index: 2; padding: calc(var(--u) * 212 + 26vh) calc(var(--u) * 191) calc(var(--u) * 260); }
+.next__inner { position: relative; z-index: 1; padding: calc(var(--u) * 212 + 12vh) calc(var(--u) * 191) calc(var(--u) * 260); }
 .next__title { margin: 0; font-weight: 100; font-size: calc(var(--u) * 95); line-height: calc(var(--u) * 104.5); letter-spacing: calc(var(--u) * 1); }
 .next__row { display: flex; gap: calc(var(--u) * 53); margin-top: calc(var(--u) * 47); }
 .next__cardwrap { flex: 0 0 calc(var(--u) * 739); height: calc(var(--u) * 406); }

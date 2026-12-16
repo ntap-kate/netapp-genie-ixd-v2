@@ -27,7 +27,7 @@ export class More {
     if (layers) {
       if (this.reduced) gsap.set(layers, { opacity: 1 });
       else
-        gsap.fromTo(layers, { opacity: 0 }, { opacity: 1, ease: 'sine.inOut', scrollTrigger: { trigger: '#next', start: 'top 95%', end: 'top 15%', scrub: 1.2 } });
+        gsap.fromTo(layers, { opacity: 0 }, { opacity: 1, ease: 'sine.inOut', scrollTrigger: { trigger: '#next', start: 'top 100%', end: 'top 50%', scrub: 1.2 } });
     }
   }
 

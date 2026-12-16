@@ -63,7 +63,7 @@ export class Outro {
       return;
     }
 
-    this.mode = 'wipe'; // locked: hard wipe
+    this.mode = 'soft'; // locked: soft fade
     this.sdir = readSDir();
 
     this.tl = gsap.timeline({
