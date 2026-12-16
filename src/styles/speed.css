@@ -61,9 +61,9 @@
 /* ====================================================================
    NetApp INSIGHT — the cut-out video
    ==================================================================== */
-.insight { position: relative; z-index: 2; color: #fff; }
-.insight__pin { position: relative; height: 500vh; }   /* set by Insight.ts */
-.insight__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fff; }
+.insight { position: relative; color: #fff; }   /* no z-index: the stage (z 2) sits above the fixed texture layer, the light base below it, so the stage can turn transparent onto the texture */
+.insight__pin { position: relative; height: 500vh; background: #f6f8fb; }   /* set by Insight.ts */
+.insight__stage { position: sticky; top: 0; z-index: 2; height: 100vh; overflow: hidden; background: #fff; }
 
 /* The video is shown through the letters of "INSIGHT" (an SVG mask) plus a rectangle that grows from the centre. */
 .insight__video { position: absolute; inset: 0; overflow: hidden; opacity: 0;
