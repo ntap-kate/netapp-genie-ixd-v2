@@ -90,6 +90,11 @@ const GROUPS: Group[] = [
 
 export class DesignOptions {
   mount(): void {
+    // One-time reset: the experimental motion toggles start OFF for everyone (a toggle left on in the browser can change spacing).
+    if (localStorage.getItem('opt-v') !== '3') {
+      ['hl', 'glow', 'mag', 'lines', 'drift', 'live', 'eb'].forEach((k) => localStorage.removeItem(`opt-${k}`));
+      localStorage.setItem('opt-v', '3');
+    }
     const params = new URLSearchParams(window.location.search);
     const panel = document.createElement('div');
     panel.className = 'design-options';
