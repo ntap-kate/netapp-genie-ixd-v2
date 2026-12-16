@@ -6,52 +6,13 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'tx' | 'txo' | 'ins' | 'tabh' | 'formh';
+  key: 'txo';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
 }
 
 const GROUPS: Group[] = [
-  {
-    key: 'ins',
-    label: 'INSIGHT opening',
-    fallback: 'grow',
-    options: [
-      { value: 'grow', label: 'Letters grow' },
-      { value: 'box', label: 'Box opens' },
-    ],
-  },
-  {
-    key: 'tabh',
-    label: 'Tabs hover',
-    fallback: 'glide',
-    options: [
-      { value: 'glide', label: 'Pill glides' },
-      { value: 'fill', label: 'Soft fill' },
-      { value: 'lift', label: 'Lift' },
-    ],
-  },
-  {
-    key: 'formh',
-    label: 'Form field hover',
-    fallback: 'draw',
-    options: [
-      { value: 'draw', label: 'Line draws' },
-      { value: 'border', label: 'Border + ring' },
-      { value: 'lift', label: 'Lift' },
-    ],
-  },
-  {
-    key: 'tx',
-    label: 'Dark → light (Welcome slide)',
-    fallback: 'soft',
-    options: [
-      { value: 'soft', label: 'Soft fade' },
-      { value: 'wipe', label: 'Hard wipe' },
-      { value: 'cut', label: 'Cut' },
-    ],
-  },
   {
     key: 'txo',
     label: 'Manage → stats',

@@ -470,7 +470,7 @@
               <i class="insight__rule" aria-hidden="true"></i>
               <p class="insight__num"><b data-count="99">0</b><i>x</i></p>
               <p class="insight__copy">Lorem ipsum dolor sit amet, consectetur adipiscing</p>
-              <a href="#" class="speed-btn speed-btn--white insight__cta"><span>Register now</span><span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a>
+              <div class="insight__cta"><a href="#" class="speed-btn speed-btn--white"><span>Register now</span><span class="speed-btn__icon"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></span></a></div>
               <button type="button" class="insight__play" aria-label="Play video"><img src="" alt="" aria-hidden="true" data-media="insight/play.svg" /></button>
             </div>
           </div>
@@ -482,9 +482,9 @@
         <section class="more__sec res" id="resources" data-nav-theme="light" aria-label="Resources">
           <div class="res__head rv">
             <h2 class="res__title">Explore resources to support<br />your unique workloads</h2>
-            <div class="res__arrows">
-              <button type="button" class="res__arrow res__arrow--prev" data-res="prev" aria-label="Previous"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
-              <button type="button" class="res__arrow" data-res="next" aria-label="Next"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
+            <div class="res__arrows industry-arrows">
+              <button class="arrow-btn" type="button" aria-label="Previous" data-res="prev"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
+              <button class="arrow-btn" type="button" aria-label="Next" data-res="next"><img src="" alt="" aria-hidden="true" data-icon="figma/btn-arrow-forward.svg" /></button>
             </div>
           </div>
           <div class="res__viewport rv"><div class="res__track" data-res-track>
@@ -573,6 +573,72 @@
             </form>
           </div>
         </section>
+
+        <!-- Next steps + FAQ (Figma 413:27752) and footer (413:27634) -->
+        <section class="next" id="next" data-nav-theme="dark" aria-label="Next steps">
+          <img class="next__bg" src="" data-media="next/bg.jpg" alt="" aria-hidden="true" />
+          <div class="next__grain flow__grain" aria-hidden="true"></div>
+          <div class="next__inner">
+            <h2 class="next__title rv">Next steps</h2>
+            <div class="next__row">
+              <a href="#" class="next-card rv">
+                <span class="next-card__bg"><img src="" data-media="next/card.jpg" alt="" /></span>
+                <span class="next-card__tag">Ready to get started?</span>
+                <span class="next-card__label">Get your AI data flowing from edge to core to cloud.<br />Talk to an AI specialist →</span>
+              </a>
+              <div class="next__side rv">
+                <h3 class="next__sub">Suggested for Emma</h3>
+                <a href="#" class="next-link"><span class="next-link__tag">Guide</span><span class="next-link__text">Get the CIO’s guide to scaling AI to value →</span></a>
+                <a href="#" class="next-link"><span class="next-link__tag">Video</span><span class="next-link__text">Jensen Huang &amp; George Kurian, NVIDIA &amp; NetApp - AI products →</span></a>
+                <a href="#" class="next-link"><span class="next-link__tag">Guide</span><span class="next-link__text">Get the CIO’s guide to scaling AI to value →</span></a>
+              </div>
+            </div>
+            <h3 class="faq__title rv">Frequently asked questions</h3>
+            <div class="faq rv" data-faq>
+              <div class="faq__item">
+                <button type="button" class="faq__head" aria-expanded="false"><span class="faq__q">What is enterprise AI?</span><span class="faq__icon" aria-hidden="true"></span></button>
+                <div class="faq__panel" role="region"><div class="faq__inner"><p>Placeholder answer. NetApp helps you build, run and protect AI on one intelligent data infrastructure, from edge to core to cloud.</p></div></div>
+              </div>
+              <div class="faq__item">
+                <button type="button" class="faq__head" aria-expanded="false"><span class="faq__q">What is AI infrastructure?</span><span class="faq__icon" aria-hidden="true"></span></button>
+                <div class="faq__panel" role="region"><div class="faq__inner"><p>Placeholder answer. NetApp helps you build, run and protect AI on one intelligent data infrastructure, from edge to core to cloud.</p></div></div>
+              </div>
+              <div class="faq__item">
+                <button type="button" class="faq__head" aria-expanded="false"><span class="faq__q">What is enterprise AI security?</span><span class="faq__icon" aria-hidden="true"></span></button>
+                <div class="faq__panel" role="region"><div class="faq__inner"><p>Placeholder answer. NetApp helps you build, run and protect AI on one intelligent data infrastructure, from edge to core to cloud.</p></div></div>
+              </div>
+              <div class="faq__item">
+                <button type="button" class="faq__head" aria-expanded="false"><span class="faq__q">How does NetApp integrate with NVIDIA DGX SuperPOD?</span><span class="faq__icon" aria-hidden="true"></span></button>
+                <div class="faq__panel" role="region"><div class="faq__inner"><p>Placeholder answer. NetApp helps you build, run and protect AI on one intelligent data infrastructure, from edge to core to cloud.</p></div></div>
+              </div>
+              <div class="faq__item">
+                <button type="button" class="faq__head" aria-expanded="false"><span class="faq__q">How does NetApp secure training data in hybrid cloud environments?</span><span class="faq__icon" aria-hidden="true"></span></button>
+                <div class="faq__panel" role="region"><div class="faq__inner"><p>Placeholder answer. NetApp helps you build, run and protect AI on one intelligent data infrastructure, from edge to core to cloud.</p></div></div>
+              </div>
+              <div class="faq__item">
+                <button type="button" class="faq__head" aria-expanded="false"><span class="faq__q">How does NetApp help unify AI data across hybrid and multicloud environments?</span><span class="faq__icon" aria-hidden="true"></span></button>
+                <div class="faq__panel" role="region"><div class="faq__inner"><p>Placeholder answer. NetApp helps you build, run and protect AI on one intelligent data infrastructure, from edge to core to cloud.</p></div></div>
+              </div>
+              <div class="faq__item">
+                <button type="button" class="faq__head" aria-expanded="false"><span class="faq__q">How does modernizing legacy IT infrastructure help organizations scale AI?</span><span class="faq__icon" aria-hidden="true"></span></button>
+                <div class="faq__panel" role="region"><div class="faq__inner"><p>Placeholder answer. NetApp helps you build, run and protect AI on one intelligent data infrastructure, from edge to core to cloud.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <footer class="foot" data-nav-theme="dark">
+          <div class="foot__inner">
+            <div class="foot__top">
+              <img class="foot__logo" src="" data-media="next/netapp-logo.svg" alt="NetApp" />
+              <div class="foot__cols"><div class="foot__col"><p class="foot__head">Get started</p><a href="#" class="foot__link">How to Buy</a><a href="#" class="foot__link">Contact Sales</a><a href="#" class="foot__link">Find a Partner</a><a href="#" class="foot__link">Test Drive a Product</a><a href="#" class="foot__link">Start a Free Trial</a><a href="#" class="foot__link">Executive Briefing</a><a href="#" class="foot__link">Products A-Z</a><a href="#" class="foot__link">Product Updates</a></div><div class="foot__col"><p class="foot__head">Resources</p><a href="#" class="foot__link">Support</a><a href="#" class="foot__link">Training</a><a href="#" class="foot__link">Documentation</a><a href="#" class="foot__link">Knowledge Base</a><a href="#" class="foot__link">Community</a><a href="#" class="foot__link">Learning Hub</a></div><div class="foot__col"><p class="foot__head">About us</p><a href="#" class="foot__link">Company</a><a href="#" class="foot__link">Partners</a><a href="#" class="foot__link">Careers</a><a href="#" class="foot__link">Investors</a><a href="#" class="foot__link">Trust Center</a><a href="#" class="foot__link">Quality Certifications</a><a href="#" class="foot__link">Sustainability</a><a href="#" class="foot__link">NetApp Instaclustr</a></div><div class="foot__col"><p class="foot__head">News &amp; Stories</p><a href="#" class="foot__link">Newsroom</a><a href="#" class="foot__link">Events</a><a href="#" class="foot__link">Blog</a><a href="#" class="foot__link">Customer Experience</a><a href="#" class="foot__link">Customer Stories</a></div><div class="foot__col"><p class="foot__head">Contact &amp; Feedback</p><a href="#" class="foot__link">Contact Us</a><a href="#" class="foot__link">Site Feedback</a><a href="#" class="foot__link">Accessibility</a><a href="#" class="foot__link">Email Subscriptions</a><span class="foot__social"><a href="#" aria-label="Facebook"><img src="" alt="" aria-hidden="true" data-media="next/facebook.svg" /></a><a href="#" aria-label="Instagram"><img src="" alt="" aria-hidden="true" data-media="next/instagram.svg" /></a><a href="#" aria-label="LinkedIn"><img src="" alt="" aria-hidden="true" data-media="next/linkedin.svg" /></a><a href="#" aria-label="X"><img src="" alt="" aria-hidden="true" data-media="next/x.svg" /></a></span></div></div>
+            </div>
+            <div class="foot__bottom">
+              <span class="foot__copy">© 2026 NetApp</span>
+              <span class="foot__legal"><a href="#" class="foot__link">Terms of Use</a> <span aria-hidden="true">·</span> <a href="#" class="foot__link">Privacy Policy</a> <span aria-hidden="true">·</span> <a href="#" class="foot__link">Cookie Policy</a> <span aria-hidden="true">·</span> <a href="#" class="foot__link">Cookie Settings</a> <span aria-hidden="true">·</span> <a href="#" class="foot__link">Modern Slavery Statement</a> <span aria-hidden="true">·</span> <a href="#" class="foot__link">Legal</a></span>
+              <span class="foot__social"><a href="#" aria-label="Facebook"><img src="" alt="" aria-hidden="true" data-media="next/facebook.svg" /></a><a href="#" aria-label="Instagram"><img src="" alt="" aria-hidden="true" data-media="next/instagram.svg" /></a><a href="#" aria-label="LinkedIn"><img src="" alt="" aria-hidden="true" data-media="next/linkedin.svg" /></a><a href="#" aria-label="X"><img src="" alt="" aria-hidden="true" data-media="next/x.svg" /></a></span>
+            </div>
+          </div>
+        </footer>
       </div>
 
       <!-- Still backgrounds: one fixed layer above the page (multiply keeps text dark); Flow.ts fades it in and out. -->

@@ -603,9 +603,14 @@ a.welcome-side, a.welcome-side:hover { color: #1e252f; display: block; }
   background: linear-gradient(to bottom, rgba(246, 248, 251, 0), #f6f8fb 92%);
 }
 
-/* AI page: the Welcome slide's light layer is the SAME textured blue as the page below (and "Manage and optimize"),
-   so nothing fades to white between Welcome and One platform. Colours are matched to the fixed texture layer in flow.css. */
-.page-ai .intro__light { background: rgb(204, 212, 224); }
-.page-ai .intro__light::after { display: none; }
-.page-ai .intro__light .flow__swoosh--top { opacity: 0.85; mix-blend-mode: multiply; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%); }
-.page-ai .intro { z-index: 2; }   /* above the fixed texture layer (z 1): it shows only once the pinned intro has scrolled away */
+.page-ai .intro { z-index: auto; }
+/* AI page: ONE background from the Welcome slide on. The intro's content (sticky, z 2) sits above the fixed texture layer
+   (z 1); the section's own background sits below it and turns white during the Welcome transition, so the Welcome slide is
+   already on the very same texture as "One platform" — nothing to hand over. */
+.page-ai .intro__sticky { z-index: 2; }
+.page-ai .intro__light { background: transparent; }
+.page-ai .intro__light-inner, .page-ai .intro__light::after { display: none; }
+
+/* Welcome: white divider lines between the three links (like "Next steps") */
+.page-ai .intro-scene--welcome .welcome-link { border-left-color: rgba(255, 255, 255, 0.75); }
+.page-ai .intro-scene--welcome .welcome-link:hover { border-left-color: var(--f-purple); }

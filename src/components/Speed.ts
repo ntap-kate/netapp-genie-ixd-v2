@@ -80,7 +80,7 @@ export class Speed {
     const out = q('.speed__out');
     const lines = qa('.speed__line');
     const lead = q('.speed__lead');
-    const ctas = qa('.speed-btn');
+    const ctas = [q('.speed__ctas')]; // the row, not the buttons: GSAP owns transforms on what it animates
     const stats = qa('.speed-stat');
 
     if (this.tl) {

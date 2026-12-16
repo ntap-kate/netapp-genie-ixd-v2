@@ -135,6 +135,8 @@ export class Flow {
     let sy: number | null = null; // eased scroll position
     const consoleEl = q<HTMLElement>('#console');
     const insightEl = q<HTMLElement>('#insight');
+    const lightEl = q<HTMLElement>('.intro__light');
+    const formEl = q<HTMLElement>('#testdrive');
     const tick = (): void => {
       requestAnimationFrame(tick);
       if (!ambient) return;
@@ -145,7 +147,8 @@ export class Flow {
       // step with the Limitless frame's own blue (see Outro.ts), so there is never a white moment in between.
       // …and it returns once the INSIGHT frame is pinned (its end dissolves into this same blue; it hides the layer until then).
       const ins = insightEl ? insightEl.getBoundingClientRect().top : Infinity;
-      const vis = Math.max(clamp((vh * 1.4 - r.top) / (vh * 0.2), 0, 1) * (1 - clamp(outroState.t / LBLUE, 0, 1)), ins <= 0 ? 1 : 0);
+      const welcome = lightEl ? Number(gsap.getProperty(lightEl, 'opacity')) : 0; // the Welcome slide fades the texture in
+      const vis = Math.max(Math.max(welcome, r.top <= 0 ? 1 : 0) * (1 - clamp(outroState.t / LBLUE, 0, 1)), ins <= 0 ? 1 : 0);
       ambient.style.opacity = vis.toFixed(3);
       if (vis <= 0.001) return;
 
@@ -158,7 +161,10 @@ export class Flow {
       sy = sy === null ? y : sy + (y - sy) * 0.07;
       const toWhite = ss(ct - 0.8 * vh, ct + 0.7 * vh, sy);
       const back = ss(cb - 1.4 * vh, cb - 0.4 * vh, sy);
-      const w = toWhite * (1 - back); // 1 = clean white
+      // …and again behind the test-drive form: the texture fades to pure white as the form arrives
+      const ft = formEl ? formEl.getBoundingClientRect().top + y : Infinity;
+      const w2 = ss(ft - 0.95 * vh, ft - 0.2 * vh, sy);
+      const w = Math.max(toWhite * (1 - back), w2); // 1 = clean white
       const B = 1 - w;
       let grainStrength = 1;
       if (stTop && stBlue) {

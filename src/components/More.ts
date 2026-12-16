@@ -3,8 +3,8 @@
  * ---------------------------------------------------------------------------
  *   - content eases up as it enters (the page's "Calm" motion), like the light sections above
  *   - carousel: arrows slide the track one slide at a time; the purple progress thumb follows
- *   - tabs (Register / Sign In): the grey pill slides to the active tab; with the "glide" hover option it also follows the pointer
- *   - hover options for tabs and fields are CSS, switched by data-tabh / data-formh (Design options panel)
+ *   - tabs (Register / Sign In): the grey pill glides to the tab you point at, and back to the active one when you leave
+ *   - Next steps FAQ: one answer open at a time
  */
 import gsap from 'gsap';
 import { motion } from './Motion';
@@ -20,14 +20,7 @@ export class More {
     this.reveals();
     this.carousel();
     this.tabs();
-
-    const td = root.querySelector<HTMLElement>('#testdrive')!;
-    td.dataset.tabh = localStorage.getItem('opt-tabh') ?? 'glide';
-    td.dataset.formh = localStorage.getItem('opt-formh') ?? 'draw';
-    window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-      if (e.detail.key === 'tabh') td.dataset.tabh = e.detail.value;
-      if (e.detail.key === 'formh') td.dataset.formh = e.detail.value;
-    }) as EventListener);
+    this.faq();
   }
 
   private reveals(): void {
@@ -37,7 +30,8 @@ export class More {
       gsap.fromTo(
         el,
         { autoAlpha: 0, y: m.y },
-        { autoAlpha: 1, y: 0, duration: m.dur, ease: m.ease, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }
+        // Resources arrives as INSIGHT dissolves (like a slide): its heading starts the moment it is uncovered
+        { autoAlpha: 1, y: 0, duration: m.dur, ease: m.ease, scrollTrigger: { trigger: el, start: el.closest('#resources') ? 'top 92%' : 'top 88%', once: true } }
       );
     });
   }
@@ -62,6 +56,24 @@ export class More {
     go(0);
   }
 
+  private faq(): void {
+    const items = Array.from(this.root.querySelectorAll<HTMLElement>('[data-faq] .faq__item'));
+    items.forEach((item) => {
+      const head = item.querySelector<HTMLButtonElement>('.faq__head');
+      head?.addEventListener('click', () => {
+        const open = !item.classList.contains('is-open');
+        items.forEach((o) => {
+          o.classList.remove('is-open');
+          o.querySelector('.faq__head')?.setAttribute('aria-expanded', 'false');
+        });
+        if (open) {
+          item.classList.add('is-open');
+          head.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
   private tabs(): void {
     const wrap = this.root.querySelector<HTMLElement>('[data-tabs]');
     const pill = wrap?.querySelector<HTMLElement>('.td-tabs__pill');
@@ -81,7 +93,7 @@ export class More {
         moveTo(t);
       });
       t.addEventListener('pointerenter', () => {
-        if (this.root.querySelector<HTMLElement>('#testdrive')?.dataset.tabh === 'glide') moveTo(t);
+        moveTo(t);
       });
     });
     wrap.addEventListener('pointerleave', () => moveTo(active()));

@@ -234,8 +234,8 @@ export class IntroScroll {
   }
 
   /** (Re)builds the dark → light slide for a style. Safe to call again when the style changes. */
-  private buildWelcome(requested: TxMode): void {
-    const mode: TxMode = requested === 'pan' ? 'soft' : requested; // 'pan' only applies to the end of the page
+  private buildWelcome(_requested: TxMode): void {
+    const mode: TxMode = 'soft'; // locked: the dark art fades out onto the page's one textured background
     const intro = this.root;
     const tl = this.mainTl;
     const n = this.scenes.length;
@@ -261,7 +261,8 @@ export class IntroScroll {
       gsap.set(light, { clearProps: 'opacity,visibility' });
     }
     if (lightInner) gsap.set(lightInner, { clearProps: 'transform' });
-    if (darkBg) gsap.set(darkBg, { clearProps: 'transform' });
+    if (darkBg) gsap.set(darkBg, { clearProps: 'transform,opacity' });
+    gsap.set(intro, { clearProps: 'backgroundColor' });
     if (darkBg) gsap.set(darkBg, { scale: 1.1, transformOrigin: '50% 0%' });
 
     const w = gsap.timeline({ defaults: { ease: 'none' } });
@@ -277,7 +278,9 @@ export class IntroScroll {
     if (light && lightInner && darkBg) {
       if (soft) {
         w.to(darkBg, { yPercent: reduced ? 0 : -7, duration: 1.6, ease: 'sine.inOut' }, 0);
-        w.fromTo(light, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'sine.inOut' }, 0);
+        w.fromTo(light, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'sine.inOut' }, 0); // drives the texture layer (Flow.ts)
+        w.fromTo(darkBg, { opacity: 1 }, { opacity: 0, duration: 1.2, ease: 'sine.inOut' }, 0);
+        w.fromTo(intro, { backgroundColor: '#110f1a' }, { backgroundColor: '#ffffff', duration: 1.2, ease: 'sine.inOut' }, 0);
         w.fromTo(lightInner, { yPercent: reduced ? 0 : 9 }, { yPercent: 0, duration: 1.6, ease: 'sine.out' }, 0);
       } else {
         w.to(darkBg, { yPercent: reduced ? 0 : -5, duration: 0.9, ease: 'power1.inOut' }, 0.05);

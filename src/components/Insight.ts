@@ -21,8 +21,7 @@ import { mediaUrl } from '../utils/assets';
 const UNIT = 0.88;
 export type InsightOpen = 'grow' | 'box';
 export function readIns(): InsightOpen {
-  const v = new URLSearchParams(window.location.search).get('ins') ?? localStorage.getItem('opt-ins') ?? 'grow';
-  return v === 'box' ? 'box' : 'grow';
+  return 'grow'; // locked (the "box" version is kept in code for reference)
 }
 
 const LETTERS_W = 780;
@@ -44,12 +43,6 @@ export class Insight {
     root.style.setProperty('--letters', `url('${mediaUrl('insight/letters.svg')}')`);
     this.open = readIns();
     this.build();
-    window.addEventListener('design-option', ((e: CustomEvent<{ key: string; value: string }>) => {
-      if (e.detail.key !== 'ins') return;
-      this.open = e.detail.value as InsightOpen;
-      this.build();
-      ScrollTrigger.refresh();
-    }) as EventListener);
     window.addEventListener('resize', () => {
       window.clearTimeout(this.resizeT);
       this.resizeT = window.setTimeout(() => {
@@ -129,8 +122,8 @@ export class Insight {
     const EX = 1.3; // the video starts to open
     const EXD = 1.7; // …over this long
     const TXT = EX + EXD - 0.35; // copy arrives as it finishes
-    const OUT = TXT + 2.0; // dissolve into the page's textured blue
-    const T = OUT + 0.9;
+    const OUT = TXT + 1.9; // dissolve into the page's textured blue
+    const T = OUT + 0.75; // the Resources section sits under this last stretch and is revealed as the frame dissolves
     this.pin.style.height = `${vh + T * U}px`;
 
     const k = { v: 0 };
@@ -186,7 +179,7 @@ export class Insight {
     // dissolve: copy and picture give way to the textured blue the next sections sit on
     tl.to(board, { opacity: 0, duration: 0.45, ease: 'sine.in' }, OUT);
     tl.to(shade, { opacity: 0, duration: 0.45, ease: 'sine.in' }, OUT);
-    tl.to(video, { opacity: 0, duration: 0.8, ease: 'sine.inOut' }, OUT + 0.1);
-    tl.to(stage, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.8, ease: 'sine.inOut' }, OUT + 0.1);
+    tl.to(video, { opacity: 0, duration: 0.6, ease: 'sine.inOut' }, OUT + 0.05);
+    tl.to(stage, { backgroundColor: 'rgba(255,255,255,0)', duration: 0.6, ease: 'sine.inOut' }, OUT + 0.05);
   }
 }
