@@ -35,6 +35,7 @@ export class AIPrompt {
   private readonly glow: HTMLDivElement;
   private defaultPlaceholder = '';
   private animator: PlaceholderAnimator | null = null;
+  private animating = true;
 
   /** True on the AI intro page (ai.html): Figma "prompt-bubble-lg" look. */
   private readonly ai = document.body.classList.contains('page-ai');
@@ -252,13 +253,14 @@ export class AIPrompt {
     this.syncPlaceholder();
   }
 
-  /** The suggested questions only animate while the box is fully expanded; collapsed, it shows one still line. */
+  /** The suggested questions keep animating at every size (it draws the eye to the collapsed box); they pause only when a modal swaps the placeholder. */
   private syncPlaceholder(): void {
     if (!this.animator) return;
-    const animate = this.sizeState === 'huge' && this.textarea.placeholder === this.defaultPlaceholder;
+    const animate = this.textarea.placeholder === this.defaultPlaceholder;
     this.el.classList.toggle('ph-static', !animate);
-    if (animate) this.animator.start();
-    else this.animator.stop();
+    if (!animate) this.animator.stop();
+    else if (!this.animating) this.animator.start();
+    this.animating = animate;
   }
 
   private updateToggleIcon(state: SizeState): void {

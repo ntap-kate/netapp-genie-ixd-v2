@@ -840,3 +840,4 @@ body[data-marrow='purple'] .manage-row:hover { color: var(--f-purple); }
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 52%, transparent 100%);
 }
+.page-ai .flow__bg { background: #f6f8fb; }   /* flat: the fixed texture layer supplies all the blue, so the top of the page matches the Welcome slide */
