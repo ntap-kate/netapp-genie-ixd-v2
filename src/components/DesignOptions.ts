@@ -6,13 +6,24 @@
  * ?ph=roll&bg=aurora). Once the choice is made we delete this panel.
  */
 interface Group {
-  key: 'tx' | 'txo';
+  key: 'tx' | 'txo' | 'spx';
   label: string;
   options: { value: string; label: string }[];
   fallback: string;
 }
 
 const GROUPS: Group[] = [
+  {
+    key: 'spx',
+    label: 'Into Greater speed',
+    fallback: 'streak',
+    options: [
+      { value: 'streak', label: 'Speed streak' },
+      { value: 'iris', label: 'Iris' },
+      { value: 'shutters', label: 'Shutters' },
+      { value: 'zoom', label: 'Zoom in' },
+    ],
+  },
   {
     key: 'tx',
     label: 'Dark → light (Welcome slide)',
