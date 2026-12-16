@@ -6,7 +6,7 @@
 .design-options { max-height: calc(100vh - 28px); overflow-y: auto; }
 
 .more { --u: calc(100vw / 1600); --ink: #1e252f; --muted: #5a6b73; --purple: #7b27ff; position: relative; margin-top: -100vh; background: #fff; color: var(--ink); }   /* overlaps INSIGHT's last screen: it is revealed as the frame dissolves */
-.more__sec { position: relative; z-index: 2; margin: 0 auto; padding-left: calc(var(--u) * 190); padding-right: calc(var(--u) * 190); }
+.more__sec { position: relative; z-index: 2; margin: 0 auto; padding-left: calc(var(--u) * 191); padding-right: calc(var(--u) * 191); }
 
 /* ---- shared small pieces ---- */
 .res-tag { display: block; font-weight: 500; font-size: calc(var(--u) * 16); line-height: calc(var(--u) * 20.8); letter-spacing: calc(var(--u) * 2); text-transform: uppercase; color: var(--muted); }
@@ -106,11 +106,11 @@
    Next steps + FAQ (Figma 413:27752) — dark photo background with grain
    ==================================================================== */
 .next { position: relative; z-index: 2; overflow: hidden; color: #fff; background: #fff; }
-.next__layers { position: absolute; inset: 0; opacity: 0; }   /* faded in over white by More.ts as the section arrives: no edge, no line */
+.next__layers { position: absolute; inset: 0; opacity: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.25) 10vh, rgba(0,0,0,0.7) 26vh, #000 44vh); mask-image: linear-gradient(to bottom, transparent 0, rgba(0,0,0,0.25) 10vh, rgba(0,0,0,0.7) 26vh, #000 44vh); }   /* feathered top: the photo melts in from white, there is never an edge */   /* faded in over white by More.ts as the section arrives: no edge, no line */
 .next__tint { position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.2); }
 .next__bg { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%) scale(1.15); max-width: none; }
 .next__grain { z-index: 1; opacity: 0.22; -webkit-mask-image: none; mask-image: none; }
-.next__inner { position: relative; z-index: 2; padding: calc(var(--u) * 212 + 14vh) calc(var(--u) * 190) calc(var(--u) * 260); }
+.next__inner { position: relative; z-index: 2; padding: calc(var(--u) * 212 + 26vh) calc(var(--u) * 191) calc(var(--u) * 260); }
 .next__title { margin: 0; font-weight: 100; font-size: calc(var(--u) * 95); line-height: calc(var(--u) * 104.5); letter-spacing: calc(var(--u) * 1); }
 .next__row { display: flex; gap: calc(var(--u) * 53); margin-top: calc(var(--u) * 47); }
 .next__cardwrap { flex: 0 0 calc(var(--u) * 739); height: calc(var(--u) * 406); }
@@ -154,7 +154,7 @@
    Footer (Figma 413:27634)
    ==================================================================== */
 .foot { position: relative; z-index: 2; color: #fff; background: linear-gradient(160deg, #1e252f 0%, #181d25 100%); border-top: 1px solid rgba(226, 232, 236, 0.3); }
-.foot__inner { padding: calc(var(--u) * 130) calc(var(--u) * 187) calc(var(--u) * 50 + var(--prompt-stack, 90px)); }
+.foot__inner { padding: calc(var(--u) * 130) calc(var(--u) * 191) calc(var(--u) * 50 + var(--prompt-stack, 90px)); }
 .foot__top { display: flex; gap: calc(var(--u) * 73); }
 .foot__logo { flex: 0 0 auto; width: calc(var(--u) * 133); height: auto; align-self: flex-start; }
 .foot__cols { display: grid; grid-template-columns: repeat(5, calc(var(--u) * 177)); column-gap: calc(var(--u) * 33); }

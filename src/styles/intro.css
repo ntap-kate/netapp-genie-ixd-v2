@@ -566,7 +566,7 @@
    rail 156 · eyebrow +64 · counter +94 · statement 1 +179 · checklist +509 · card +96 · statement 2 +51 · slide 3 title +64 */
 .intro { --intro-rail-top: calc(136px * var(--fit, 0.9)); }
 .intro__meta { top: calc(var(--intro-rail-top) + 64px * var(--fit, 0.9)); }
-.intro-scene--1 .intro-scene__main { top: calc(var(--intro-rail-top) + 169px * var(--fit, 0.9)); }
+.intro-scene--1 .intro-scene__main { top: calc(var(--intro-rail-top) + 169px * var(--fit, 0.9)); width: calc(100vw - 2 * var(--intro-pad-x) - (420px + 72px) * var(--fit, 0.9)); }   /* always a clear gap before the card */
 .intro-checks { position: absolute; left: -2px; top: calc(244px * var(--fit, 0.9)); margin: 0; gap: calc(10px * var(--fit, 0.9)); }
 .intro-statement--wide { top: calc(var(--intro-rail-top) + 51px * var(--fit, 0.9)); }
 .intro-scene--3 .intro-scene__main { top: calc(var(--intro-rail-top) + 64px * var(--fit, 0.9)); }

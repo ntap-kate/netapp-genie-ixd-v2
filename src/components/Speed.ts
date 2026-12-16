@@ -112,12 +112,11 @@ export class Speed {
 
     // ---- timeline layout (units) ----
     const TXD = 1.0; // the way in
-    const TS = 1.75; // board starts to travel
+    const TS = 1.4; // board starts to travel
     const L = Math.max(0.9, (D / U) * 1.6); // …for this long
     const SA = TS + L * 0.4; // stats start drawing
-    const STATS_END = SA + 0.3 + 0.9; // the counts themselves run in time
-    const OUT = Math.max(TS + L, STATS_END) + 0.15; // dissolve to white (kept short: no long white scroll before INSIGHT)
-    const T = OUT + 0.3;
+    const OUT = TS + L + 0.15; // stats are time-based, so the scroll only needs to bring them into view // dissolve to white (kept short: no long white scroll before INSIGHT)
+    const T = OUT + 0.25;
     this.pin.style.height = `${vh + T * U}px`;
 
     const tl = gsap.timeline({
