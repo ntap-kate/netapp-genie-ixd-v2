@@ -69,7 +69,7 @@
 .td__title { margin: 0; font-weight: 100; font-size: calc(var(--u) * 76); line-height: calc(var(--u) * 83.6); letter-spacing: calc(var(--u) * 1); color: #000; }
 .td__lead { margin: calc(var(--u) * 12) 0 0; font-weight: 400; font-size: calc(var(--u) * 25); line-height: calc(var(--u) * 37.5); letter-spacing: calc(var(--u) * 0.8); color: #000; }
 
-.td-form { margin-top: calc(var(--u) * 60); padding: calc(var(--u) * 42); background: #f7f8fa; display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
+.td-form { margin-top: calc(var(--u) * 60); padding: calc(var(--u) * 42); background: #e9edf2; display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
 .td-form__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: calc(var(--u) * 12); }
 .td-form__title { margin: 0; font-weight: 400; font-size: calc(var(--u) * 39); line-height: calc(var(--u) * 46.8); letter-spacing: calc(var(--u) * 1); color: #000; }
 
@@ -106,8 +106,8 @@
    Next steps + FAQ (Figma 413:27752) — dark photo background with grain
    ==================================================================== */
 .next { position: relative; z-index: 2; margin-top: -10vh; color: #fff; background: transparent; }
-/* The photo background is a viewport-fixed layer that FADES IN over whatever is on screen while the Next steps content slides up, so no edge or line ever shows above it. The footer (later in the page) sits above it. */
-.next__layers { position: fixed; inset: 0; z-index: 0; opacity: 0; overflow: hidden; pointer-events: none; }
+/* The photo background is a viewport-fixed layer revealed by a HARD WIPE: its edge sweeps up the screen over the form while the Next steps content slides up. The footer (later in the page) sits above it. */
+.next__layers { position: fixed; inset: 0; z-index: 0; clip-path: inset(100% 0 0 0); overflow: hidden; pointer-events: none; }
 .next__tint { position: absolute; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.2); }
 .next__bg { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%) scale(1.15); max-width: none; }
 .next__grain { z-index: 1; opacity: 0.22; -webkit-mask-image: none; mask-image: none; }

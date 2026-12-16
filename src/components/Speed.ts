@@ -114,8 +114,8 @@ export class Speed {
     const TXD = 1.0; // the way in
     const TS = 1.05; // board starts to travel (while the copy is still arriving)
     const L = Math.max(0.9, (D / U) * 1.6); // …for this long
-    const SA = TS + L * 0.4; // stats start drawing
-    const OUT = TS + L + 0.1; // stats are time-based, so the scroll only needs to bring them into view // dissolve to white (kept short: no long white scroll before INSIGHT)
+    const SA = TS + L * 0.25; // stats start drawing (all three are under way before the board stops)
+    const OUT = TS + L + 0.7; // …and then HOLD here, all three on black, before the dissolve to white // stats are time-based, so the scroll only needs to bring them into view // dissolve to white (kept short: no long white scroll before INSIGHT)
     const T = OUT + 0.6;
     this.pin.style.height = `${vh + T * U}px`;
 
@@ -180,7 +180,7 @@ export class Speed {
         counters.forEach((c) => {
           const target = Number(c.dataset.count ?? '0');
           const o = { v: 0 };
-          gsap.to(o, { v: target, duration: 1.6, ease: 'power2.out', onUpdate: () => (c.textContent = String(Math.round(o.v))) });
+          gsap.to(o, { v: target, duration: 1.3, ease: 'power2.out', onUpdate: () => (c.textContent = String(Math.round(o.v))) });
         });
       };
       tl.call(play, [], at);

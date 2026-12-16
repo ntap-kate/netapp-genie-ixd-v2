@@ -22,12 +22,16 @@ export class More {
     this.tabs();
     this.faq();
 
-    // Next steps arrives with a soft fade: its photo background fades in over the white form section as you scroll
+    // Next steps arrives with a hard wipe: the photo background's edge sweeps up the screen over the form
     const layers = root.querySelector<HTMLElement>('.next__layers');
     if (layers) {
-      if (this.reduced) gsap.set(layers, { opacity: 1 });
+      if (this.reduced) layers.style.clipPath = 'none';
       else
-        gsap.fromTo(layers, { opacity: 0 }, { opacity: 1, ease: 'sine.inOut', scrollTrigger: { trigger: '#next', start: 'top 100%', end: 'top 50%', scrub: 1.2 } });
+        gsap.fromTo(
+          layers,
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power1.inOut', scrollTrigger: { trigger: '#next', start: 'top 100%', end: 'top 35%', scrub: 0.8 } }
+        );
     }
   }
 
